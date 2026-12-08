@@ -2888,14 +2888,53 @@ test('paired access points: one plugged into another is under it: its branch fur
 		[ [ 'ap-hall', 'vt-branch vt-branch-peer' ], [ 'ap-den', 'vt-branch vt-branch-peer vt-branch-d1' ] ], 'after its parent, whatever the pairing order');
 	assert.match(peers[1].getAttribute('title'), /\nWired to ap-hall on lan4(\n|$)/);
 	assert.doesNotMatch(peers[0].getAttribute('title'), /Wired to/);
-	assert.deepEqual(self.wireList().filter(w => /^r::ap:/.test(w.key)).map(w => [ w.key, w.from === self.hero.ap, w.from === peers[0], !!w.elbow ]),
-		[ [ 'r::ap:' + AP_ID, true, false, false ], [ 'r::ap:' + DEN_ID, false, true, false ] ], 'from the one it is plugged into');
+	assert.deepEqual(self.wireList().filter(w => /^r::ap:/.test(w.key)).map(w => [ w.key, w.from === self.hero.atPort.lan1, w.from === peers[0], !!w.elbow ]),
+		[ [ 'r::ap:' + AP_ID, true, false, false ], [ 'r::ap:' + DEN_ID, false, true, false ] ], 'from its port, and the other from the one it is plugged into');
 	assert.match(self.heroKey(), new RegExp('aps=' + AP_ID + '=[^;]*;' + DEN_ID + '<' + AP_ID + '='), 'a change of parent rebuilds the path');
 	/* not listed by ap-hall: a branch of this device, as before */
 	const flat = hero(apModel({ aps: [ den, hall() ] }, heard));
 	assert.doesNotMatch(flat.el.path.html(), /vt-branch-d\d|Wired to/);
-	assert.deepEqual(flat.wireList().filter(w => /^r::ap:/.test(w.key)).map(w => w.from === flat.hero.ap), [ true, true ]);
+	assert.deepEqual(flat.wireList().filter(w => /^r::ap:/.test(w.key)).map(w => w.from === flat.hero.atPort.lan1), [ true, true ], 'both from the port they are heard on');
 	assert.doesNotMatch(flat.heroKey(), /</);
+}));
+
+test('paired access points: one heard on a port is under that port\'s node and wired from it, its children with it; the others keep their place', () => withFakeDom(() => {
+	const DEN_ID = 'fedcba9876543210', DEN_MAC = '02:00:5e:10:00:02', LOFT = '1111111111111111';
+	const den = wired => hall({ id: DEN_ID, name: 'ap-den', addr: '192.0.2.11' }, { mac: DEN_MAC, stations: [], wired: wired || [] });
+	const loft = hall({ id: LOFT, name: 'ap-loft', addr: '192.0.2.12', state: 'offline', report: null });
+	const on = self => self.el.path.find('vt-port-aps').map(g => g.find('vt-branch-peer').map(w => w.find('vt-node-title')[0].textContent));
+	const from = (self, id) => self.wireList().filter(w => w.key === 'r::ap:' + id)[0].from;
+	const port = self => self.hero.radios.filter(b => b.wired)[0].ssids.filter(s => s.port === 'lan1')[0].el;
+	const heard = [ { mac: DEN_MAC, port: 'lan1', bridge: 'br-lan', seen: 1 } ];
+
+	const self = hero(apModel({ aps: [ hall(), loft ] }));
+	assert.deepEqual(on(self), [ [ 'ap-hall' ] ]);
+	const col = self.el.path.find('vt-branch-ssids').filter(c => c.find('vt-port-aps').length)[0].childNodes;
+	assert.equal(col[col.indexOf(port(self)) + 1].getAttribute('class'), 'vt-port-aps', 'right after its port\'s node');
+	assert.equal(from(self, AP_ID), port(self), 'its wire from that node');
+	assert.equal(from(self, LOFT), self.hero.ap, 'one with no port stays a branch of this device');
+	assert.equal(self.el.path.find('vt-branches-label').length, 1, 'the label for those');
+	assert.equal(hero(apModel({ aps: [ hall() ] })).el.path.find('vt-branches-label').length, 0, 'none when all are under a port');
+	assert.match(self.heroKey(), new RegExp('\nat=' + AP_ID + '@lan1\n'), 'a change of port rebuilds the path');
+
+	/* one plugged into it goes with it, still wired from it */
+	const tree = hero(apModel({ aps: [ den(), hall({}, { wired: [ { mac: DEN_MAC, port: 'lan4', speed: 1000 } ] }) ] }, heard));
+	assert.deepEqual(on(tree), [ [ 'ap-hall', 'ap-den' ] ]);
+	assert.equal(from(tree, DEN_ID), tree.el.path.find('vt-node-peer')[0]);
+	/* two on one port: one group, both wired from the node */
+	const two = hero(apModel({ aps: [ hall(), den() ] }, heard));
+	assert.deepEqual(on(two), [ [ 'ap-hall', 'ap-den' ] ]);
+	assert.deepEqual([ from(two, AP_ID), from(two, DEN_ID) ], [ port(two), port(two) ]);
+	/* no node for its port (more ports than the path shows): the place it had */
+	const capped = hero(apModel({ aps: [ hall() ] }));
+	capped.wiredPorts = () => [ 'lan2' ];
+	capped.hero = null;
+	capped.paintHero();
+	assert.deepEqual(on(capped), []);
+	assert.equal(from(capped, AP_ID), capped.hero.ap);
+	assert.equal(capped.el.path.find('vt-node-peer')[0].find('vt-node-body')[0].children[3].textContent, 'via lan1', 'not under a node: the card says the port');
+	/* ports with one under them come last */
+	assert.deepEqual(self.hero.radios.filter(b => b.wired)[0].ssids.map(s => s.port), [ 'lan2', 'lan1' ]);
 }));
 
 test('paired access points: a branch each with the pairing name and the address as text, rows only under the mesh class; never the gateway or a relabel', () => withFakeDom(() => {
@@ -2903,11 +2942,11 @@ test('paired access points: a branch each with the pairing name and the address 
 	const path = self.el.path;
 	assert.equal(path.getAttribute('class'), 'vt-path vt-path-mesh', 'a router (WAN uplink): no sibling layout');
 	const peer = path.find('vt-node-peer')[0];
-	assert.deepEqual(peer.find('vt-node-body')[0].children.map(n => n.textContent), [ 'Access point', 'ap-hall', '192.0.2.10', 'via lan1', 'up 1h 0m', '1 client · 2 wired', '↓ 73.0  ↑ 12.0 kbit/s' ]);
-	/* the port by the user's name for it, written at the next poll */
+	assert.deepEqual(peer.find('vt-node-body')[0].children.map(n => n.textContent), [ 'Access point', 'ap-hall', '192.0.2.10', '', 'up 1h 0m', '1 client · 2 wired', '↓ 73.0  ↑ 12.0 kbit/s' ]);
+	/* its port, by the user's name for it, written at the next poll */
 	self.portNames = load('vantage.names').portMap([ { '.type': 'port', device: 'lan1', name: 'Office switch' } ]);
 	self.updateHero();
-	assert.equal(peer.find('vt-node-body')[0].children[3].textContent, 'via Office switch · lan1');
+	assert.match(peer.getAttribute('title'), /\nvia Office switch · lan1(\n|$)/, 'under its port: said in the tooltip, not again on the card');
 	self.portNames = null;
 	assert.match(peer.getAttribute('title'), /Calls itself OpenWrt\nExample AP\n192\.0\.2\.10/, 'what it calls itself only as a detail');
 	assert.ok(!path.all().some(n => n.tag === 'a' && /ap-hall|192\.0\.2\.10/.test(n.html())), 'no link to the access point');
@@ -2953,6 +2992,8 @@ test('paired access points: one not reporting is dimmed with its state, without 
 test('paired access points: on an access point their wires come from the gateway, an elbow only where it passes below this device', () => withFakeDom(() => {
 	const m = apModel({ aps: [ hall() ] });
 	m.uplink = Object.assign({}, m.uplink, { isWan: false });
+	/* a sibling is heard on the uplink: no port of its own */
+	m.accessPoints[0].port = null;
 	const self = hero(m);
 	assert.match(self.el.path.getAttribute('class'), /vt-path-sib/);
 	const w = self.wireList().filter(x => x.elbow)[0];

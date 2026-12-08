@@ -880,6 +880,22 @@ html[data-darkmode="true"] .vt-app {
 .vt-app .vt-path-mesh .vt-branch-d1 { margin-inline-start: var(--vt-nest); }
 .vt-app .vt-path-mesh .vt-branch-d2 { margin-inline-start: calc(2 * var(--vt-nest)); }
 .vt-app .vt-path-mesh .vt-branch-d3 { margin-inline-start: calc(3 * var(--vt-nest)); }
+/* an access point under the port it is heard on: further in than the
+   port's node, its card and then what is behind it, in one column */
+.vt-app .vt-path-mesh .vt-port-aps { display: flex; flex-direction: column; gap: .625rem; min-width: 0; --vt-nest: 1.75rem; margin-inline-start: var(--vt-nest); }
+/* the node such a tall column hangs from stays beside its first port */
+.vt-app .vt-path-mesh .vt-branch:has(> .vt-branch-ssids > .vt-port-aps) { align-items: start; }
+.vt-app .vt-path-mesh .vt-port-aps .vt-branch.vt-branch-peer { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.vt-app .vt-path-mesh .vt-port-aps .vt-branch.vt-branch-peer > .vt-node:first-child:not(.vt-node-net:only-child) { width: auto; min-width: 0; max-width: 100%; align-self: stretch; }
+.vt-app .vt-path-mesh .vt-port-aps .vt-branch.vt-branch-peer > .vt-branch-ssids { align-self: stretch; padding-left: var(--vt-nest); }
+/* a port with an access point under it makes a tall tree: beside it the
+   gateway, link and device stay at the top, not halfway down (side by
+   side only: a phone has them above the tree) */
+@container vthero (min-width: 43.8125rem) {
+	.vt-app .vt-path-mesh:has(.vt-port-aps) > .vt-node-gw, .vt-app .vt-path-mesh:has(.vt-port-aps) > .vt-node-ap { align-self: start; margin-top: 3.5rem; }
+	.vt-app .vt-path-mesh:has(.vt-port-aps) > .vt-link-label { align-self: start; margin-top: 3.125rem; height: 4.5rem; }
+	.vt-app .vt-path-mesh.vt-path-lines:has(.vt-port-aps) { grid-template-rows: auto auto auto 1fr; }
+}
 .vt-app .vt-path-mesh .vt-branches-label { margin: .375rem 0 -.5rem; font-size: var(--vt-fs-micro); font-weight: var(--vt-fw-semibold); color: var(--vt-text-3); text-transform: uppercase; letter-spacing: .08em; }
 .vt-app .vt-dots { display: inline-flex; gap: .1875rem; }
 /* no clients, no dots: the count starts where the name does */
@@ -1096,7 +1112,14 @@ html[data-darkmode="true"] .vt-app {
 	.vt-app .vt-path.vt-path-compact .vt-branch > *, .vt-app .vt-path.vt-path-compact .vt-branch-ssids > * { grid-column: 1 / -1; }
 	.vt-app .vt-path.vt-path-compact .vt-branch, .vt-app .vt-path.vt-path-compact .vt-branch-ssids { row-gap: .25rem; }
 	.vt-app .vt-path.vt-path-compact .vt-cl-wide { grid-column: span 2; }
+	/* the lines under a port keep the shared columns */
+	.vt-app .vt-path.vt-path-compact .vt-port-aps, .vt-app .vt-path.vt-path-compact .vt-port-aps .vt-branch.vt-branch-peer { display: grid; grid-template-columns: subgrid; column-gap: 0; align-items: stretch; row-gap: .25rem; }
+	.vt-app .vt-path.vt-path-compact .vt-port-aps > *, .vt-app .vt-path.vt-path-compact .vt-port-aps .vt-branch.vt-branch-peer > * { grid-column: 1 / -1; }
 }
+/* and, with or without subgrid, every line there is as wide as the rest */
+.vt-app .vt-path.vt-path-compact .vt-branch:has(> .vt-branch-ssids > .vt-port-aps) { align-items: stretch; }
+/* set in as far as the rest of the compact tree */
+.vt-app .vt-path.vt-path-compact .vt-port-aps { --vt-nest: inherit; }
 /* the wide layout: the device and the line to the internet give the tree
    the room they give an access point's branches (as .vt-path-mesh) */
 @container vthero (min-width: 63.8125rem) {

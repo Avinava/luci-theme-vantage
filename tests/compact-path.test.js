@@ -147,8 +147,9 @@ test('compact path: every node of the branches is one line of four cells, name, 
 		[ 'Home', '3 clients', '↑ 3 kbit/s' ],
 		[ '2.4 GHz Ch 6 · 20 MHz', '', '' ],
 		[ 'Wired', '3 devices', '↑ 1 kbit/s' ],
-		[ 'lan1 · ap-hall', '1 Gbit/s', '↑ 1 kbit/s' ],
+		/* ap-hall is heard on lan1: that port after lan2, with ap-hall under it */
 		[ 'lan2', '2 devices', '' ],
+		[ 'lan1 · ap-hall', '1 Gbit/s', '↑ 1 kbit/s' ],
 		[ 'ap-hall ', '4 devices', '↑ 14.0 kbit/s' ],
 		[ '5 GHz Hall', '2 clients', '↑ 10.0 kbit/s' ],
 		[ '2.4 GHz Hall-IoT', '0 clients', '' ],
@@ -157,7 +158,7 @@ test('compact path: every node of the branches is one line of four cells, name, 
 	/* down: in full, and short for a narrow tree; a radio switched off says so, a port where nothing moves is idle */
 	const cells = self.hero.branches.find('vt-cl-dn').map(c => c.children.map(x => x.textContent));
 	assert.deepEqual(cells, [ [ '↓ 2.1 Mbit/s', '↓2.10M' ], [ '↓ 2.1 Mbit/s', '↓2.10M' ], [ 'Disabled', 'Disabled' ], [ '↓ 12.3 Mbit/s', '↓12.3M' ],
-		[ '↓ 12.3 Mbit/s', '↓12.3M' ], [ 'idle', 'idle' ], [ '↓ 1.07 Mbit/s', '↓1.07M' ], [ '↓ 1.06 Mbit/s', '↓1.06M' ], [ 'idle', 'idle' ], [ '↓ 9 kbit/s', '↓9.00k' ] ],
+		[ 'idle', 'idle' ], [ '↓ 12.3 Mbit/s', '↓12.3M' ], [ '↓ 1.07 Mbit/s', '↓1.07M' ], [ '↓ 1.06 Mbit/s', '↓1.06M' ], [ 'idle', 'idle' ], [ '↓ 9 kbit/s', '↓9.00k' ] ],
 		'an access point\'s node: what its rows would have added up to; none there: idle');
 	/* the access point's node: one count of all it has, its address, port and uptime only in its tooltip */
 	const peer = p.find('vt-node-peer')[0];
@@ -212,8 +213,8 @@ test('compact path: a line\'s tooltip carries its full name first, unless it nam
 		'Show the clients of Home\nOpen network',
 		'2.4 GHz Ch 6 · 20 MHz',
 		'Wired',
-		'lan1 · ap-hall\nShow the devices on lan1\nPort total: ↓ 12.3 Mbit/s · ↑ 1 kbit/s',
 		'Show the devices on lan2\nPort total: ↓ 0 bit/s · ↑ 0 bit/s',
+		'lan1 · ap-hall\nShow the devices on lan1\nPort total: ↓ 12.3 Mbit/s · ↑ 1 kbit/s',
 		'Show the clients of ap-hall\n2 clients · 2 wired\nCalls itself OpenWrt\nExample AP\n192.0.2.10\nvia lan1\nLast report 3 s ago',
 		'5 GHz Hall\nphy1-ap0 · 02:00:5E:10:00:11 · channel 36 · 5180 MHz',
 		'2.4 GHz Hall-IoT\nphy0-ap0 · 02:00:5E:10:00:12 · channel 6 · 2437 MHz',
@@ -235,7 +236,7 @@ test('compact path: a line\'s tooltip carries its full name first, unless it nam
 	/* the full path's tooltips are as they were */
 	const full = hero(m, 'full', RATES);
 	assert.deepEqual(full.hero.branches.find('vt-node-ssid').map(n => n.getAttribute('title').split('\n')[0]),
-		[ 'Show the clients of Home', 'Show the devices on lan1', 'Show the devices on lan2', 'phy1-ap0 · 02:00:5E:10:00:11 · channel 36 · 5180 MHz',
+		[ 'Show the clients of Home', 'Show the devices on lan2', 'Show the devices on lan1', 'phy1-ap0 · 02:00:5E:10:00:11 · channel 36 · 5180 MHz',
 			'phy0-ap0 · 02:00:5E:10:00:12 · channel 6 · 2437 MHz', 'Show the wired devices of ap-hall' ]);
 	assert.equal(full.hero.branches.find('vt-node-radio')[0].getAttribute('title'), null);
 }));

@@ -1928,7 +1928,14 @@ dashboard package itself stays read-only.
   a switch or another device may be between. None for one not
   reporting, one heard on no wired port (linked over Wi-Fi), one heard
   through a port a line to the internet leaves by, or, while the
-  gateway's MAC is unknown, one on the uplink's bridge. An
+  gateway's MAC is unknown, one on the uplink's bridge. Where
+  the path has a node for that port, the access point's branch stands
+  under it, further in and in one column (the card, then what is behind
+  it), wired from that node, with those plugged into it; two on one port
+  share the place, and such ports come after the others. Under a node the
+  card does not repeat the port (its tooltip has it), and beside such a
+  tree the gateway and this device stay at the top. The others keep their
+  branch of this device, under the "Access points" label. An
   access point plugged into another paired one is
   drawn under it: its branch further in (three steps at most), its wire
   from that one, the port in its tooltip. For that this device must

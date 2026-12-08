@@ -3719,7 +3719,8 @@ return view.extend({
 	heroKey: function() {
 		/* an SSID node by its interface, 's:' before it: never the wired node's 'w' */
 		var m = this.m, aps = this.aps().map(function(a) { return a.id + (a.parent ? '<' + a.parent.id : '') + '=' + a.nodes.map(function(n) { return 's:' + n.id; }).concat(a.wired ? [ 'w' ] : []).join(','); }).join(';');
-		var tail = (this.pathForm === 'compact' ? '\ncompact' : '') + '\nwired=' + this.wiredPorts().join(',') + '\nlines=' + this.extraLines().map(function(x) { return x.iface; }).join(',') + (aps ? '\naps=' + aps : '') + this.portIconKey();
+		var at = this.aps().filter(function(a) { return a.port; }).map(function(a) { return a.id + '@' + a.port; }).join(',');
+		var tail = (this.pathForm === 'compact' ? '\ncompact' : '') + '\nwired=' + this.wiredPorts().join(',') + '\nlines=' + this.extraLines().map(function(x) { return x.iface; }).join(',') + (at ? '\nat=' + at : '') + (aps ? '\naps=' + aps : '') + this.portIconKey();
 		/* a network that leads to its own port (ownPorts) is another tree */
 		var own = m.wired ? this.ownPorts() : null;
 		if (m.wired) return 'w\n' + this.pathNets().map(function(n) { return n.name + (own[n.name] ? '>' + own[n.name] : ''); }).join('\n') + tail;
@@ -4009,6 +4010,16 @@ return view.extend({
 			return sn;
 		}
 		var own = this.ownPorts(), owned = Object.keys(own).map(function(k) { return own[k]; });
+		/* under the node of a port an access point is heard on, a place
+		   for its branch: { port: element }, and the nodes by port */
+		var heardOn = this.aps().map(function(a) { return a.port; }), under = Object.create(null);
+		h.atPort = Object.create(null);
+		function placePort(col, sn) {
+			col.appendChild(sn.el);
+			if (heardOn.indexOf(sn.port) < 0) return;
+			h.atPort[sn.port] = sn.el;
+			under[sn.port] = col.appendChild(E('div', { 'class': 'vt-port-aps' }));
+		}
 		if (m.wired) {
 			this.pathNets().forEach(function(n) {
 				var b = { id: n.name, ssids: [], kicker: span('vt-node-kicker'), title: span('vt-node-title'), addr: span('vt-node-sub vt-mono'), sub: span('vt-node-sub vt-tn') };
@@ -4017,7 +4028,9 @@ return view.extend({
 				]);
 				/* on an adapter of its own: that port and its hosts under it (#178) */
 				if (own[n.name]) b.ssids.push(portNode(own[n.name], true));
-				b.wrap = E('div', { 'class': 'vt-branch' }, [ b.el ].concat(b.ssids.length ? [ E('div', { 'class': 'vt-branch-ssids' }, [ b.ssids[0].el ]) ] : []));
+				var ncol = b.ssids.length ? E('div', { 'class': 'vt-branch-ssids' }) : null;
+				if (ncol) placePort(ncol, b.ssids[0]);
+				b.wrap = E('div', { 'class': 'vt-branch' }, [ b.el ].concat(ncol ? [ ncol ] : []));
 				h.radios.push(b);
 			});
 			if (!h.radios.length) h.branches.appendChild(E('div', { 'class': 'vt-empty-inline' }, [ _('No other interfaces are up') ]));
@@ -4055,10 +4068,13 @@ return view.extend({
 				E('span', { 'class': 'vt-node-body' }, [ E('span', { 'class': 'vt-node-kicker' }, [ _('Wired') ]), wb.title, wb.sub ])
 			]);
 			var wcol = E('div', { 'class': 'vt-branch-ssids' });
+			/* ports with access points under them last: the others stay
+			   together above the tall ones */
+			ports.sort(function(x, y) { return (heardOn.indexOf(x) >= 0) - (heardOn.indexOf(y) >= 0); });
 			ports.forEach(function(p) {
 				var sn = portNode(p);
 				wb.ssids.push(sn);
-				wcol.appendChild(sn.el);
+				placePort(wcol, sn);
 			});
 			wb.wrap = E('div', { 'class': 'vt-branch' }, [ wb.el, wcol ]);
 			h.radios.push(wb);
@@ -4067,7 +4083,7 @@ return view.extend({
 		   for the wired hosts behind it, each opening the Clients list on
 		   that access point; one not reporting has none of them */
 		this.aps().forEach(function(a) {
-			var ab = { id: ':ap:' + a.id, ap: true, apId: a.id, under: a.parent ? a.parent.id : null, ssids: [], kicker: span('vt-node-kicker'), title: span('vt-node-title'), addr: span('vt-node-sub vt-mono'), via: span('vt-node-sub'),
+			var ab = { id: ':ap:' + a.id, ap: true, apId: a.id, under: a.parent ? a.parent.id : null, port: a.port, ssids: [], kicker: span('vt-node-kicker'), title: span('vt-node-title'), addr: span('vt-node-sub vt-mono'), via: span('vt-node-sub'),
 				up: span('vt-node-sub'), sub: span('vt-node-sub vt-tn'), rateEl: span('vt-node-sub vt-tn') };
 			ab.el = E('button', { 'type': 'button', 'class': 'vt-node vt-node-peer', 'click': function() { self.showAp(a.id); } }, [
 				E('span', { 'class': 'vt-node-ico' }, [ icon('ap') ]),
@@ -4097,15 +4113,22 @@ return view.extend({
 			h.radios.push(ab);
 		});
 		if (h.compact) this.lineNodes(h);
-		/* the paired access points after this device's own branches,
-		   under a label of their own */
-		var firstPeer = true;
+		/* a paired access point heard on a port goes under that port's
+		   node, those plugged into it with it (the model lists them after
+		   it); the others after this device's own branches, under a label
+		   of their own */
+		var firstPeer = true, placed = Object.create(null);
 		h.radios.forEach(function(b) {
-			if (b.ap && firstPeer) {
+			var at = b.ap ? (b.under ? placed[b.under] : under[b.port]) : null;
+			if (at) {
+				placed[b.apId] = at;
+				b.nested = true;
+			}
+			else if (b.ap && firstPeer) {
 				firstPeer = false;
 				h.branches.appendChild(E('div', { 'class': 'vt-branches-label' }, [ m.uplink && m.uplink.isWan ? _('Access points') : _('Other access points') ]));
 			}
-			h.branches.appendChild(b.wrap);
+			(at || h.branches).appendChild(b.wrap);
 			h.watch.push(b.wrap, b.el);
 			b.ssids.forEach(function(sn) { h.watch.push(sn.el); });
 		});
@@ -4322,13 +4345,13 @@ return view.extend({
 		/* the compact line counts all in one: the split in its tooltip */
 		setTitle(b.el, [ ok ? _('Show the clients of %s').format(a.name) : this.apState(a), ok ? (b.dn ? this.apCounts(a) : null) : this.apStateMore(a),
 			info.name && info.name !== a.name ? _('Calls itself %s').format(info.name) : null, info.model, a.addr,
-			b.dn ? this.apVia(a) : null,
+			b.dn || b.nested ? this.apVia(a) : null,
 			a.parent ? _('Wired to %s on %s').format(a.parent.name, a.parent.port) : null,
 			ok && a.age != null ? _('Last report %s').format(fmt.ago(a.age * 1000)) : null ].filter(Boolean).join('\n'));
 		txt(b.kicker, _('Access point'));
 		txt(b.title, a.name);
 		txt(b.addr, a.addr || '');
-		txt(b.via, this.apVia(a));
+		txt(b.via, b.nested ? '' : this.apVia(a));
 		txt(b.up, ok && info.uptime != null ? _('up %s').format(fmt.duration(info.uptime)) : '');
 		txt(b.sub, ok ? this.apCounts(a) : this.apState(a));
 		txt(b.rateEl, ok && r ? fmt.rates(r.tx, r.rx) : '');
@@ -4535,6 +4558,9 @@ return view.extend({
 			   from the gateway (drawWires falls back to this device) */
 			if (b.ap && peer[b.under])
 				out.push({ key: 'r:' + b.id, from: peer[b.under], to: b.el, active: b.active, speed: wires.speed(b.rate) });
+			/* one under a port's node: from that node, the same way */
+			else if (b.ap && h.atPort && h.atPort[b.port])
+				out.push({ key: 'r:' + b.id, from: h.atPort[b.port], to: b.el, active: b.active, speed: wires.speed(b.rate) });
 			else if (b.ap && !(self.m && self.m.uplink && self.m.uplink.isWan))
 				out.push({ key: 'r:' + b.id, from: h.gw, to: b.el, active: b.active, speed: wires.speed(b.rate), elbow: true, alt: h.ap });
 			else
