@@ -218,7 +218,9 @@ everywhere: theme dir `vantage`, media URL `/luci-static/vantage`, uci
   fractional widths fall on one side): the rail becomes a bottom bar
   (centred, scrolling from its first item when the categories do not
   fit) with a bottom sheet for flyouts; the top bar and this bottom bar
-  are opaque, because Safari 26 colours its own bars from the fixed
+  are frosted (translucent over a blur), and solid on iPhones and iPads
+  (`@supports (-webkit-touch-callout: none)`, which only WebKit there
+  knows), because Safari 26 colours its own bars from the fixed
   elements at the page's edges and a translucent one left them in the
   other theme's colour after a switch; forms stack; the page's action
   bar keeps one row (labels wrap inside their buttons) and its Save &
