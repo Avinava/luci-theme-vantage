@@ -4067,11 +4067,11 @@ return view.extend({
 		   for the wired hosts behind it, each opening the Clients list on
 		   that access point; one not reporting has none of them */
 		this.aps().forEach(function(a) {
-			var ab = { id: ':ap:' + a.id, ap: true, apId: a.id, under: a.parent ? a.parent.id : null, ssids: [], kicker: span('vt-node-kicker'), title: span('vt-node-title'), addr: span('vt-node-sub vt-mono'),
+			var ab = { id: ':ap:' + a.id, ap: true, apId: a.id, under: a.parent ? a.parent.id : null, ssids: [], kicker: span('vt-node-kicker'), title: span('vt-node-title'), addr: span('vt-node-sub vt-mono'), via: span('vt-node-sub'),
 				up: span('vt-node-sub'), sub: span('vt-node-sub vt-tn'), rateEl: span('vt-node-sub vt-tn') };
 			ab.el = E('button', { 'type': 'button', 'class': 'vt-node vt-node-peer', 'click': function() { self.showAp(a.id); } }, [
 				E('span', { 'class': 'vt-node-ico' }, [ icon('ap') ]),
-				E('span', { 'class': 'vt-node-body' }, [ ab.kicker, ab.title, ab.addr, ab.up, ab.sub, ab.rateEl ])
+				E('span', { 'class': 'vt-node-body' }, [ ab.kicker, ab.title, ab.addr, ab.via, ab.up, ab.sub, ab.rateEl ])
 			]);
 			var acol = E('div', { 'class': 'vt-branch-ssids' });
 			a.nodes.forEach(function(n) {
@@ -4304,6 +4304,14 @@ return view.extend({
 	   all as the model gave them to it (apEntries): a MAC it reports
 	   that stayed this device's, or another's, is not here. Dimmed, with
 	   its state, while it is not reporting */
+	/* where an access point is reached: this device's port, by the user's
+	   name for it where there is one, or '' */
+	apVia: function(a) {
+		if (!a.port) return '';
+		var named = this.portName(a.port);
+		return _('via %s').format(named ? named.name + ' · ' + a.port : a.port);
+	},
+
 	updateApBranch: function(b) {
 		var a = this.aps().filter(function(x) { return x.id === b.apId; })[0];
 		if (!a) return;
@@ -4314,11 +4322,13 @@ return view.extend({
 		/* the compact line counts all in one: the split in its tooltip */
 		setTitle(b.el, [ ok ? _('Show the clients of %s').format(a.name) : this.apState(a), ok ? (b.dn ? this.apCounts(a) : null) : this.apStateMore(a),
 			info.name && info.name !== a.name ? _('Calls itself %s').format(info.name) : null, info.model, a.addr,
+			b.dn ? this.apVia(a) : null,
 			a.parent ? _('Wired to %s on %s').format(a.parent.name, a.parent.port) : null,
 			ok && a.age != null ? _('Last report %s').format(fmt.ago(a.age * 1000)) : null ].filter(Boolean).join('\n'));
 		txt(b.kicker, _('Access point'));
 		txt(b.title, a.name);
 		txt(b.addr, a.addr || '');
+		txt(b.via, this.apVia(a));
 		txt(b.up, ok && info.uptime != null ? _('up %s').format(fmt.duration(info.uptime)) : '');
 		txt(b.sub, ok ? this.apCounts(a) : this.apState(a));
 		txt(b.rateEl, ok && r ? fmt.rates(r.tx, r.rx) : '');
@@ -4372,7 +4382,7 @@ return view.extend({
 	   signal), and its rate down and up, in columns every line shares
 	   (app.css). Left out: the client rows, the signal dot of every
 	   client, a radio's generation, a network's protocol, an access
-	   point's address and uptime (in its tooltip) */
+	   point's address, port and uptime (in its tooltip) */
 	lineNodes: function(h) {
 		function span(cls) { return E('span', { 'class': cls }); }
 		function oneLine(x, name, num, weak) {

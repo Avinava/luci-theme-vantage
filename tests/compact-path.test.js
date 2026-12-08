@@ -159,9 +159,15 @@ test('compact path: every node of the branches is one line of four cells, name, 
 	assert.deepEqual(cells, [ [ '↓ 2.1 Mbit/s', '↓2.10M' ], [ '↓ 2.1 Mbit/s', '↓2.10M' ], [ 'Disabled', 'Disabled' ], [ '↓ 12.3 Mbit/s', '↓12.3M' ],
 		[ '↓ 12.3 Mbit/s', '↓12.3M' ], [ 'idle', 'idle' ], [ '↓ 1.07 Mbit/s', '↓1.07M' ], [ '↓ 1.06 Mbit/s', '↓1.06M' ], [ 'idle', 'idle' ], [ '↓ 9 kbit/s', '↓9.00k' ] ],
 		'an access point\'s node: what its rows would have added up to; none there: idle');
-	/* the access point's node: one count of all it has, its address and uptime only in its tooltip */
+	/* the access point's node: one count of all it has, its address, port and uptime only in its tooltip */
 	const peer = p.find('vt-node-peer')[0];
-	assert.doesNotMatch(peer.textContent, /192\.0\.2\.10|up 1h/);
+	assert.doesNotMatch(peer.textContent, /192\.0\.2\.10|up 1h|via /);
+	assert.match(peer.getAttribute('title'), /\nvia lan1(\n|$)/, 'its port: in its tooltip too');
+	self.portNames = load('vantage.names').portMap([ { '.type': 'port', device: 'lan1', name: 'Office switch' } ]);
+	self.updateHero();
+	assert.match(peer.getAttribute('title'), /\nvia Office switch · lan1(\n|$)/);
+	self.portNames = null;
+	self.updateHero();
 	assert.match(peer.getAttribute('title'), /^Show the clients of ap-hall\n2 clients · 2 wired\n[\s\S]*192\.0\.2\.10/, 'the split of its count, its address: in its tooltip');
 	assert.doesNotMatch(hero(routerModel([ hall() ]), 'full', RATES).el.path.find('vt-node-peer')[0].getAttribute('title'), /2 wired/, 'the card has them in its body');
 	/* the same classes as the cards: idle, off */
@@ -208,7 +214,7 @@ test('compact path: a line\'s tooltip carries its full name first, unless it nam
 		'Wired',
 		'lan1 · ap-hall\nShow the devices on lan1\nPort total: ↓ 12.3 Mbit/s · ↑ 1 kbit/s',
 		'Show the devices on lan2\nPort total: ↓ 0 bit/s · ↑ 0 bit/s',
-		'Show the clients of ap-hall\n2 clients · 2 wired\nCalls itself OpenWrt\nExample AP\n192.0.2.10\nLast report 3 s ago',
+		'Show the clients of ap-hall\n2 clients · 2 wired\nCalls itself OpenWrt\nExample AP\n192.0.2.10\nvia lan1\nLast report 3 s ago',
 		'5 GHz Hall\nphy1-ap0 · 02:00:5E:10:00:11 · channel 36 · 5180 MHz',
 		'2.4 GHz Hall-IoT\nphy0-ap0 · 02:00:5E:10:00:12 · channel 6 · 2437 MHz',
 		'Wired\nShow the wired devices of ap-hall'
