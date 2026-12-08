@@ -2990,7 +2990,12 @@ test('paired access points: a branch each with the pairing name and the address 
 	const path = self.el.path;
 	assert.equal(path.getAttribute('class'), 'vt-path vt-path-mesh', 'a router (WAN uplink): no sibling layout');
 	const peer = path.find('vt-node-peer')[0];
-	assert.deepEqual(peer.find('vt-node-body')[0].children.map(n => n.textContent), [ 'Access point', 'ap-hall', '192.0.2.10', 'up 1h 0m', '1 client · 2 wired', '↓ 73.0  ↑ 12.0 kbit/s' ]);
+	assert.deepEqual(peer.find('vt-node-body')[0].children.map(n => n.textContent), [ 'Access point', 'ap-hall', '192.0.2.10', 'via lan1', 'up 1h 0m', '1 client · 2 wired', '↓ 73.0  ↑ 12.0 kbit/s' ]);
+	/* the port by the user's name for it, written at the next poll */
+	self.portNames = load('vantage.names').portMap([ { '.type': 'port', device: 'lan1', name: 'Office switch' } ]);
+	self.updateHero();
+	assert.equal(peer.find('vt-node-body')[0].children[3].textContent, 'via Office switch · lan1');
+	self.portNames = null;
 	assert.match(peer.getAttribute('title'), /Calls itself OpenWrt\nExample AP\n192\.0\.2\.10/, 'what it calls itself only as a detail');
 	assert.ok(!path.all().some(n => n.tag === 'a' && /ap-hall|192\.0\.2\.10/.test(n.html())), 'no link to the access point');
 	assert.deepEqual([ self.hero.gwKicker.textContent, self.hero.gwTitle.textContent, self.hero.gw.getAttribute('title') ], [ 'Internet', '203.0.113.2', 'Gateway 192.0.2.10' ],
@@ -3023,9 +3028,9 @@ test('paired access points: one not reporting is dimmed with its state, without 
 		const self = hero(apModel({ aps: [ hall(extra) ] }));
 		const peer = self.el.path.find('vt-node-peer')[0];
 		assert.match(peer.getAttribute('class'), /vt-node-off/);
-		assert.equal(peer.find('vt-node-body')[0].children[4].textContent, text);
+		assert.equal(peer.find('vt-node-body')[0].children[5].textContent, text);
 		assert.deepEqual(peer.getAttribute('title').split('\n').slice(0, more ? 2 : 1), more ? [ text, more ] : [ text ]);
-		assert.equal(peer.find('vt-node-body')[0].children[5].textContent, '', 'no rates');
+		assert.equal(peer.find('vt-node-body')[0].children[6].textContent, '', 'no rates');
 		const branch = self.el.path.find('vt-branch-peer')[0];
 		assert.equal(branch.find('vt-node-ssid').length + branch.find('vt-leaf-row').length, 0, extra.state);
 		assert.equal(self.m.clients.filter(c => c.ap).length, 0);
@@ -3109,7 +3114,7 @@ test('paired access points: a host moved from the wired list to an access point\
 	assert.deepEqual(m.clients.filter(c => self.matches(c)).map(c => c.name), [ 'phone', 'printer' ]);
 	/* its branch: 2 clients, the printer's row on its SSID by the router's name */
 	const peer = self.el.path.find('vt-node-peer')[0];
-	assert.equal(peer.find('vt-node-body')[0].children[4].textContent, '2 clients · 1 wired', 'as the chips: the printer is a client now');
+	assert.equal(peer.find('vt-node-body')[0].children[5].textContent, '2 clients · 1 wired', 'as the chips: the printer is a client now');
 	const ssid = self.el.path.find('vt-branch-peer')[0].find('vt-node-ssid')[0];
 	assert.deepEqual(ssid.find('vt-leaf-name').map(n => n.textContent), [ 'printer', 'phone' ]);
 	assert.equal(ssid.find('vt-node-sub')[0].textContent, '2 clients');
@@ -3131,8 +3136,8 @@ test('paired access points: a MAC an access point claims that stayed this device
 	const self = hero(m);
 	const branch = self.el.path.find('vt-branch-peer')[0], peer = branch.find('vt-node-peer')[0];
 	assert.deepEqual(branch.find('vt-leaf-row').map(r => r.children.map(c => c.textContent)), [ [ 'phone', '192.0.2.121', '-60', '↓64.0k', '↑8.00k' ] ]);
-	assert.equal(peer.find('vt-node-body')[0].children[4].textContent, '1 client');
-	assert.equal(peer.find('vt-node-body')[0].children[5].textContent, '↓ 64.0  ↑ 8 kbit/s', 'its traffic: its one station\'s');
+	assert.equal(peer.find('vt-node-body')[0].children[5].textContent, '1 client');
+	assert.equal(peer.find('vt-node-body')[0].children[6].textContent, '↓ 64.0  ↑ 8 kbit/s', 'its traffic: its one station\'s');
 	assert.equal(branch.find('vt-node-ssid').length, 1, 'no wired node: no host is behind it');
 	self.ui = { kind: 'wifi', chip: 'all', filter: '' };
 	assert.deepEqual(self.filterDefs().filter(d => /^ap:/.test(d[0])).map(d => d.slice(1, 3)), [ [ 'Via ap-hall', 1 ] ], 'the chip agrees');
@@ -3144,7 +3149,7 @@ test('paired access points: a MAC an access point claims that stayed this device
 	const both = hero(two);
 	const branches = both.el.path.find('vt-branch-peer');
 	assert.deepEqual(branches.map(b => b.find('vt-leaf-row').length), [ 0, 1 ]);
-	assert.deepEqual(branches.map(b => b.find('vt-node-peer')[0].find('vt-node-body')[0].children[4].textContent), [ '0 clients', '1 client' ]);
+	assert.deepEqual(branches.map(b => b.find('vt-node-peer')[0].find('vt-node-body')[0].children[5].textContent), [ '0 clients', '1 client' ]);
 	assert.deepEqual(branches.map(b => b.find('vt-node-ssid')[0].find('vt-node-sub')[0].textContent), [ '0 clients', '1 client' ]);
 	both.ui = { kind: 'wifi', chip: 'all', filter: '' };
 	assert.deepEqual(both.filterDefs().filter(d => /^ap:/.test(d[0])).map(d => d.slice(1, 3)), [ [ 'Via ap-den', 1 ] ]);
