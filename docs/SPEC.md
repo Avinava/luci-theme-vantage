@@ -882,10 +882,15 @@ percent smaller than the text around it so it looks the same size.
   that page; an object that goes away later is asked for once a minute.
   A call that fails otherwise is asked again with the next slow poll;
   the last answer stands while it is under a minute old. The tile
-  exists from the first answer that can be read, or that is the
-  plugin's own error in place of the maps (#205: "can't tell" from the
-  start, not no tile), and then stays for the
-  session; its layout is the WireGuard tile's: the same stored layouts,
+  exists from the page's first question, so from its first paint: until
+  an answer is in it says "Reading the port maps…" (#205: it used to
+  come with the first answer, and a plugin that answered after the 2 s
+  left the page without it for seconds to minutes, again on every
+  reload). A first answer that cannot be read, a failed call, or the
+  plugin's own error in place of the maps says "Can't tell right now",
+  never "no maps". The tile then stays for the session, and goes again
+  only where the first answer says the call is not there. Its layout
+  is the WireGuard tile's: the same stored layouts,
   one that does not mention it gets it where the default has it (after
   the WireGuard tile, two columns wide on a wide screen), and one
   arranged without it keeps its stored entry.

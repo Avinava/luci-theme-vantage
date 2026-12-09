@@ -7,6 +7,16 @@ packages are listed at
 <https://github.com/anothaDev/luci-theme-vantage/releases> and in the
 [signed repositories](https://anothadev.github.io/luci-theme-vantage/).
 
+## 1.3.4 - unreleased
+
+- **UPnP tile: there from the start** (#205,
+  [@VIKINGYFY](https://github.com/VIKINGYFY)). The tile came with the
+  UPnP app's first answer, so where that answer took more than two
+  seconds the dashboard opened without it, and it turned up some
+  seconds or minutes later, again after every reload. It is now there
+  when the page opens and says "Reading the port maps…" until the
+  answer is in.
+
 ## 1.3.3 - 2026-12-08
 
 - **Theme: Text size under Appearance** (#208,

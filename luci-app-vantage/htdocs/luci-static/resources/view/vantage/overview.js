@@ -1526,7 +1526,8 @@ return view.extend({
 
 	/* LuCI's UPnP status for a slow poll, as askWireguard asks for its
 	   WireGuard status: { reply, at } (reply null: the call failed, and
-	   the tile cannot tell) or null, kept in this.upnpLast. Asked only
+	   the tile cannot tell; at 0 too: asked and not yet answered, upnpHas)
+	   or null, kept in this.upnpLast. Asked only
 	   where LuCI's menu, as it was loaded for this page, has the UPnP
 	   page for this login (upnpPage, looked up once: upnpMay): without
 	   the package, or for a login without its group, the dashboard
@@ -1546,7 +1547,7 @@ return view.extend({
 	askUpnp: function() {
 		var self = this, now = Date.now(), w = this.upnpWait;
 		if (this.upnpOff) return Promise.resolve(null);
-		if (this.upnpCall || (w && now >= w.from && now < w.until)) return Promise.resolve(this.upnpLast || null);
+		if (this.upnpCall || (w && now >= w.from && now < w.until)) return Promise.resolve(this.upnpHas());
 		if (!this.upnpMay) this.upnpMay = L.resolveDefault(ui.menu.load(), null).then(upnpPage);
 		return this.upnpMay.then(function(may) {
 			if (may !== true) { self.upnpOff = true; return null; }
@@ -1565,11 +1566,21 @@ return view.extend({
 				self.upnpWait = wait ? { from: at, until: at + wait } : null;
 				return self.upnpLast;
 			});
+			/* this page asks: until the first answer a poll has that none is in yet (upnpHas) */
+			self.upnpAsks = true;
 			return new Promise(function(resolve) {
-				var timer = setTimeout(function() { resolve(self.upnpLast || null); }, UPNP_WAIT_MS);
+				var timer = setTimeout(function() { resolve(self.upnpHas()); }, UPNP_WAIT_MS);
 				call.then(function(v) { clearTimeout(timer); resolve(v); });
 			});
 		});
+	},
+
+	/* what a poll has of it without asking: the last answer; before the
+	   first one, on a page that asks, that none has come in yet (at 0:
+	   the tile is there and says it is reading, #205); null where the
+	   page does not ask */
+	upnpHas: function() {
+		return this.upnpLast || (this.upnpAsks === true && !this.upnpOff ? { reply: null, at: 0 } : null);
 	},
 
 	/* The provider tiles' answers for a slow poll: { id: { data, at,
@@ -1708,7 +1719,7 @@ return view.extend({
 		   (askWireguard): its last answer between slow polls */
 		var tunnels = slow ? this.askWireguard() : Promise.resolve(this.wgLast || null);
 		/* and LuCI's UPnP status (askUpnp), likewise */
-		var mapped = slow ? this.askUpnp() : Promise.resolve(this.upnpLast || null);
+		var mapped = slow ? this.askUpnp() : Promise.resolve(this.upnpHas());
 		/* and so do the provider tiles (askTiles): their last answers between slow polls */
 		var provided = slow ? this.askTiles() : Promise.resolve(this.tileAnswers());
 		var traffic = this.takeTraffic(slow);
@@ -2211,14 +2222,18 @@ return view.extend({
 	   whether the reply had more than were looked at, and when it came
 	   in; or null where there is none to read (a failed call, a reply
 	   not in the plugin's form, rules of which none can be read, the
-	   plugin's own error in their place): not "no maps". The first
-	   answer of the plugin's, its maps or its error, makes the tile,
-	   which then stays for the session (m.upnp), as a tunnel keeps the
-	   WireGuard tile */
+	   plugin's own error in their place): not "no maps". The tile is
+	   there from the page's first question (#205: a slow first answer
+	   left the page without it, on every reload), reading until an
+	   answer has come in (upnpReading), and then stays for the session
+	   (m.upnp), as a tunnel keeps the WireGuard tile; it goes again only
+	   where the first answer says the call is not there (upnpOff) */
 	noteUpnp: function(m, u) {
 		var st = this.st, r = u && u.reply ? model.upnp(u.reply) : null;
 		st.upnp = r && !r.failed ? { maps: r.maps, more: r.more, at: u.at } : null;
-		if (r) st.upnpSeen = true;
+		st.upnpReading = !!u && !u.reply && !u.at;
+		if (u) st.upnpSeen = true;
+		else if (this.upnpOff === true) st.upnpSeen = false;
 		m.upnp = st.upnpSeen === true;
 	},
 
@@ -5960,7 +5975,8 @@ return view.extend({
 	   Only read, and neutral: each map passed the router's own rules
 	   for them, and a port says nothing certain of what listens there.
 	   A reply that cannot be read, or none, says so in words, never
-	   that there are no maps. LuCI's plugin lists the IPv4 maps only:
+	   that there are no maps; before the first answer, that the maps
+	   are being read. LuCI's plugin lists the IPv4 maps only:
 	   the count and the empty tile say IPv4, and a footnote that
 	   openings for IPv6 addresses are not listed. A reply cut at the
 	   model's cap counts "or more" */
@@ -5970,7 +5986,7 @@ return view.extend({
 		txt(el.upnpSum, !n ? '' : (u.more ? fmt.N_(n, '%d or more IPv4 port map', '%d or more IPv4 port maps') : fmt.N_(n, '%d IPv4 port map', '%d IPv4 port maps')).format(n));
 		var foot = E('p', { 'class': 'vt-hint vt-upnp-foot' }, [ _('Ports opened for IPv6 addresses are not listed here.') ]);
 		if (!n) {
-			patch(el.upnp, [ E('p', { 'class': 'vt-empty-inline' }, [ u ? _('No IPv4 port maps right now.') : _('Can\'t tell right now: the port maps could not be read.') ]), u ? foot : '' ]);
+			patch(el.upnp, [ E('p', { 'class': 'vt-empty-inline' }, [ u ? _('No IPv4 port maps right now.') : this.st.upnpReading ? _('Reading the port maps…') : _('Can\'t tell right now: the port maps could not be read.') ]), u ? foot : '' ]);
 			return;
 		}
 		var who = Object.create(null), age = (Date.now() - u.at) / 1000, all = this.ui.upnpOpen === true;

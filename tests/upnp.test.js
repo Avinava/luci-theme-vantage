@@ -247,8 +247,14 @@ test('UPnP: a slow call holds up no poll: the last answer meanwhile, no second c
 		const one = { rules: [ rule('TCP', 80, '192.0.2.5', 80) ] }, two = { rules: [] };
 		let late = null;
 		c.answer = () => new Promise(r => { late = r; });
-		/* the page's first poll: no answer in time, no tile yet; it does not wait on */
-		assert.equal(await c.poll(0), null);
+		/* the page's first poll: no answer in time, and it does not wait on; asked and not yet answered (at 0): the
+		   tile is there and reading (#205), also between a low-power router's slow polls */
+		assert.deepEqual(await c.poll(0), { reply: null, at: 0 });
+		assert.deepEqual(await c.poll(5e3), { reply: null, at: 0 }, 'still out');
+		c.low = true;
+		assert.deepEqual(await c.poll(5e3), { reply: null, at: 0 }, 'a quick poll: the same');
+		c.low = false;
+		c.t -= 10e3;
 		assert.equal(c.asked, 1);
 		late(one);
 		await new Promise(r => saved(r, 0));
@@ -285,6 +291,28 @@ test('UPnP: where the first answer says the call is not there, never again; any 
 		assert.equal(await c.poll(3600e3), null);
 		assert.equal(c.asked, asked + 1, text);
 	}
+	/* the same answer coming late: reading until it is in, then nothing, and the tile goes with it */
+	const saved = global.setTimeout;
+	global.setTimeout = (f, ms) => saved(f, ms === 2000 ? 5 : ms);
+	try {
+		c.fresh();
+		const asked = c.asked;
+		let late = null;
+		c.answer = () => new Promise((r, no) => { late = no; });
+		assert.deepEqual(await c.poll(5e3), { reply: null, at: 0 });
+		const m = {};
+		c.self.st = {};
+		c.self.noteUpnp(m, c.self.upnpHas());
+		assert.deepEqual([ m.upnp, c.self.st.upnpReading ], [ true, true ]);
+		late(new Error(GONE));
+		await new Promise(r => saved(r, 0));
+		assert.equal(await c.poll(5e3), null);
+		c.self.noteUpnp(m, null);
+		assert.deepEqual([ m.upnp, c.self.st.upnpReading ], [ false, false ], 'the call is not there: no tile');
+		c.answer = () => Promise.resolve({ rules: [] });
+		assert.equal(await c.poll(3600e3), null);
+		assert.equal(c.asked, asked + 1);
+	} finally { global.setTimeout = saved; }
 	/* a failure that says nothing of the call: the tile cannot tell (reply null), and the next poll asks again */
 	for (const fail of [ () => Promise.reject(new Error('XHR request timed out')), () => Promise.reject(new Error('RPC call to luci.upnp/get_status failed with ubus code 7: Request timeout')),
 		() => Promise.reject(null), () => Promise.resolve('x'), () => Promise.resolve([ 1 ]), () => Promise.resolve(null) ]) {
@@ -334,29 +362,42 @@ test('UPnP: a call that fails is not "no maps": the last answer for a minute, th
 /* what a poll's answer becomes: st.upnp, and whether the tile exists (m.upnp) */
 function noted(self, u) { const m = {}; self.noteUpnp(m, u); return m.upnp; }
 
-test('UPnP: the tile exists from the first answer that can be read, maps or none, and stays for the session', () => {
+test('UPnP: the tile exists from the page\'s first question, reading until an answer is in, and stays for the session', () => {
 	const self = Object.create(view);
 	self.st = {};
-	for (const u of [ null, { reply: null, at: 1 }, { reply: {}, at: 1 }, { reply: { rules: 'x' }, at: 1 }, { reply: { rules: [ 'x', {} ] }, at: 1 } ]) {
-		assert.equal(noted(self, u), false, JSON.stringify(u));
-		assert.equal(self.st.upnp, null);
+	/* a page that does not ask (no UPnP page in LuCI's menu for this login): no tile */
+	assert.equal(noted(self, null), false);
+	assert.deepEqual([ self.st.upnp, self.st.upnpReading ], [ null, false ]);
+	/* asked, not yet answered (#205: a slow first answer left the page without the tile, again on every reload) */
+	assert.equal(noted(self, { reply: null, at: 0 }), true);
+	assert.deepEqual([ self.st.upnp, self.st.upnpReading ], [ null, true ]);
+	/* a first answer that cannot be read, or a call that failed: the tile stays and cannot tell; it is not reading */
+	for (const u of [ { reply: null, at: 1 }, { reply: {}, at: 1 }, { reply: { rules: 'x' }, at: 1 }, { reply: { rules: [ 'x', {} ] }, at: 1 } ]) {
+		const one = Object.assign(Object.create(view), { st: {} });
+		assert.equal(noted(one, u), true, JSON.stringify(u));
+		assert.deepEqual([ one.st.upnp, one.st.upnpReading ], [ null, false ], JSON.stringify(u));
 	}
-	/* the plugin's own error as the first answer (#205: it never read the firewall for this router): the tile is there
-	   and cannot tell, where it used to stay away until a readable answer had come */
+	/* the plugin's own error as the first answer (#205: it never read the firewall for this router): not "no maps" */
 	const failing = Object.assign(Object.create(view), { st: {} });
 	assert.equal(noted(failing, { reply: { rules: [], error: 'Unable to read port mapping firewall rules' }, at: 1 }), true);
 	assert.equal(failing.st.upnp, null, 'not "no maps"');
 	assert.equal(noted(self, { reply: { rules: [] }, at: 5 }), true, 'the service on with no map, or off: no map either way');
-	assert.deepEqual(self.st.upnp, { maps: [], more: false, at: 5 });
+	assert.deepEqual([ self.st.upnp, self.st.upnpReading ], [ { maps: [], more: false, at: 5 }, false ]);
 	/* a failed call, an answer that cannot be read: the tile stays and has nothing to read (not "no maps") */
 	assert.equal(noted(self, { reply: null, at: 10 }), true);
 	assert.equal(self.st.upnp, null);
 	assert.equal(noted(self, { reply: { rules: {} }, at: 15 }), true);
 	assert.equal(self.st.upnp, null);
-	assert.equal(noted(self, null), true);
+	assert.equal(noted(self, null), true, 'a poll without it keeps the tile');
+	/* it goes only where the page stopped asking: the first answer said the call is not there */
+	self.upnpOff = true;
+	assert.equal(noted(self, null), false);
 	/* a rebuild of the model (names resolved) keeps it */
 	assert.match(VIEW_SRC, /this\.notePorts\(m\);\n\t\tm\.upnp = st\.upnpSeen === true;\n/);
 	assert.match(VIEW_SRC, /this\.notePorts\(m\);\n\t\tthis\.noteUpnp\(m, raw\.upnp\);\n/);
+	/* and a poll that does not ask has what the last one had: the last answer, or that none is in yet */
+	assert.match(VIEW_SRC, /var mapped = slow \? this\.askUpnp\(\) : Promise\.resolve\(this\.upnpHas\(\)\);/);
+	assert.doesNotMatch(VIEW_SRC, /upnpLast \|\| null/);
 });
 
 const T = 1700000000;
@@ -452,6 +493,16 @@ test('UPnP tile: no map, or nothing to read, said in words, never an all-clear f
 	/* no tile: nothing painted */
 	const off = tile(undefined);
 	assert.deepEqual([ off.m.upnp, off.el.upnp.childNodes.length, off.el.upnpSum.textContent ], [ false, 0, '' ]);
+	/* asked and not yet answered: the tile, and that it is reading; no count, no footnote, no "can't tell" */
+	const reading = tile(undefined);
+	reading.m.upnp = noted(reading, { reply: null, at: 0 });
+	reading.paintUpnp();
+	assert.deepEqual([ reading.m.upnp, reading.el.upnp.children.map(n => [ n.tag, n.getAttribute('class'), n.textContent ]), reading.el.upnpSum.textContent ],
+		[ true, [ [ 'p', 'vt-empty-inline', 'Reading the port maps…' ] ], '' ]);
+	/* its answer: the maps in its place */
+	tile(EIGHT(), 0, reading);
+	assert.equal(rows(reading).length, 6);
+	assert.doesNotMatch(reading.el.upnp.textContent, /Reading/);
 	/* the plugin's own error from the first answer on (#205): the tile, and that it cannot tell */
 	const failing = tile({ rules: [], error: 'Unable to read port mapping firewall rules' });
 	assert.deepEqual([ failing.m.upnp, failing.el.upnp.textContent, failing.el.upnpSum.textContent ], [ true, 'Can\'t tell right now: the port maps could not be read.', '' ]);
