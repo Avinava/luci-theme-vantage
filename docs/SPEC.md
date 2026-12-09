@@ -993,6 +993,26 @@ percent smaller than the text around it so it looks the same size.
   without samples (page hidden, failed polls) is hatched as "no data".
   The pick is saved with the layout and validated on read; the tile's
   size and place don't change with it.
+- **Path nodes, one anatomy**: the cards of the full path carry a title
+  (what it is, or its name), one line of data and the rate, ↓ and ↑ as
+  `fmt.rates` gives them, on every node that has one (a radio and the Wired
+  node too). No label above a title that only names the kind: the icon
+  does (a paired access point), or the title does (Wired); a Wi-Fi network
+  and a Wired card carry a muted Wi-Fi or wired icon in their top right
+  corner, not in the accent colour (the compact line has none); the Internet
+  and this device's nodes keep theirs, which also name them for a screen
+  reader and tell the Internet from a gateway. A paired access point's card
+  is its title, its address and stations in one line, its port (unless it
+  is drawn under that port) and its rate; its uptime is in its tooltip.
+  An SSID under an access point has its signal dots as the router's own
+  have, and a network with a weak client says so in words ("1 weak")
+  beside its count, as the compact line's label does; the gateway's
+  state and an access point's address and counts wrap on a narrow card,
+  never cut. One device has one accent: a port named as an access point loses
+  the access point's styling where a paired access point is drawn under it.
+  An access point's networks stay set in under its card, as before: flush
+  with it they read as its siblings and their client rows lose their
+  names. A port the user named shows the port in its data line.
 - **Network path, compact** (#157): under "Customize", beside the chart
   style, "Network path" picks Full (the default: the path's cards as
   they are) or "Compact, one line each", saved as the chart style

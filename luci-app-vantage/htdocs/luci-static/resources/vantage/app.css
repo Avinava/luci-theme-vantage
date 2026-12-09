@@ -828,6 +828,9 @@ html[data-darkmode="true"] .vt-app {
 	background: var(--vt-surface-3); color: var(--vt-text-2);
 }
 .vt-app .vt-node-ico .vt-ico { width: 1.25rem; height: 1.25rem; }
+/* the kind of a Wi-Fi or wired card: muted, in the corner, over no text (a title never reaches it) */
+.vt-app .vt-node-kind { position: absolute; top: .5rem; right: .625rem; display: inline-flex; color: var(--vt-text-3); pointer-events: none; }
+.vt-app .vt-node-ssid:has(> .vt-node-kind) .vt-node-title, .vt-app .vt-node-radio:has(> .vt-node-kind) .vt-node-title { padding-inline-end: 1.5rem; }
 .vt-app .vt-node-gw { justify-self: stretch; align-self: center; }
 .vt-app .vt-node-ap { justify-self: stretch; align-self: center; padding: .75rem; border-color: color-mix(in oklab, var(--vt-accent-line) 40%, var(--vt-line)); }
 .vt-app .vt-node-ap .vt-node-ico { background: var(--vt-accent-fill); color: var(--vt-accent-fill-ink); }
@@ -873,6 +876,10 @@ html[data-darkmode="true"] .vt-app {
 .vt-app .vt-path-mesh .vt-node-peer .vt-node-ico { background: var(--vt-accent-fill); color: var(--vt-accent-fill-ink); }
 .vt-app .vt-path-mesh .vt-node-peer .vt-node-title { font-size: var(--vt-fs-md); }
 .vt-app .vt-path-mesh .vt-node-peer .vt-node-kicker { display: block; overflow: hidden; text-overflow: ellipsis; }
+/* the gateway's state is the title ("No default route"): wrapped, never cut */
+.vt-app .vt-path-mesh .vt-node-gw .vt-node-title { white-space: normal; overflow-wrap: anywhere; }
+/* its address and counts are one line of data: wrapped on a narrow card, never cut */
+.vt-app .vt-path-mesh .vt-node-peer .vt-node-sub { white-space: normal; overflow-wrap: anywhere; }
 /* the paired access points, after this device's own branches */
 /* an access point plugged into another: its branch further in, a step a
    level (--vt-nest: wider where the path is wide, below) */

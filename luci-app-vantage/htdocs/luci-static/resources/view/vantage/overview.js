@@ -482,6 +482,11 @@ function svgRect(x, y, w, h, rx, cls) {
 	return r;
 }
 
+/* what a card is, without a label: a muted icon in its corner (Wi-Fi or wired) */
+function kindIcon(name) {
+	return E('span', { 'class': 'vt-node-kind' }, [ icon(name, 'vt-ico-sm') ]);
+}
+
 function icon(name, cls) {
 	var s = svgRoot('vt-ico' + (cls ? ' ' + cls : ''), '0 0 24 24');
 	var list = Object.prototype.hasOwnProperty.call(ICONS, name) ? ICONS[name] : ICONS.device;
@@ -4001,8 +4006,9 @@ return view.extend({
 		function portNode(p, own) {
 			var named = self.portName(p);
 			var sn = { id: 'port:' + p, port: p, name: E('span'), count: span('vt-tn'), rate: own ? null : span('vt-node-sub vt-tn'),
-				/* one named as an access point's looks like a paired one */
-				cls: named && named.icon === 'ap' ? ' vt-node-port-ap' : '' };
+				/* one named as an access point's looks like a paired one, unless
+				   the paired one is drawn under it: that is the device's accent */
+				cls: named && named.icon === 'ap' && heardOn.indexOf(p) < 0 ? ' vt-node-port-ap' : '' };
 			sn.el = E('button', { 'type': 'button', 'class': 'vt-node vt-node-ssid' + sn.cls, 'click': function() { self.showWired(p); } },
 				(named && named.icon ? [ E('span', { 'class': 'vt-node-ico' }, [ icon(named.icon) ]) ] : []).concat([
 					E('span', { 'class': 'vt-node-body' }, [ E('span', { 'class': 'vt-node-title vt-ssid-name' }, [ sn.name ]), E('span', { 'class': 'vt-node-sub' }, [ sn.count ]) ].concat(sn.rate ? [ sn.rate ] : []))
@@ -4047,7 +4053,8 @@ return view.extend({
 					sn.title = E('span', { 'class': 'vt-node-title vt-ssid-name' }, [ sn.name ]);
 					sn.el = E('button', { 'type': 'button', 'class': 'vt-node vt-node-ssid',
 						'click': function() { self.filterSsid(sn.data.ssid, sn.data.band); } }, [
-						E('span', { 'class': 'vt-node-body' }, [ sn.title, E('span', { 'class': 'vt-node-sub' }, [ sn.dots, sn.count ]) ].concat(sn.rows ? [ sn.rows ] : []))
+						E('span', { 'class': 'vt-node-body' }, [ sn.title, E('span', { 'class': 'vt-node-sub' }, [ sn.dots, sn.count ]) ].concat(sn.rows ? [ sn.rows ] : [])),
+						kindIcon('wifi')
 					]);
 					b.ssids.push(sn);
 					col.appendChild(sn.el);
@@ -4063,9 +4070,10 @@ return view.extend({
 		   is no interface's name */
 		var ports = this.wiredPorts().filter(function(p) { return owned.indexOf(p) < 0; });
 		if (ports.length) {
-			var wb = { id: ':wired', wired: true, ssids: [], title: span('vt-node-title vt-tn'), sub: span('vt-node-sub vt-tn') };
+			var wb = { id: ':wired', wired: true, ssids: [], title: span('vt-node-sub vt-tn'), sub: span('vt-node-sub vt-tn') };
 			wb.el = E('button', { 'type': 'button', 'class': 'vt-node vt-node-radio', 'click': function() { self.showWired(null); } }, [
-				E('span', { 'class': 'vt-node-body' }, [ E('span', { 'class': 'vt-node-kicker' }, [ _('Wired') ]), wb.title, wb.sub ])
+				E('span', { 'class': 'vt-node-body' }, [ E('span', { 'class': 'vt-node-title' }, [ _('Wired') ]), wb.title, wb.sub ]),
+				kindIcon('port')
 			]);
 			var wcol = E('div', { 'class': 'vt-branch-ssids' });
 			/* ports with access points under them last: the others stay
@@ -4083,17 +4091,18 @@ return view.extend({
 		   for the wired hosts behind it, each opening the Clients list on
 		   that access point; one not reporting has none of them */
 		this.aps().forEach(function(a) {
-			var ab = { id: ':ap:' + a.id, ap: true, apId: a.id, under: a.parent ? a.parent.id : null, port: a.port, ssids: [], kicker: span('vt-node-kicker'), title: span('vt-node-title'), addr: span('vt-node-sub vt-mono'), via: span('vt-node-sub'),
-				up: span('vt-node-sub'), sub: span('vt-node-sub vt-tn'), rateEl: span('vt-node-sub vt-tn') };
+			var ab = { id: ':ap:' + a.id, ap: true, apId: a.id, under: a.parent ? a.parent.id : null, port: a.port, ssids: [], title: span('vt-node-title'), addr: span('vt-node-sub vt-mono'), via: span('vt-node-sub'),
+				sub: span('vt-node-sub vt-tn'), rateEl: span('vt-node-sub vt-tn') };
 			ab.el = E('button', { 'type': 'button', 'class': 'vt-node vt-node-peer', 'click': function() { self.showAp(a.id); } }, [
 				E('span', { 'class': 'vt-node-ico' }, [ icon('ap') ]),
-				E('span', { 'class': 'vt-node-body' }, [ ab.kicker, ab.title, ab.addr, ab.via, ab.up, ab.sub, ab.rateEl ])
+				E('span', { 'class': 'vt-node-body' }, [ ab.title, ab.addr, ab.via, ab.sub, ab.rateEl ])
 			]);
 			var acol = E('div', { 'class': 'vt-branch-ssids' });
 			a.nodes.forEach(function(n) {
-				var sn = { id: 's:' + n.id, node: n.id, badge: span('vt-band'), name: E('span'), count: span('vt-tn'), rows: span('vt-leaf-rows') };
+				var sn = { id: 's:' + n.id, node: n.id, badge: span('vt-band'), name: E('span'), dots: span('vt-dots'), count: span('vt-tn'), rows: span('vt-leaf-rows') };
 				sn.el = E('button', { 'type': 'button', 'class': 'vt-node vt-node-ssid', 'click': function() { self.showAp(a.id); } }, [
-					E('span', { 'class': 'vt-node-body' }, [ E('span', { 'class': 'vt-node-title vt-ssid-name' }, [ sn.badge, ' ', sn.name ]), E('span', { 'class': 'vt-node-sub' }, [ sn.count ]), sn.rows ])
+					E('span', { 'class': 'vt-node-body' }, [ E('span', { 'class': 'vt-node-title vt-ssid-name' }, [ sn.badge, ' ', sn.name ]), E('span', { 'class': 'vt-node-sub' }, [ sn.dots, sn.count ]), sn.rows ]),
+					kindIcon('wifi')
 				]);
 				ab.ssids.push(sn);
 				acol.appendChild(sn.el);
@@ -4102,7 +4111,8 @@ return view.extend({
 			if (a.wired) {
 				var wn = { id: 'w', wiredNode: true, name: E('span'), count: span('vt-tn'), rows: span('vt-leaf-rows') };
 				wn.el = E('button', { 'type': 'button', 'class': 'vt-node vt-node-ssid', 'click': function() { self.showWired(null, a.id); } }, [
-					E('span', { 'class': 'vt-node-body' }, [ E('span', { 'class': 'vt-node-title vt-ssid-name' }, [ wn.name ]), E('span', { 'class': 'vt-node-sub' }, [ wn.count ]), wn.rows ])
+					E('span', { 'class': 'vt-node-body' }, [ E('span', { 'class': 'vt-node-title vt-ssid-name' }, [ wn.name ]), E('span', { 'class': 'vt-node-sub' }, [ wn.count ]), wn.rows ]),
+					kindIcon('port')
 				]);
 				ab.ssids.push(wn);
 				acol.appendChild(wn.el);
@@ -4246,7 +4256,7 @@ return view.extend({
 			txt(b.badge, wifi.bandLabel(r.band));
 			txt(b.gen, r.gen || '');
 			txt(b.title, r.channel ? _('Ch %d · %d MHz').format(r.channel, r.width || 20) : _('Channel —'));
-			txt(b.sub, r.disabled ? _('Disabled') : !r.up ? _('Down', 'vantage') : rr ? '↓ ' + fmt.bits(rr.tx) : fmt.DASH);
+			txt(b.sub, r.disabled ? _('Disabled') : !r.up ? _('Down', 'vantage') : rr ? fmt.rates(rr.tx, rr.rx) : fmt.DASH);
 			b.active = !!(rr && rr.rx + rr.tx > 50e3);
 			b.rate = rr ? rr.rx + rr.tx : 0;
 			if (h.compact) self.paintLine(b, rr || null, r.disabled ? _('Disabled') : !r.up ? _('Down', 'vantage') : null);
@@ -4266,7 +4276,10 @@ return view.extend({
 				setClass(sn.el, 'vt-node vt-node-ssid' + (s.clients ? '' : ' vt-node-idle'));
 				setTitle(sn.el, (s.mode === 'mesh' ? _('Show the peers of %s') : _('Show the clients of %s')).format(s.ssid) + (tone ? '\n' + s.security.long : ''));
 				txt(sn.name, s.ssid || _('(hidden)'));
-				txt(sn.count, self.ssidCount(s));
+				/* a weak client in words beside the dots, so colour is not all there is
+				   (the compact line has its own dot and its label says it) */
+				var weakN = h.compact ? 0 : self.weakOf(m.clients.filter(function(c) { return c.ssidId === s.id; })).length;
+				txt(sn.count, self.ssidCount(s) + (weakN ? ' · ' + _('%d weak').format(weakN) : ''));
 				var dots = m.clients.filter(function(c) { return c.ssidId === s.id; }).slice(0, 8);
 				var sig = dots.map(function(c) { return c.level.level + ' ' + c.name + ' · ' + fmt.dbm(c.signal); }).join('\n');
 				if (sn.sig !== sig) {
@@ -4287,7 +4300,7 @@ return view.extend({
 	updateWiredBranch: function(b) {
 		var t = this.paintPortNodes(b.ssids);
 		txt(b.title, t.n === 1 ? _('1 device') : _('%d devices').format(t.n));
-		txt(b.sub, t.seen ? '↓ ' + fmt.bits(t.tx) : fmt.DASH);
+		txt(b.sub, t.seen ? fmt.rates(t.tx, t.rx) : fmt.DASH);
 		b.active = !!(t.seen && t.rx + t.tx > 50e3);
 		b.rate = t.seen ? t.rx + t.tx : 0;
 		if (b.dn) this.paintLine(b, t.seen ? { rx: t.rx, tx: t.tx } : null);
@@ -4314,7 +4327,8 @@ return view.extend({
 			setTitle(sn.el, _('Show the devices on %s').format(sn.port) + (r ? '\n' + _('Port total: %s').format('↓ ' + fmt.bits(r.tx) + ' · ↑ ' + fmt.bits(r.rx)) : '') +
 				(sw ? '\n' + switchNote(sw) : ''));
 			txt(sn.name, one ? label + ' · ' + oneName : label);
-			txt(sn.count, one ? (one.speed ? fmt.phyRate(one.speed.mbps * 1000) : fmt.DASH) : _('%d devices').format(on.length));
+			/* under the user's name for a port, the port itself leads the meta line */
+			txt(sn.count, one ? (one.speed ? fmt.phyRate(one.speed.mbps * 1000) : fmt.DASH) : (named ? sn.port + ' · ' : '') + _('%d devices').format(on.length));
 			if (sn.rate) txt(sn.rate, r ? fmt.rates(r.tx, r.rx) : fmt.DASH);
 			sn.active = !!(r && r.rx + r.tx > 50e3);
 			if (sn.dn) this.paintLine(sn, r || null);
@@ -4345,16 +4359,15 @@ return view.extend({
 		/* the compact line counts all in one: the split in its tooltip */
 		setTitle(b.el, [ ok ? _('Show the clients of %s').format(a.name) : this.apState(a), ok ? (b.dn ? this.apCounts(a) : null) : this.apStateMore(a),
 			info.name && info.name !== a.name ? _('Calls itself %s').format(info.name) : null, info.model, a.addr,
+			ok && info.uptime != null ? _('up %s').format(fmt.duration(info.uptime)) : null,
 			b.dn || b.nested ? this.apVia(a) : null,
 			a.parent ? _('Wired to %s on %s').format(a.parent.name, a.parent.port) : null,
 			ok && a.age != null ? _('Last report %s').format(fmt.ago(a.age * 1000)) : null ].filter(Boolean).join('\n'));
-		txt(b.kicker, _('Access point'));
 		txt(b.title, a.name);
-		txt(b.addr, a.addr || '');
+		/* the card's data in one line (address and count); the compact line has its own address */
+		txt(b.addr, b.dn ? a.addr || '' : '');
 		txt(b.via, b.nested ? '' : this.apVia(a));
-		txt(b.up, ok && info.uptime != null ? _('up %s').format(fmt.duration(info.uptime)) : '');
-		txt(b.sub, ok ? this.apCounts(a) : this.apState(a));
-		txt(b.rateEl, ok && r ? fmt.rates(r.tx, r.rx) : '');
+		txt(b.sub, !ok ? this.apState(a) : b.dn ? this.apCounts(a) : [ a.addr, this.apCounts(a) ].filter(Boolean).join(' · '));		txt(b.rateEl, ok && r ? fmt.rates(r.tx, r.rx) : '');
 		setClass(b.el, 'vt-node vt-node-peer' + (!ok ? ' vt-node-off' : a.clients || a.wired ? '' : ' vt-node-idle'));
 		b.ssids.forEach(function(sn) {
 			if (sn.wiredNode) {
@@ -4370,13 +4383,21 @@ return view.extend({
 			}
 			var n = nodes[sn.node];
 			if (!n) return;
-			self.paintLeaf(sn.rows, (given.sta[a.id + ' ' + n.id] || []).map(function(c) {
+			var heard = given.sta[a.id + ' ' + n.id] || [];
+			self.paintLeaf(sn.rows, heard.map(function(c) {
 				return { mac: c.mac, name: c.name, ips: c.ips, signal: c.signal, level: c.level.level, rate: c.ap.rate };
 			}), false);
+			/* the signal dots of the router's own SSIDs, up to eight */
+			var sig = heard.slice(0, 8).map(function(c) { return c.level.level + ' ' + c.name + ' · ' + fmt.dbm(c.signal); }).join('\n');
+			if (sn.sig !== sig) {
+				sn.sig = sig;
+				dom.content(sn.dots, heard.slice(0, 8).map(function(c) { return E('span', { 'class': 'vt-dot vt-lvl-' + c.level.level, 'title': c.name + ' · ' + fmt.dbm(c.signal) }); }));
+			}
 			setClass(sn.badge, 'vt-band vt-band-' + (n.band || 'x'));
 			txt(sn.badge, wifi.bandLabel(n.band));
 			txt(sn.name, n.ssid || _('(hidden)'));
-			txt(sn.count, n.clients === 1 ? _('1 client') : _('%d clients').format(n.clients));
+			var weakN = b.dn ? 0 : self.weakOf(heard).length;
+			txt(sn.count, (n.clients === 1 ? _('1 client') : _('%d clients').format(n.clients)) + (weakN ? ' · ' + _('%d weak').format(weakN) : ''));
 			setClass(sn.el, 'vt-node vt-node-ssid' + (n.clients ? '' : ' vt-node-idle'));
 			setTitle(sn.el, [ n.ifname, n.bssid ? fmt.mac(n.bssid) : null, n.channel ? _('channel %d').format(n.channel) : null, n.freq ? fmt.mhz(n.freq) : null ].filter(Boolean).join(' · '));
 			sn.active = false;
@@ -4429,7 +4450,7 @@ return view.extend({
 				/* its name in the tooltip, not why it is not reporting: that follows there */
 				b.tip = b.title;
 			}
-			else if (b.wired) oneLine(b, [ E('span', { 'class': 'vt-node-kicker' }, [ _('Wired') ]) ], [ b.title ]);
+			else if (b.wired) oneLine(b, [ E('span', { 'class': 'vt-node-title' }, [ _('Wired') ]) ], [ b.title ]);
 			else if (b.badge) oneLine(b, [ b.badge, ' ', b.title ], []);
 			else oneLine(b, [ b.title, ' ', b.addr ], []);
 			b.ssids.forEach(function(sn) {
