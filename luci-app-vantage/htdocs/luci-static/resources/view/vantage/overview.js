@@ -4113,14 +4113,18 @@ return view.extend({
 		});
 		if (h.compact) this.lineNodes(h);
 		/* the paired access points after this device's own branches,
-		   under a label of their own */
+		   under a label of their own: in a row of their own under the
+		   path, side by side, each with what it leads to under it (app.css
+		   .vt-peers); in the compact path lines among the branches */
+		h.peers = mesh && !h.compact ? E('div', { 'class': 'vt-peers' }) : null;
 		var firstPeer = true;
 		h.radios.forEach(function(b) {
+			var box = b.ap && h.peers ? h.peers : h.branches;
 			if (b.ap && firstPeer) {
 				firstPeer = false;
-				h.branches.appendChild(E('div', { 'class': 'vt-branches-label' }, [ m.uplink && m.uplink.isWan ? _('Access points') : _('Other access points') ]));
+				box.appendChild(E('div', { 'class': 'vt-branches-label' }, [ m.uplink && m.uplink.isWan ? _('Access points') : _('Other access points') ]));
 			}
-			h.branches.appendChild(b.wrap);
+			box.appendChild(b.wrap);
 			h.watch.push(b.wrap, b.el);
 			b.ssids.forEach(function(sn) { h.watch.push(sn.el); });
 		});
@@ -4131,6 +4135,8 @@ return view.extend({
 		if (h.linesEl) path.insertBefore(h.linesEl, this.el.wires);
 		path.insertBefore(h.ap, this.el.wires);
 		path.insertBefore(h.branches, this.el.wires);
+		/* watched too: its cards change rows without changing size */
+		if (h.peers) { path.insertBefore(h.peers, this.el.wires); h.watch.push(h.peers); }
 		this.hero = h;
 		if (this.wireRo) {
 			var ro = this.wireRo;
@@ -4528,22 +4534,27 @@ return view.extend({
 
 	/* the wires the nodes call for: key, ends, and how busy */
 	wireList: function() {
-		var self = this, h = this.hero, out = [], peer = Object.create(null);
+		var self = this, h = this.hero, out = [], peer = Object.create(null), at = Object.create(null), n = 0;
 		if (!h) return out;
-		h.radios.forEach(function(b) { if (b.ap) peer[b.apId] = b.el; });
+		h.radios.forEach(function(b) { if (b.ap) { peer[b.apId] = b.el; at[b.apId] = n++; } });
 		out.push({ key: 'gw', from: h.gw, to: h.ap, active: h.upActive, speed: wires.speed(h.upRate), main: true, tunnel: !!(this.m && this.m.uplink && this.m.uplink.tunnel) });
 		h.lines.forEach(function(ln, k) { out.push({ key: 'l:' + ln.id, from: ln.el, to: h.ap, active: ln.active, speed: wires.speed(ln.rate), line: k }); });
 		h.radios.forEach(function(b) {
 			/* one plugged into another paired one: from that one, down its
 			   left side as its own SSIDs' wires go when stacked. On an
 			   access point the other paired ones are its siblings: wired
-			   from the gateway (drawWires falls back to this device) */
-			if (b.ap && peer[b.under])
-				out.push({ key: 'r:' + b.id, from: peer[b.under], to: b.el, active: b.active, speed: wires.speed(b.rate) });
-			else if (b.ap && !(self.m && self.m.uplink && self.m.uplink.isWan))
-				out.push({ key: 'r:' + b.id, from: h.gw, to: b.el, active: b.active, speed: wires.speed(b.rate), elbow: true, alt: h.ap });
-			else
-				out.push({ key: 'r:' + b.id, from: h.ap, to: b.el, active: b.active, speed: wires.speed(b.rate) });
+			   from the gateway (drawWires falls back to this device).
+			   `card` and `under`: its card's place among the access
+			   points' and that of the one it is plugged into (none: -1),
+			   for their row (drawWires, wires.row) */
+			var w = { key: 'r:' + b.id, from: h.ap, to: b.el, active: b.active, speed: wires.speed(b.rate) };
+			if (b.ap) {
+				w.card = at[b.apId];
+				w.under = peer[b.under] ? at[b.under] : -1;
+				if (peer[b.under]) w.from = peer[b.under];
+				else if (!(self.m && self.m.uplink && self.m.uplink.isWan)) { w.from = h.gw; w.elbow = true; w.alt = h.ap; }
+			}
+			out.push(w);
 			b.ssids.forEach(function(sn) { out.push({ key: 's:' + b.id + ':' + sn.id, from: b.el, to: sn.el, active: sn.active, speed: 1 }); });
 		});
 		return out;
@@ -4583,6 +4594,14 @@ return view.extend({
 
 		var list = this.wireList(), seen = Object.create(null), map = this.wireMap;
 		list.forEach(function(w) { rect(w.from); rect(w.to); if (w.alt) rect(w.alt); });
+		/* the paired access points' row is one (wires.row) where its
+		   first card lies below this device's node and starts left of it;
+		   on a phone the cards are stacked under the device and set in,
+		   as the branches are, and wired as those */
+		var h = this.hero, cards = h.peers ? h.radios.filter(function(b) { return b.ap; }).map(function(b) { return rect(b.el); }) : [];
+		var row = cards.length && cards[0].t >= rect(h.ap).b && cards[0].l < rect(h.ap).l ? { cards: cards, left: rect(h.peers).l,
+			/* wireList lists their wires in the cards' order */
+			under: list.filter(function(w) { return w.card != null; }).map(function(w) { return w.under; }) } : null;
 		list.forEach(function(w) {
 			seen[w.key] = true;
 			var g = map[w.key];
@@ -4596,7 +4615,8 @@ return view.extend({
 			   the branch to the right of the gateway and below the device
 			   (not when the narrow layouts stack them) */
 			var elbow = !!w.elbow && rect(w.to).l > rect(w.from).r && rect(w.to).cy > rect(w.alt).b;
-			var c = w.line != null ? wires.line(rect(w.from), rect(w.to), w.line) : elbow ? wires.elbow(rect(w.from), rect(w.to))
+			var c = row && w.card != null ? wires.row(rect(w.from), row.cards, w.card, row.under, row.left)
+				: w.line != null ? wires.line(rect(w.from), rect(w.to), w.line) : elbow ? wires.elbow(rect(w.from), rect(w.to))
 				: wires.curve(rect(w.elbow ? w.alt : w.from), rect(w.to));
 			if (g.d !== c.d) {
 				g.base.setAttribute('d', c.d);

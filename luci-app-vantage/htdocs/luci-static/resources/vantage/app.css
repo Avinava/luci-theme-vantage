@@ -996,10 +996,12 @@ html[data-darkmode="true"] .vt-app {
 @container vthero (min-width: 63.8125rem) {
 	.vt-app .vt-path-mesh { grid-template-columns: minmax(9.375rem, .7fr) minmax(5.625rem, .4fr) minmax(11.5rem, .85fr) minmax(0, 3.4fr); --vt-nest: 3rem; }
 	.vt-app .vt-path-mesh .vt-branches { padding-left: clamp(2.5rem, 5cqi, 7.5rem); }
-	/* an access point's own page: gateway, link and device at the top, so
-	   the gateway's wires to the other access points pass below them */
-	.vt-app .vt-path-sib > .vt-node-gw, .vt-app .vt-path-sib > .vt-node-ap { align-self: start; margin-top: 3.5rem; }
-	.vt-app .vt-path-sib > .vt-link-label { align-self: start; margin-top: 3.125rem; height: 4.5rem; }
+	/* an access point's own page, the compact path: gateway, link and
+	   device at the top, so the gateway's wires to the other access
+	   points pass below them (in the full path those are in their row
+	   under it, .vt-peers) */
+	.vt-app .vt-path.vt-path-compact.vt-path-sib > .vt-node-gw, .vt-app .vt-path.vt-path-compact.vt-path-sib > .vt-node-ap { align-self: start; margin-top: 3.5rem; }
+	.vt-app .vt-path.vt-path-compact.vt-path-sib > .vt-link-label { align-self: start; margin-top: 3.125rem; height: 4.5rem; }
 	/* the gateway's clients and address: wrapped, not cut */
 	.vt-app .vt-path-mesh .vt-node-gw .vt-node-sub { white-space: normal; }
 	/* the client cards at the column's far end: the wires take the slack */
@@ -1044,6 +1046,33 @@ html[data-darkmode="true"] .vt-app {
 	.vt-app .vt-lines { gap: .5rem; padding: 0 0 0 2.125rem; }
 	.vt-app .vt-lines > .vt-node { align-self: flex-start; min-width: min(12.5rem, 100%); max-width: 100%; }
 	.vt-app .vt-path-mesh .vt-branch-ssids .vt-node { max-width: none; }
+}
+
+/* The paired access points in the full path: a row of their own under
+   it (overview.js h.peers; the compact path keeps them as lines among
+   the branches). Side by side, as many as fit at 22rem or more each: the
+   few (the access points) take the width and the many (the devices on
+   each) the height. An access point's networks and the wired hosts
+   behind it are stacked under its card, set in, their wires down its
+   left side; one plugged into another comes right after it, in a column
+   of its own. The cards hang from a line above their row (wires.row):
+   for that the gap above every row, and the room at the row's left edge
+   for the wires to its later rows. On a phone (one column: the path's
+   own nodes are stacked too) they are stacked under this device and set
+   in, as the branches are, and as without container queries. */
+.vt-app .vt-path-mesh > .vt-peers { grid-column: 1 / -1; display: flex; flex-direction: column; gap: .75rem; padding: 0 0 0 2.125rem; min-width: 0; }
+@container vthero (min-width: 43.8125rem) {
+	/* the path's own nodes take the height a tall neighbour gives the
+	   tile, the row what its cards need (with more lines to the
+	   internet the path has its rows, and the row comes after them) */
+	.vt-app .vt-path-mesh:not(.vt-path-lines):has(> .vt-peers) { grid-template-rows: 1fr auto; }
+	.vt-app .vt-path-mesh > .vt-peers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr)); gap: 2rem; align-items: start; margin-top: 1.5rem; padding: 0 0 0 1.25rem; }
+	/* over the wire that comes down to the row behind it (the gateway's, on an access point) */
+	.vt-app .vt-path-mesh > .vt-peers > .vt-branches-label { grid-column: 1 / -1; justify-self: start; position: relative; z-index: var(--vt-z-raised); margin: 0 0 0 -1.25rem; padding-right: .375rem; background: var(--vt-surface); }
+	.vt-app .vt-path-mesh > .vt-peers > .vt-branch-peer { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; max-width: 42rem; margin-inline-start: 0; }
+	.vt-app .vt-path-mesh > .vt-peers > .vt-branch-peer > .vt-node.vt-node-peer:first-child { align-self: stretch; width: auto; min-width: 0; max-width: none; }
+	.vt-app .vt-path-mesh > .vt-peers .vt-branch-ssids { padding-left: 1.75rem; }
+	.vt-app .vt-path-mesh > .vt-peers .vt-branch-ssids .vt-node { max-width: none; }
 }
 
 /* The compact path (Customize, #157): every node of the branches one

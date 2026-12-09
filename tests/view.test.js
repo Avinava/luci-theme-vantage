@@ -2898,6 +2898,93 @@ test('paired access points: one plugged into another is under it: its branch fur
 	assert.doesNotMatch(flat.heroKey(), /</);
 }));
 
+/* The full path: the access points side by side under it, each with what
+   it leads to under its card; the compact path keeps them as lines among
+   the branches. The wires are told which card is which and which one it
+   is plugged into, for the row's own geometry (wires.row) */
+test('paired access points: in the full path a row of their own under it, the label first; in the compact path among the branches', () => withFakeDom(() => {
+	const DEN_ID = 'fedcba9876543210', DEN_MAC = '02:00:5e:10:00:02';
+	const den = hall({ id: DEN_ID, name: 'ap-den', addr: '192.0.2.11' }, { mac: DEN_MAC, stations: [], wired: [] });
+	const model = () => apModel({ aps: [ den, hall({}, { wired: [ { mac: DEN_MAC, port: 'lan4', speed: 1000 } ] }) ] }, [ { mac: DEN_MAC, port: 'lan1', bridge: 'br-lan', seen: 1 } ]);
+	const self = hero(model()), h = self.hero, path = self.el.path;
+	assert.deepEqual(path.children.map(n => n.getAttribute('class') || n.tag), [ 'vt-node vt-node-gw', 'vt-link-label', 'vt-node vt-node-ap', 'vt-branches', 'vt-peers', 'svg', 'div' ], 'after the branches, before the wires');
+	assert.equal(h.peers, path.find('vt-peers')[0]);
+	assert.deepEqual(h.peers.children.map(n => n.getAttribute('class')), [ 'vt-branches-label', 'vt-branch vt-branch-peer', 'vt-branch vt-branch-peer vt-branch-d1' ]);
+	assert.equal(h.peers.children[0].textContent, 'Access points');
+	assert.equal(h.branches.find('vt-branch-peer').length + h.branches.find('vt-branches-label').length, 0, 'none of it among this device\'s own branches');
+	assert.ok(h.branches.find('vt-node-radio').length > 0, 'which stay where they were');
+	/* each access point's card, then what it leads to in a column of its own */
+	assert.deepEqual(h.peers.children[1].children.map(n => n.getAttribute('class')), [ 'vt-node vt-node-peer', 'vt-branch-ssids' ]);
+	assert.ok(h.watch.includes(h.peers), 'the row is measured again when a card moves to another row of it');
+	assert.deepEqual(self.wireList().filter(w => w.card != null).map(w => [ w.key, w.card, w.under ]), [ [ 'r::ap:' + AP_ID, 0, -1 ], [ 'r::ap:' + DEN_ID, 1, 0 ] ], 'by the cards\' order; -1: from this device');
+	assert.deepEqual(self.wireList().filter(w => w.card != null).map(w => w.card), h.radios.filter(b => b.ap).map((b, k) => k), 'listed in the cards\' order (drawWires relies on it)');
+	assert.ok(self.wireList().filter(w => w.card == null).every(w => w.under === undefined), 'no other wire is the row\'s');
+	/* the compact path: lines in the tree, no row */
+	const compact = Object.create(dview);
+	compact.m = model();
+	compact.st = { devRates: {}, radioRates: {}, ssidRates: {}, staRates: {}, uplinkRate: null };
+	compact.pathForm = 'compact';
+	compact.el = { path: new FNode('div'), wires: new FNode('svg'), flows: new FNode('div') };
+	compact.el.path.appendChild(compact.el.wires);
+	compact.el.path.appendChild(compact.el.flows);
+	compact.buildHeroNodes(compact.heroKey());
+	assert.equal(compact.hero.peers, null);
+	assert.equal(compact.el.path.find('vt-peers').length, 0);
+	assert.equal(compact.hero.branches.find('vt-branch-peer').length, 2);
+	assert.equal(compact.hero.branches.find('vt-branches-label').length, 1);
+	/* none paired: no row */
+	const none = hero(apModel(null));
+	assert.equal(none.hero.peers, null);
+	assert.equal(none.el.path.find('vt-peers').length, 0);
+}));
+
+test('paired access points: the row\'s cards hang from a line above it where it lies under this device and starts left of it; stacked under the device they are wired as the branches are', () => withFakeDom(() => {
+	const wires = load('vantage.wires');
+	const DEN_ID = 'fedcba9876543210', DEN_MAC = '02:00:5e:10:00:02';
+	const den = hall({ id: DEN_ID, name: 'ap-den', addr: '192.0.2.11' }, { mac: DEN_MAC, stations: [], wired: [] });
+	const LOFT_ID = '0011223344556677';
+	const loft = hall({ id: LOFT_ID, name: 'ap-loft', addr: '192.0.2.12', state: 'offline', report: null }, {});
+	const box = (l, t, w, hh) => ({ l, r: l + w, t, b: t + hh, cy: t + hh / 2 });
+	const draw = (m, at) => {
+		const self = hero(m), h = self.hero, path = self.el.path;
+		const place = (el, b) => { el.getBoundingClientRect = () => ({ left: b.l, right: b.r, top: b.t, bottom: b.b, width: b.r - b.l, height: b.b - b.t }); };
+		path.all().forEach(n => place(n, box(1200, 10, 80, 30)));
+		path.isConnected = true;
+		place(path, box(0, 0, 1300, 1000));
+		place(h.gw, at.gw); place(h.ap, at.ap); place(h.peers, at.row);
+		const cards = h.radios.filter(b => b.ap);
+		cards.forEach((b, k) => place(b.el, at.cards[k]));
+		self.wireMap = {};
+		self.drawWires();
+		return { self, d: id => self.wireMap['r::ap:' + id].d, cards: at.cards };
+	};
+	const m = () => apModel({ aps: [ den, hall({}, { wired: [ { mac: DEN_MAC, port: 'lan4', speed: 1000 } ] }), loft ] }, [ { mac: DEN_MAC, port: 'lan1', bridge: 'br-lan', seen: 1 } ]);
+	/* on a router: from this device. Two columns, so the third card is in a second row */
+	const router = m(), sib = m();
+	sib.uplink = Object.assign({}, sib.uplink, { isWan: false });
+	const gw = box(0, 80, 150, 60), ap = box(300, 60, 200, 100), row = box(0, 360, 1300, 640);
+	const two = [ box(20, 400, 398, 130), box(450, 400, 398, 130), box(20, 900, 398, 96) ];
+	const r = draw(router, { gw, ap, row, cards: two });
+	assert.equal(r.d(AP_ID), wires.row(ap, two, 0, [ -1, 0, -1 ], 0).d);
+	assert.match(r.d(AP_ID), /^M400\.0 160\.0L400\.0 376\.0Q/, 'from the middle of this device\'s bottom edge');
+	assert.equal(r.d(DEN_ID), wires.curve(two[0], two[1]).d, 'the one plugged into it: from its card, beside it');
+	assert.equal(r.d(LOFT_ID), wires.row(ap, two, 2, [ -1, 0, -1 ], 0).d);
+	assert.match(r.d(LOFT_ID), /L6\.0 876\.0Q6\.0 884\.0 14\.0 884\.0/, 'the second row: down the row\'s left edge');
+	/* on an access point the others are the gateway's: the same row, from the gateway's node */
+	const s = draw(sib, { gw, ap, row, cards: two });
+	assert.match(s.self.el.path.getAttribute('class'), /vt-path-sib/);
+	assert.equal(s.d(AP_ID), wires.row(gw, two, 0, [ -1, 0, -1 ], 0).d);
+	assert.match(s.d(AP_ID), /^M75\.0 140\.0L/);
+	assert.equal(s.d(DEN_ID), wires.curve(two[0], two[1]).d);
+	/* a phone: this device at the left edge, the cards under it and set in; wired as the branches, each from the node it hangs on */
+	const dev = box(0, 200, 220, 90), stacked = [ box(34, 700, 200, 120), box(62, 1200, 200, 120), box(34, 1500, 200, 90) ];
+	const p = draw(router, { gw: box(0, 60, 220, 60), ap: dev, row: box(0, 660, 374, 1000), cards: stacked });
+	assert.equal(p.d(AP_ID), wires.curve(dev, stacked[0]).d);
+	assert.equal(p.d(DEN_ID), wires.curve(stacked[0], stacked[1]).d);
+	assert.equal(p.d(LOFT_ID), wires.curve(dev, stacked[2]).d);
+	assert.match(p.d(AP_ID), /^M18\.0 290\.0V/, 'down this device\'s left side');
+}));
+
 test('paired access points: a branch each with the pairing name and the address as text, rows only under the mesh class; never the gateway or a relabel', () => withFakeDom(() => {
 	const self = hero(apModel({ aps: [ hall() ] }));
 	const path = self.el.path;

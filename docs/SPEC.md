@@ -1707,9 +1707,17 @@ the contract. For provider authors: [`docs/TILES.md`](TILES.md).
 ### Other access points (`luci-app-vantage-aps`)
 
 An optional package shows the network's other OpenWrt access points on a
-router's dashboard: in the network path a branch each with a node per
-SSID and band and one for its wired hosts, the hosts at each node, and
-their clients in the Clients list with a filter per access point. Both
+router's dashboard: in the network path a card each with a node per
+SSID and band and one for its wired hosts stacked under it, the hosts at
+each node, and their clients in the Clients list with a filter per
+access point. The full path puts the cards side by side in a row of
+their own under this device's own branches (as many as fit at 22rem
+or more each, the same width with one alone; more go on to a next row),
+so that the few access points take the width and their many clients
+the height; the cards hang from a line from this device (on an access
+point, from the gateway), and a later row's wires come down the row's
+left edge. On a phone they are stacked under this device and set in,
+and the compact path keeps them as lines among the branches. Both
 the router and each access point run Vantage with the add-on; the
 dashboard package itself stays read-only.
 
@@ -1926,9 +1934,12 @@ dashboard package itself stays read-only.
   traffic in that port's counters: it is `mixed`, gets no rate from the
   port, and says so as a shared port does; the rate its access point
   counts for it stands. An
-  access point plugged into another paired one is
-  drawn under it: its branch further in (three steps at most), its wire
-  from that one, the port in its tooltip. For that this device must
+  access point plugged into another paired one comes right after it,
+  its wire from that one, the port in its tooltip: in the row beside it
+  (between their facing edges), or first in the next row (down that
+  one's left side and along above the row, a second such wire into one
+  row on a line of its own); stacked (a phone, the compact path) under
+  it and further in, three steps at most. For that this device must
   hear both MACs on one port of its own, and the other must list this
   one's among its wired hosts: a claim alone moves no access point of
   another port. Of several that list it (a chain), the nearest has it,

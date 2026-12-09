@@ -9,6 +9,12 @@ packages are listed at
 
 ## 1.3.4 - unreleased
 
+- **Network path: access points side by side.** Paired access points
+  are drawn in a row of their own under the path, side by side, each
+  with its networks and their clients under its card, instead of one
+  under another in the right-hand column; with more than one, the path
+  is shorter. One plugged into another comes right after it, wired from
+  it. On a phone and in the compact path they stay as they were.
 - **UPnP tile: there from the start** (#205,
   [@VIKINGYFY](https://github.com/VIKINGYFY)). The tile came with the
   UPnP app's first answer, so where that answer took more than two

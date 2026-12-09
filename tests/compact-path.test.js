@@ -228,7 +228,7 @@ test('compact path: a line\'s tooltip carries its full name first, unless it nam
 	assert.equal(off.el.path.find('vt-node-peer')[0].children[0].getAttribute('class'), 'vt-cl-name vt-cl-wide', 'its name and why take the count\'s cell');
 	/* the full path's tooltips are as they were */
 	const full = hero(m, 'full', RATES);
-	assert.deepEqual(full.hero.branches.find('vt-node-ssid').map(n => n.getAttribute('title').split('\n')[0]),
+	assert.deepEqual(full.el.path.find('vt-node-ssid').map(n => n.getAttribute('title').split('\n')[0]),
 		[ 'Show the clients of Home', 'Show the devices on lan1', 'Show the devices on lan2', 'phy1-ap0 · 02:00:5E:10:00:11 · channel 36 · 5180 MHz',
 			'phy0-ap0 · 02:00:5E:10:00:12 · channel 6 · 2437 MHz', 'Show the wired devices of ap-hall' ]);
 	assert.equal(full.hero.branches.find('vt-node-radio')[0].getAttribute('title'), null);

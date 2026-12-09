@@ -134,7 +134,7 @@ test('health cards: a reason part goes whole to the next line, without its dot (
    .vt-path-mesh (the path has it with at least one): without one the
    dashboard is as before */
 test('paired access points: their rows, branches and wider nodes only under .vt-path-mesh', () => {
-	const ours = /vt-leaf-|vt-node-peer|vt-branches-label|vt-path-sib/;
+	const ours = /vt-leaf-|vt-node-peer|vt-branches-label|vt-path-sib|vt-peers/;
 	const scoped = rules.filter(r => ours.test(r.sel));
 	assert.ok(scoped.length >= 10, 'found the rules');
 	for (const r of scoped)
@@ -146,6 +146,38 @@ test('paired access points: their rows, branches and wider nodes only under .vt-
 	assert.ok(!rules.some(r => /340px/.test(r.body) && !/\.vt-path-mesh/.test(r.sel)), 'no 21.25rem node outside');
 	/* a narrow node (a phone): the address column goes, the name keeps its room */
 	assert.match(css, /@container vtleaf \(max-width: 27em\)\s*\{[^@}]*\}\s*\.vt-app \.vt-path-mesh \.vt-leaf-ip \{ display: none; \}/);
+});
+
+/* The access points' row under the full path: columns where the path's
+   own nodes are in columns too; on a phone stacked under this device and
+   set in, as the branches are. The wires (wires.js row) run in the gap
+   above each row of cards and down the room at the row's left edge */
+test('paired access points: their row is columns of 22rem or more above the phone layout, stacked and set in on a phone', () => {
+	const row = rules.filter(r => r.sel === '.vt-app .vt-path-mesh > .vt-peers');
+	assert.equal(row.length, 2, 'stacked, and as columns');
+	assert.match(row[0].body, /grid-column: 1 \/ -1; display: flex; flex-direction: column; gap: \.75rem; padding: 0 0 0 2\.125rem/, 'under the whole path; set in as .vt-branches on a phone');
+	const cols = /@container vthero \(min-width: 43\.8125rem\)\s*\{([\s\S]*?)\n\}/.exec(css);
+	assert.ok(cols, 'from where the phone layout (max-width: 43.75rem) ends');
+	assert.match(css, /@container vthero \(max-width: 43\.75rem\)/);
+	assert.ok(cols[1].includes(row[1].sel + ' {' + row[1].body + '}'), 'the columns only there');
+	assert.match(row[1].body, /display: grid; grid-template-columns: repeat\(auto-fill, minmax\(min\(22rem, 100%\), 1fr\)\)/, 'as many as fit, all as wide: one access point alone is no wider');
+	assert.match(row[1].body, /align-items: start/, 'a short column is not stretched to its neighbour');
+	/* room for the wires: the line a row hangs from is 16 above it and the one under it 8, in a gap of 32; down the left edge at 6 and 14 of 20 */
+	const src = fs.readFileSync(path.join(__dirname, '..', 'luci-app-vantage/htdocs/luci-static/resources/vantage/wires.js'), 'utf8');
+	const num = name => +new RegExp('var ' + name + ' = (\\d+);').exec(src)[1];
+	assert.deepEqual([ num('BUS'), num('OVER'), num('TRUNK') ], [ 16, 8, 6 ]);
+	assert.match(row[1].body, /gap: 2rem;/);
+	assert.match(row[1].body, /padding: 0 0 0 1\.25rem/);
+	assert.ok(num('BUS') < 32 && num('TRUNK') + num('OVER') < 20);
+	/* an access point's column: its card across it, what it leads to under it and set in; no step in for one plugged into another */
+	const peer = rules.find(r => r.sel === '.vt-app .vt-path-mesh > .vt-peers > .vt-branch-peer').body;
+	assert.match(peer, /display: flex; flex-direction: column; align-items: stretch/);
+	assert.match(peer, /margin-inline-start: 0/);
+	assert.match(rules.find(r => r.sel === '.vt-app .vt-path-mesh > .vt-peers .vt-branch-ssids').body, /padding-left: 1\.75rem/);
+	/* the path's own row takes a tall tile's height, not the cards' */
+	assert.match(rules.find(r => r.sel === '.vt-app .vt-path-mesh:not(.vt-path-lines):has(> .vt-peers)').body, /grid-template-rows: 1fr auto/);
+	/* the gateway and this device at the top only in the compact path, whose wires still pass below them */
+	assert.ok(!rules.some(r => /\.vt-path-sib\b/.test(r.sel) && !/\.vt-path\.vt-path-compact\.vt-path-sib\b/.test(r.sel)), 'no sibling layout for the full path');
 });
 
 test('a provider tile: a note without a break wraps, and nothing of its body reaches past the tile sideways', () => {
