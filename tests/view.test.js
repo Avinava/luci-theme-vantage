@@ -5055,8 +5055,8 @@ test('top talkers: wired hosts with a port to themselves rank with the stations,
 	/* the model in hand, before it is the view's (ingest, rerender) */
 	self.m = { uplinks: [], wiredHosts: [] };
 	const t = self.talkers(m);
-	assert.deepEqual(t.map(x => [ x.name, x.down, x.up, !!x.wired ]), [ [ 'theirs', 9e9, 9e9, false ], [ 'h6', 9000, 4000, true ], [ 'h1', 3000, 1000, true ] ],
-		'by live total: a paired access point\'s station and its host alone on a port there as it reports them, the host alone on lan2 by its port; three at most, which leaves the phone out');
+	assert.deepEqual(t.map(x => [ x.name, x.down, x.up, !!x.wired ]), [ [ 'theirs', 9e9, 9e9, false ], [ 'h6', 9000, 4000, true ], [ 'h1', 3000, 1000, true ], [ 'phone', 1500, 500, false ] ],
+		'by live total: a paired access point\'s station and its host alone on a port there as it reports them, the host alone on lan2 by its port');
 	/* without the access point's: this device's own, as before */
 	const own = Object.assign({}, m, { clients: [ m.clients[0] ], wiredHosts: m.wiredHosts.filter(c => !c.ap) });
 	assert.deepEqual(self.talkers(own).map(x => [ x.name, x.down, x.up, !!x.wired ]), [ [ 'h1', 3000, 1000, true ], [ 'phone', 1500, 500, false ] ]);
@@ -5070,12 +5070,13 @@ test('top talkers: wired hosts with a port to themselves rank with the stations,
 	assert.deepEqual(m.wiredHosts.filter(c => self.talkHost(c)).map(c => c.name), [ 'h1', 'h2', 'h3', 'h6', 'h7', 'h8' ]);
 	/* a backup line whose port is unknown leaves nobody out, as on the path */
 	m.uplinks[1].port = null;
-	assert.deepEqual(self.talkers(m).map(x => x.name), [ 'theirs', 'h5', 'h6' ]);
+	assert.deepEqual(self.talkers(m).map(x => x.name), [ 'theirs', 'h5', 'h6', 'h1', 'phone' ]);
 	assert.deepEqual(self.talkers(Object.assign({}, own, { uplinks: m.uplinks })).map(x => x.name), [ 'h5', 'h1', 'phone' ]);
 	assert.deepEqual(self.wiredPorts(), [ 'eth1', 'lan1', 'lan2', 'lan3' ]);
-	/* three at most */
+	/* three have their place, ten at most are ranked (#230) */
 	const src = fs.readFileSync(path.join(RES, 'view/vantage/overview.js'), 'utf8');
 	assert.match(src, /var TALKERS = 3;/);
+	assert.match(src, /var TALKERS_MAX = 10;/);
 	assert.equal([ ...src.matchAll(/st\.talkers = this\.talkers\(m\);/g) ].length, 2, 'a poll and a rebuild rank alike');
 });
 
@@ -5140,8 +5141,10 @@ test('top talkers: a paired access point\'s client is a row like the others, and
 	self.el = { talkers: new FNode('div') };
 	const opened = [];
 	self.openDrawer = (kind, id) => opened.push([ kind, id ]);
+	/* which rows past the third the tile has room for: its own test, below */
+	self.fitTalkers = () => {};
 	self.paintTalkers();
-	const rows = self.el.talkers.children, via = r => (r.find('vt-talk-via')[0] || { textContent: null }).textContent;
+	const rows = self.el.talkers.children.slice(0, 3), via = r => (r.find('vt-talk-via')[0] || { textContent: null }).textContent;
 	assert.deepEqual(rows.map(r => [ r.getAttribute('class'), r.find('vt-talk-name')[0].textContent, via(r) ]),
 		[ [ 'vt-talk-row', 'h6', 'via ap-hall' ], [ 'vt-talk-row', 'tablet', 'via ap-hall' ], [ 'vt-talk-row', 'h1', null ] ], 'ap-hall\'s wired host and its station, then this device\'s own');
 	assert.equal(rows[1].find('vt-talk-sub')[0].getAttribute('title'), 'To device 8 kbit/s, from device 2 kbit/s', 'the same way round');
@@ -5172,6 +5175,50 @@ test('top talkers: the shares shown never add up to more than 100 %', () => with
 	assert.equal(shown.reduce((n, t) => n + parseInt(t, 10), 0), 100);
 	/* the bars are the shares themselves */
 	assert.deepEqual(rows.map(r => r.find('vt-talk-fill')[0].style.width), [ '33.50%', '33.50%', '33.00%' ]);
+}));
+
+test('top talkers: past the third, as many rows as the tile\'s height holds whole, ten at most (#230)', () => withFakeDom(() => {
+	const self = Object.create(dview), macs = Array.from({ length: 12 }, (_, i) => '00:00:5e:00:53:' + (0xa0 + i).toString(16));
+	self.m = talkModel({ wired: false, wiredHosts: [], clients: macs.map((mac, i) => ({ mac, name: 'sta' + (i + 1), icon: 'phone' })) });
+	self.st = { devRates: {}, staRates: Object.fromEntries(macs.map((mac, i) => [ mac, { rx: 0, tx: (20 - i) * 1e5 } ])) };
+	self.st.talkers = self.talkers(self.m);
+	assert.deepEqual(self.st.talkers.map(x => x.name), [ 'sta1', 'sta2', 'sta3', 'sta4', 'sta5', 'sta6', 'sta7', 'sta8', 'sta9', 'sta10' ]);
+	self.el = { talkers: new FNode('div') };
+	/* the tile's three rows end at 220, its padding at 236; the rows after them are 62 apart, the second of those 16 taller (its numbers took two lines) */
+	let bottom = 236;
+	self.tiles = { talk: { getBoundingClientRect: () => ({ bottom }) } };
+	global.window.getComputedStyle = () => ({ paddingBottom: '16px' });
+	FNode.prototype.getBoundingClientRect = function() {
+		const i = self.moreTalkers.indexOf(this);
+		return { bottom: this.hidden || i < 0 ? 0 : 220 + 62 * (i + 1) + (i > 0 ? 16 : 0) };
+	};
+	const names = () => self.el.talkers.find('vt-talk-row').filter(r => !r.hidden).map(r => r.find('vt-talk-name')[0].textContent);
+	const shown = h => { bottom = h; self.fitTalkers(); return names().length; };
+	try {
+		self.paintTalkers();
+		assert.deepEqual(names(), [ 'sta1', 'sta2', 'sta3' ], 'a tile no taller than its three rows');
+		const [ a, b, c, more ] = self.el.talkers.children;
+		assert.deepEqual([ a, b, c ].map(r => r.getAttribute('class')), [ 'vt-talk-row', 'vt-talk-row', 'vt-talk-row' ]);
+		assert.equal(more.getAttribute('class'), 'vt-talk-more', 'the others in a box of their own (no height: app.css)');
+		assert.deepEqual(more.children.map(r => r.find('vt-talk-rank')[0].textContent), [ '4', '5', '6', '7', '8', '9', '10' ]);
+		/* the layout made it taller, and less tall again */
+		assert.deepEqual([ 297, 298, 375, 376, 438, 2000, 376, 236 ].map(shown), [ 3, 4, 4, 5, 6, 10, 5, 3 ], 'a row only where all of it fits');
+		/* a poll keeps what fits */
+		bottom = 376;
+		self.paintTalkers();
+		assert.deepEqual(names(), [ 'sta1', 'sta2', 'sta3', 'sta4', 'sta5' ]);
+		/* a tile that is not shown has no place for any */
+		self.tiles.talk.getBoundingClientRect = () => ({ bottom: 0 });
+		FNode.prototype.getBoundingClientRect = () => ({ bottom: 0 });
+		assert.equal(shown(0), 3);
+		/* three or fewer: nothing to fit, and nothing left of those that were */
+		self.st.talkers = self.st.talkers.slice(0, 2);
+		self.paintTalkers();
+		assert.deepEqual(self.el.talkers.children.map(r => r.getAttribute('class')), [ 'vt-talk-row', 'vt-talk-row', 'vt-talk-row vt-talk-slot' ]);
+		self.st.talkers = [];
+		self.paintTalkers();
+		assert.deepEqual([ self.moreTalkers, self.el.talkers.find('vt-talk-more') ], [ [], [] ]);
+	} finally { delete FNode.prototype.getBoundingClientRect; }
 }));
 
 test('top talkers: without Wi-Fi the empty tile says why, and never names Wi-Fi', () => withFakeDom(() => {
@@ -5985,7 +6032,7 @@ test('top talkers: a paired access point itself is not ranked, alone on its port
 	assert.deepEqual(self.talkers(m).map(x => x.name), [ 'ap-hall radio', 'h6', 'phone' ]);
 	/* an access point that is not reporting has no MAC to tell it by: nothing else is left out for it */
 	m.accessPoints = [ { id: AP_ID, name: 'ap-hall', mac: null, macs: [] } ];
-	assert.deepEqual(self.talkers(m).map(x => x.name), [ 'ap-hall radio', 'h6', 'h1' ]);
+	assert.deepEqual(self.talkers(m).map(x => x.name), [ 'ap-hall radio', 'h6', 'h1', 'phone' ]);
 });
 
 test('search: a named device that is offline is found, said to be offline, and opens its details', () => {

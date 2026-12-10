@@ -90,7 +90,8 @@ var GONE_KEEP_MS = 5 * 60 * 1000;     /* disconnected stations stay listed */
 var COPIED_MS = 2000;                 /* a Copy button reads "Copied" this long */
 var PORT_HOSTS = 12;                  /* wired hosts a port's drawer lists; the Clients list has them all */
 var NETS_SHOWN = 16;                  /* networks the device's details list, and addresses its node opens to */
-var TALKERS = 3;                      /* top talkers shown; the tile keeps room for all */
+var TALKERS = 3;                      /* top talkers the tile keeps room for */
+var TALKERS_MAX = 10;                 /* and shows at most, where the layout makes it taller (fitTalkers) */
 var SWITCH_MS = 30 * 1000;            /* LuCI runs swconfig for each switch's link state: at most this often */
 /* how long a poll waits for the paired access points' report (the add-on's
    collector) before it goes on without this call's answer: under POLL_S,
@@ -3006,6 +3007,7 @@ return view.extend({
 			if (Math.abs(d) > 0.5) sc.scrollTop += d;
 		}
 		grid.classList.remove('vt-grid-wait');
+		this.fitTalkers();
 		if (this.editing) this.paintEdit();
 	},
 
@@ -3895,7 +3897,7 @@ return view.extend({
 			return !!r;
 		});
 		var stations = (m.clients || []).filter(function(c) { return !self.pairedAp(c, m); });
-		return insight.topTalkers(stations, this.st.staRates, TALKERS, hosts, rates);
+		return insight.topTalkers(stations, this.st.staRates, TALKERS_MAX, hosts, rates);
 	},
 
 	/* the Clients tile on its wired list, on one port's hosts, a paired
@@ -5798,9 +5800,11 @@ return view.extend({
 	},
 
 	/* always TALKERS rows tall: unused rows stay as hidden slots, so the
-	   tile keeps its height as talkers come and go */
+	   tile keeps its height as talkers come and go; the rows after them
+	   take none (app.css) */
 	paintTalkers: function() {
 		var self = this, m = this.m, t = this.st.talkers || [];
+		this.moreTalkers = [];
 		var byMac = {}, hostBy = {}, slots = [];
 		m.clients.forEach(function(c) { byMac[c.mac] = c; });
 		(m.wiredHosts || []).forEach(function(c) { hostBy[c.mac] = c; });
@@ -5837,7 +5841,7 @@ return view.extend({
 				: _('No traffic rates for the connected devices right now.') ]) ].concat(slots));
 			return;
 		}
-		dom.content(this.el.talkers, t.map(function(x, i) {
+		var rows = t.map(function(x, i) {
 			var c = (x.wired ? hostBy : byMac)[x.mac] || { mac: x.mac, name: x.name, icon: 'device' };
 			/* a paired access point's client says whose */
 			var at = c.ap || (x.wired && self.theirs(c)) || null;
@@ -5855,7 +5859,22 @@ return view.extend({
 						E('b', {}, [ fmt.bits(x.total) ]), E('span', { 'class': 'vt-talk-share' }, [ fmt.pct(x.pct) ]), fmt.rates(x.down, x.up) ])
 				])
 			]);
-		}).concat(slots));
+		});
+		this.moreTalkers = rows.slice(TALKERS);
+		dom.content(this.el.talkers, rows.slice(0, TALKERS).concat(slots, this.moreTalkers.length ? E('div', { 'class': 'vt-talk-more' }, this.moreTalkers) : []));
+		this.fitTalkers();
+	},
+
+	/* of the rows after the first TALKERS, those that end inside the
+	   tile: it has room for them where the layout stretched it down to
+	   the tile under it (layout.pack) */
+	fitTalkers: function() {
+		var rows = this.moreTalkers || [];
+		if (!rows.length) return;
+		rows.forEach(function(r) { r.hidden = false; });
+		var tile = this.tiles.talk, end = tile.getBoundingClientRect().bottom - parseFloat(window.getComputedStyle(tile).paddingBottom);
+		var over = rows.map(function(r) { return r.getBoundingClientRect().bottom > end; });
+		rows.forEach(function(r, i) { r.hidden = over[i]; });
 	},
 
 	/* ------------------------------------------------------------ SSIDs */

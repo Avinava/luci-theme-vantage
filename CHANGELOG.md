@@ -15,6 +15,11 @@ packages are listed at
   under another in the right-hand column; with more than one, the path
   is shorter. One plugged into another comes right after it, wired from
   it. On a phone and in the compact path they stay as they were.
+- **Dashboard: Top talkers fills its tile** (#230,
+  [@hrw](https://github.com/hrw)). Where the layout makes the tile
+  taller than its three rows, beside a tall one for instance, the rest
+  of it was empty. It now lists as many devices as fit there, up to
+  ten; the tile and the page keep their size.
 - **UPnP tile: there from the start** (#205,
   [@VIKINGYFY](https://github.com/VIKINGYFY)). The tile came with the
   UPnP app's first answer, so where that answer took more than two

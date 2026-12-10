@@ -152,6 +152,15 @@ test('paired access points: their rows, branches and wider nodes only under .vt-
    own nodes are in columns too; on a phone stacked under this device and
    set in, as the branches are. The wires (wires.js row) run in the gap
    above each row of cards and down the room at the row's left edge */
+test('Top talkers: the rows past the third take no height of the tile, as far apart as the others (#230)', () => {
+	const body = sel => rules.find(r => r.sel === sel).body, gap = b => /gap: ([^;]+);/.exec(b)[1];
+	const more = body('.vt-app .vt-talk-more'), list = body('.vt-app .vt-talkers');
+	assert.match(list, /position: relative/);
+	assert.match(more, /position: absolute; top: calc\(100% \+ \.125rem\); left: 0; right: 0/);
+	assert.deepEqual([ gap(list), gap(more) ], [ '.125rem', '.125rem' ]);
+	assert.match(css, /\.vt-app \[hidden\] \{ display: none !important; \}/, 'a row that does not fit is not there, for the keyboard either');
+});
+
 test('paired access points: their row is columns of 22rem or more above the phone layout, stacked and set in on a phone', () => {
 	const row = rules.filter(r => r.sel === '.vt-app .vt-path-mesh > .vt-peers');
 	assert.equal(row.length, 2, 'stacked, and as columns');

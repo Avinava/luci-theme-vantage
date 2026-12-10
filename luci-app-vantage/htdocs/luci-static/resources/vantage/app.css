@@ -1568,6 +1568,9 @@ html[data-darkmode="true"] .vt-app {
    so every row is as tall); the empty note sits over them */
 .vt-app .vt-talk-slot { visibility: hidden; cursor: default; }
 .vt-app .vt-talkers > .vt-empty-inline { position: absolute; top: 0; left: 0; right: 0; margin: 0; }
+/* the rows after those, in what the layout stretched the tile by: they
+   take no height, so the tile is as tall with them as without */
+.vt-app .vt-talk-more { position: absolute; top: calc(100% + .125rem); left: 0; right: 0; display: flex; flex-direction: column; gap: .125rem; }
 .vt-app .vt-talk-row, .vt-app .vt-ssid, .vt-app .vt-dlist-row {
 	display: flex; align-items: center; gap: .625rem; width: 100%;
 	padding: .5rem;

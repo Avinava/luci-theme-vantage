@@ -97,6 +97,21 @@ function withBrowser(fn) {
 	finally { global.window = saved.window; global.document = saved.document; Date.now = saved.now; }
 }
 
+test('a layout fits Top talkers\' rows to the height it gives the tile, whichever tiles changed (#230)', () => withBrowser(b => {
+	const self = dashboard(b), got = [];
+	self.fitTalkers = () => { got.push(self.tiles.talk.style.minHeight); };
+	/* beside a path twice as tall, over a tile of the whole width */
+	self.layouts.wide = [ { id: 'hero', c: 0, w: 3 }, { id: 'talk', c: 3, w: 1 }, { id: 'chart', c: 0, w: 4 } ];
+	self.layouts.wide.push(...layout.TILES.filter(id => ![ 'hero', 'talk', 'chart' ].includes(id)).map(id => ({ id, c: 0, w: 1, hide: true })));
+	self.tiles.hero.nat = 400;
+	self.paint();
+	b.frame();
+	self.tiles.hero.nat = 700;
+	self.scheduleLayout();
+	b.frame();
+	assert.deepEqual(got, [ '400.0px', '700.0px' ]);
+}));
+
 test('a held tile height is released when the hold ends, though nothing else happens', () => withBrowser(b => {
 	const self = dashboard(b), sys = self.tiles.sys, talk = self.tiles.talk;
 	sys.nat = 500;

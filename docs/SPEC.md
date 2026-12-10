@@ -627,6 +627,10 @@ percent smaller than the text around it so it looks the same size.
   own, such as the radio of a wireless link): with its clients ranked
   as their own, what it moves is theirs. A device is one row, whichever
   list has it twice.
+  The tile is three rows tall, however many devices there are to rank;
+  where the layout stretched it, it lists further ones, ten in all at
+  most, as far as whole rows fit (#230). They add nothing to its height,
+  so they move no tile and it can shrink again.
   Every row reads the same way round: a port counts like a radio, so
   what this device sent is the device's download. A wired host's row
   opens its details. The tile exists without Wi-Fi too, which gives a
@@ -676,8 +680,8 @@ percent smaller than the text around it so it looks the same size.
   under the earlier tiles in its columns. A tile that ends above the
   next tile grows down to meet it when that tile spans all of its
   columns, so a short column leaves no hole above a wide tile (#173);
-  its content stays at its top, and a tile with another already under
-  part of it does not grow. Growing there moves no other tile and
+  its content stays at its top (Top talkers lists more devices there),
+  and a tile with another already under part of it does not grow. Growing there moves no other tile and
   leaves the page as long as it was. A tile only partly under the next
   one, and a column's last tile at the page's end, grow only to close a
   gap of up to 48 px (the chart and the radio cards, any gap): a short
