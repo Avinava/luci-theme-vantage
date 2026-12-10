@@ -1717,7 +1717,13 @@ so that the few access points take the width and their many clients
 the height; the cards hang from a line from this device (on an access
 point, from the gateway), and a later row's wires come down the row's
 left edge. On a phone they are stacked under this device and set in,
-and the compact path keeps them as lines among the branches. Both
+and the compact path keeps them as lines among the branches. An access
+point's card is three lines: its pairing name, its address and counts in
+one line (wrapped on a narrow card, never cut), its rate; no label above
+the name (its icon says what it is), its uptime in its tooltip. One
+device has one accent: a port the user named as an access point's keeps
+its icon but not the access point's colours where a paired access point
+is heard on it. Both
 the router and each access point run Vantage with the add-on; the
 dashboard package itself stays read-only.
 
