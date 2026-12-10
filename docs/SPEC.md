@@ -515,7 +515,10 @@ percent smaller than the text around it so it looks the same size.
   heading and does nothing else: the row, its details, the path and
   every count outside the grouped list show no network for it, as
   before. Without one, under "Network not known". Nothing is asked of
-  the device for it. One more quick
+  the device for it. "vlan 3" in the filter box finds the wired hosts
+  of that VLAN (#232): the one the bridge's table gives a host, which
+  its row shows as a tag; a bridge without VLAN filtering keeps none.
+  One more quick
   filter, Offline, lists the devices the administrator has named (the
   aliases) that are in neither list now, and shows only while there is
   one: by name, at most as many as there may be names (512), each with

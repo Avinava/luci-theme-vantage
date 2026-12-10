@@ -20,6 +20,9 @@ packages are listed at
   taller than its three rows, beside a tall one for instance, the rest
   of it was empty. It now lists as many devices as fit there, up to
   ten; the tile and the page keep their size.
+- **Clients list: filter by VLAN** (#232,
+  [@ok8688](https://github.com/ok8688)). Typing "vlan 3" in the filter
+  lists the wired devices tagged VLAN 3.
 - **UPnP tile: there from the start** (#205,
   [@VIKINGYFY](https://github.com/VIKINGYFY)). The tile came with the
   UPnP app's first answer, so where that answer took more than two

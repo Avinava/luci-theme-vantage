@@ -5395,6 +5395,9 @@ return view.extend({
 			hay = [ c.name, c.macLabel, c.mac, c.ssid, c.bandLabel, c.gen, c.vendor, c.wps, c.nameSourceLabel ].concat(this.apWords(c));
 		}
 		if (!q) return true;
+		/* "vlan 3", as a wired host's row says it: that VLAN's, not every row with a 3 in it */
+		var vlan = /^vlan ?(\d+)$/.exec(q);
+		if (vlan && c.vlan === +vlan[1]) return true;
 		hay = hay.concat(c.ips || []).join(' ').toLowerCase();
 		return q.split(/\s+/).every(function(w) { return hay.indexOf(w) >= 0; });
 	},

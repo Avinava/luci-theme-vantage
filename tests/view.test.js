@@ -209,6 +209,13 @@ test('wired hosts: the path counts those downstream only; filters, search and so
 	assert.deepEqual(hosts.filter(h => self.matches(h)).map(h => h.mac.slice(-2)), [ '03' ]);
 	self.ui.filter = 'lan2';
 	assert.deepEqual(hosts.filter(h => self.matches(h)).map(h => h.mac.slice(-2)), [ '01' ]);
+	/* a VLAN as its tag says it (#232): that one's hosts, and "lan" finds no more than before */
+	const found = q => { self.ui.filter = q; return hosts.filter(h => self.matches(h)).map(h => h.mac.slice(-2)); };
+	const before = found('lan');
+	hosts[1].vlan = 3; hosts[2].vlan = 30;
+	assert.deepEqual([ 'vlan 3', 'VLAN3', 'vlan 30', 'vlan 4', 'vlan' ].map(found), [ [ '02' ], [ '02' ], [ '03' ], [], [] ]);
+	assert.deepEqual(found('lan'), before);
+	hosts[1].vlan = hosts[2].vlan = null;
 	/* a named port (config port): its chip goes by the name, and the name finds its hosts */
 	self.portNames = load('vantage.names').portMap([ { '.type': 'port', device: 'lan1', name: 'Upstairs access point' } ]);
 	assert.deepEqual(self.filterDefs().map(d => d.slice(0, 2))[2], [ 'port:lan1', 'Upstairs access point' ]);
