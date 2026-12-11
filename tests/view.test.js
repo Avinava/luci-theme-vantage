@@ -5462,9 +5462,19 @@ function clientsPage(m, ui) {
 	self.paint1 = function() { this.filterIds = null; this.rowSig = new Map(); this.paintClients(); return this; };
 	return self;
 }
-/* rows are patched into what the last paint left, so with what patch() reads of a node */
+/* rows are patched into what the last paint left, so with what patch() reads of a node; a style
+   set goes into the style attribute, as in a browser, where patch() sees it */
 function withClientsDom(fn) {
 	return withFakeDom(() => withPatchDom(() => {
+		const make = global.E;
+		global.E = (...a) => {
+			const n = make(...a), set = {};
+			n.style = new Proxy(set, {
+				get: (o, k) => k === 'setProperty' ? (p, v) => { n.style[p] = v; } : o[k],
+				set: (o, k, v) => { o[k] = v; n.attrs.style = Object.keys(o).map(p => p + ': ' + o[p] + ';').join(' '); return true; }
+			});
+			return n;
+		};
 		const savedL = global.L;
 		global.L = { bind: (f, o) => f.bind(o), url: (...p) => '/cgi-bin/luci/' + p.join('/') };
 		global.window.setTimeout = () => 0;
@@ -5558,12 +5568,13 @@ test('clients: a poll that changes only a rate keeps the row\'s other cells; its
 	const self = clientsPage(offModel(OFF_LEFT));
 	self.paint1();
 	const tr = self.el.tbody.children[0], cells = tr.children.slice(), live = () => tr.find('vt-live-total')[0].textContent;
-	assert.equal(live(), '—');
+	const bar = () => tr.find('vt-mini-fill')[0].style.width;
+	assert.deepEqual([ live(), bar() ], [ '—', '0.00%' ]);
 	self.st.staRates[tr.getAttribute('data-mac')] = { rx: 8000, tx: 16000 };
 	self.paint1();
 	assert.equal(self.el.tbody.children[0], tr, 'the row');
 	assert.deepEqual(tr.children.map((td, i) => td === cells[i]), [ true, true, true, true, true, true, true ], 'every cell kept');
-	assert.equal(live(), '24.0 kbit/s');
+	assert.deepEqual([ live(), bar() ], [ '24.0 kbit/s', '100.00%' ], 'the new rate, and its bar as wide as the busiest');
 }));
 
 test('offline: counted nowhere else: not as a client, in no health check, in no talker', () => withFakeDom(() => {
