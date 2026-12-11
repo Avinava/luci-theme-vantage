@@ -5388,7 +5388,7 @@ return view.extend({
 		].concat(g.vlan != null ? [ pill(_('VLAN %d').format(g.vlan), 'muted') ] : [], net && net.ipv4 ? [ E('span', { 'class': 'vt-group-addr vt-mono' }, [ net.ipv4 ]) ] : [], [
 			E('span', { 'class': 'vt-group-n vt-tn' }, [ wired ? (n === 1 ? _('1 device') : _('%d devices').format(n)) : (n === 1 ? _('1 client') : _('%d clients').format(n)) ])
 		])) ]) ], sig = treeSig(cells);
-		if (this.rowSig.get(key) !== sig) { dom.content(tr, cells); this.rowSig.set(key, sig); }
+		if (this.rowSig.get(key) !== sig) { patch(tr, cells); this.rowSig.set(key, sig); }
 		return tr;
 	},
 
@@ -5635,7 +5635,7 @@ return view.extend({
 			/* a row that would come out the same keeps its cells, and rows
 			   already in order stay where they are */
 			var cells = off ? self.offlineCells(c) : wired ? self.wiredCells(c, maxRate) : self.clientCells(c, maxRate), sig = treeSig(cells);
-			if (self.rowSig.get(key) !== sig) { dom.content(tr, cells); self.rowSig.set(key, sig); }
+			if (self.rowSig.get(key) !== sig) { patch(tr, cells); self.rowSig.set(key, sig); }
 			if (el.tbody.children[at] !== tr) el.tbody.insertBefore(tr, el.tbody.children[at] || null);
 			at++;
 		});
