@@ -6069,6 +6069,39 @@ test('the chart\'s time axis: a minute\'s label that runs into an end or into th
 	assert.deepEqual(shown(ticks), [ true ]);
 });
 
+const WINDOW = 5 * 60 * 1000;
+/* fitting the axis measures its labels, which makes the browser lay the page out: the span (always the
+   window) gives the same labels at every paint, so they are built and fitted once, and fitted again when
+   the layout changes (doLayout), where a narrower chart or larger text can make them collide */
+test('the chart\'s time axis: built and measured once for its span; fitted again, from all shown, when the layout changes', () => withFakeDom(() => {
+	let px = 1, measured = 0;
+	/* a label's box from its place (style.left) on an axis 100 * px wide; the ends at either edge */
+	FNode.prototype.getBoundingClientRect = function() {
+		measured++;
+		const cls = this.attrs.class || '', left = cls.includes('vt-mx-0') ? 0 : cls.includes('vt-mx-1') ? 100 * px - 20 : parseFloat(this.style.left) * px;
+		return { left, right: left + 20, width: 20 };
+	};
+	try {
+		const self = Object.create(dview);
+		self.el = { chartX: new FNode('div') };
+		const shown = () => self.el.chartX.children.map(n => n.style.visibility !== 'hidden');
+		self.paintAxis(WINDOW);
+		const labels = self.el.chartX.children.slice();
+		assert.deepEqual([ labels.length, measured ], [ 5, 5 ], 'the ends and three minutes, each measured');
+		assert.deepEqual(shown(), [ true, false, false, true, true ], 'a narrow axis: the minutes that touch are hidden');
+		self.paintAxis(WINDOW);
+		assert.ok(self.el.chartX.children.every((n, i) => n === labels[i]), 'the same span: the labels it has');
+		assert.equal(measured, 5, 'and nothing measured');
+		px = 10;
+		self.fitAxis();
+		assert.deepEqual([ shown(), measured ], [ [ true, true, true, true, true ], 10 ], 'wider: fitted again, every label shown');
+		const src = fs.readFileSync(path.join(RES, 'view/vantage/overview.js'), 'utf8');
+		assert.match(src.slice(src.indexOf('\tdoLayout: function'), src.indexOf('\tsetLayout: function')), /\n\t\tthis\.fitAxis\(\);\n/, 'doLayout fits it');
+	} finally {
+		delete FNode.prototype.getBoundingClientRect;
+	}
+}));
+
 test('top talkers: a paired access point itself is not ranked, alone on its port with its clients\' traffic', () => {
 	const self = Object.create(view);
 	const m = talkModel();
