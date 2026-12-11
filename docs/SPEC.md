@@ -1020,7 +1020,8 @@ percent smaller than the text around it so it looks the same size.
   what names them (their icon, title or label). A port the user named
   goes by that name, and where its hosts share it the port itself leads
   its data line (`lan1 · 2 devices`), so the device is not only in its
-  tooltip; with one host there it keeps that host's link speed.
+  tooltip (the compact line keeps its count alone); with one host there
+  it keeps that host's link speed.
 - **Network path, compact** (#157): under "Customize", beside the chart
   style, "Network path" picks Full (the default: the path's cards as
   they are) or "Compact, one line each", saved as the chart style
