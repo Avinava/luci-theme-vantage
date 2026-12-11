@@ -872,7 +872,8 @@ html[data-darkmode="true"] .vt-app {
 .vt-app .vt-path-mesh .vt-node-peer { padding: .625rem .75rem; border-color: color-mix(in oklab, var(--vt-accent-line) 40%, var(--vt-line)); }
 .vt-app .vt-path-mesh .vt-node-peer .vt-node-ico { background: var(--vt-accent-fill); color: var(--vt-accent-fill-ink); }
 .vt-app .vt-path-mesh .vt-node-peer .vt-node-title { font-size: var(--vt-fs-md); }
-.vt-app .vt-path-mesh .vt-node-peer .vt-node-kicker { display: block; overflow: hidden; text-overflow: ellipsis; }
+/* its address and counts are one line of data: wrapped on a narrow card, never cut */
+.vt-app .vt-path-mesh .vt-node-peer .vt-node-sub { white-space: normal; overflow-wrap: anywhere; }
 /* the paired access points, after this device's own branches */
 /* an access point plugged into another: its branch further in, a step a
    level (--vt-nest: wider where the path is wide, below) */

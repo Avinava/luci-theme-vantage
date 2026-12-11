@@ -15,6 +15,12 @@ packages are listed at
   under another in the right-hand column; with more than one, the path
   is shorter. One plugged into another comes right after it, wired from
   it. On a phone and in the compact path they stay as they were.
+- **Network path: a shorter card for an access point** (#233, #228,
+  [@Avinava](https://github.com/Avinava)). It has its name, its address
+  and client counts in one line, and its rate; its uptime moved to the
+  tooltip. It also says which port of the router it is reached through
+  ("via lan1"). A port named as an access point's no longer looks like
+  a second one while a paired access point is on it.
 - **Dashboard: Top talkers fills its tile** (#230,
   [@hrw](https://github.com/hrw)). Where the layout makes the tile
   taller than its three rows, beside a tall one for instance, the rest
@@ -31,6 +37,10 @@ packages are listed at
   when the page opens and says "Reading the port maps…" until the
   answer is in, and shows a late answer as it comes in, not up to five
   seconds later.
+- **Access points add-on: no timers left behind** (#234,
+  [@Avinava](https://github.com/Avinava)). While the dashboard was open
+  the router's service kept a used timer every two seconds, until it
+  was restarted.
 
 ## 1.3.3 - 2026-12-08
 

@@ -4090,11 +4090,12 @@ return view.extend({
 		   for the wired hosts behind it, each opening the Clients list on
 		   that access point; one not reporting has none of them */
 		this.aps().forEach(function(a) {
-			var ab = { id: ':ap:' + a.id, ap: true, apId: a.id, under: a.parent ? a.parent.id : null, ssids: [], kicker: span('vt-node-kicker'), title: span('vt-node-title'), addr: span('vt-node-sub vt-mono'), via: span('vt-node-sub'),
-				up: span('vt-node-sub'), sub: span('vt-node-sub vt-tn'), rateEl: span('vt-node-sub vt-tn') };
+			var ab = { id: ':ap:' + a.id, ap: true, apId: a.id, under: a.parent ? a.parent.id : null, ssids: [], title: span('vt-node-title'), addr: span('vt-node-sub vt-mono'),
+				sub: span('vt-node-sub vt-tn'), via: span('vt-node-sub'), rateEl: span('vt-node-sub vt-tn') };
+			/* its name, its data in one line, the port it is reached through, its rate: no label, the icon says what it is */
 			ab.el = E('button', { 'type': 'button', 'class': 'vt-node vt-node-peer', 'click': function() { self.showAp(a.id); } }, [
 				E('span', { 'class': 'vt-node-ico' }, [ icon('ap') ]),
-				E('span', { 'class': 'vt-node-body' }, [ ab.kicker, ab.title, ab.addr, ab.via, ab.up, ab.sub, ab.rateEl ])
+				E('span', { 'class': 'vt-node-body' }, [ ab.title, ab.addr, ab.sub, ab.via, ab.rateEl ])
 			]);
 			var acol = E('div', { 'class': 'vt-branch-ssids' });
 			a.nodes.forEach(function(n) {
@@ -4316,7 +4317,9 @@ return view.extend({
 			if (r) { rx += r.rx; tx += r.tx; seen = true; }
 			/* a port the user named shows that name; its device stays in the tooltip */
 			var named = this.portName(sn.port), label = named ? named.name : sn.port;
-			setClass(sn.el, 'vt-node vt-node-ssid' + (sn.cls || '') + (on.length ? '' : ' vt-node-idle'));
+			/* one that looks like an access point's, with a paired one heard on it: the accent is that one's own card's */
+			var paired = on.some(function(c) { return apHosts[c.mac]; });
+			setClass(sn.el, 'vt-node vt-node-ssid' + (paired ? '' : sn.cls || '') + (on.length ? '' : ' vt-node-idle'));
 			setTitle(sn.el, _('Show the devices on %s').format(sn.port) + (r ? '\n' + _('Port total: %s').format('↓ ' + fmt.bits(r.tx) + ' · ↑ ' + fmt.bits(r.rx)) : '') +
 				(sw ? '\n' + switchNote(sw) : ''));
 			txt(sn.name, one ? label + ' · ' + oneName : label);
@@ -4328,11 +4331,6 @@ return view.extend({
 		return { n: n, rx: rx, tx: tx, seen: seen };
 	},
 
-	/* a paired access point's branch: its pairing name, address, uptime
-	   and traffic, its stations per SSID and the wired hosts behind it,
-	   all as the model gave them to it (apEntries): a MAC it reports
-	   that stayed this device's, or another's, is not here. Dimmed, with
-	   its state, while it is not reporting */
 	/* where an access point is reached: this device's port, by the user's
 	   name for it where there is one, or '' */
 	apVia: function(a) {
@@ -4341,6 +4339,11 @@ return view.extend({
 		return _('via %s').format(named ? named.name + ' · ' + a.port : a.port);
 	},
 
+	/* a paired access point's branch: its pairing name, address and
+	   counts, port and traffic, its stations per SSID and the wired
+	   hosts behind it, all as the model gave them to it (apEntries): a
+	   MAC it reports that stayed this device's, or another's, is not
+	   here. Dimmed, with its state, while it is not reporting */
 	updateApBranch: function(b) {
 		var a = this.aps().filter(function(x) { return x.id === b.apId; })[0];
 		if (!a) return;
@@ -4351,15 +4354,14 @@ return view.extend({
 		/* the compact line counts all in one: the split in its tooltip */
 		setTitle(b.el, [ ok ? _('Show the clients of %s').format(a.name) : this.apState(a), ok ? (b.dn ? this.apCounts(a) : null) : this.apStateMore(a),
 			info.name && info.name !== a.name ? _('Calls itself %s').format(info.name) : null, info.model, a.addr,
-			b.dn ? this.apVia(a) : null,
+			b.dn ? this.apVia(a) : null, ok && info.uptime != null ? _('up %s').format(fmt.duration(info.uptime)) : null,
 			a.parent ? _('Wired to %s on %s').format(a.parent.name, a.parent.port) : null,
 			ok && a.age != null ? _('Last report %s').format(fmt.ago(a.age * 1000)) : null ].filter(Boolean).join('\n'));
-		txt(b.kicker, _('Access point'));
 		txt(b.title, a.name);
-		txt(b.addr, a.addr || '');
+		/* the card's data in one line: its address, and its counts or why it is not reporting; the compact line has its own address */
+		txt(b.addr, b.dn ? a.addr || '' : '');
+		txt(b.sub, [ b.dn ? null : a.addr, ok ? this.apCounts(a) : this.apState(a) ].filter(Boolean).join(' · '));
 		txt(b.via, this.apVia(a));
-		txt(b.up, ok && info.uptime != null ? _('up %s').format(fmt.duration(info.uptime)) : '');
-		txt(b.sub, ok ? this.apCounts(a) : this.apState(a));
 		txt(b.rateEl, ok && r ? fmt.rates(r.tx, r.rx) : '');
 		setClass(b.el, 'vt-node vt-node-peer' + (!ok ? ' vt-node-off' : a.clients || a.wired ? '' : ' vt-node-idle'));
 		b.ssids.forEach(function(sn) {

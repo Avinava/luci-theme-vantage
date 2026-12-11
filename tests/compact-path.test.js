@@ -214,7 +214,7 @@ test('compact path: a line\'s tooltip carries its full name first, unless it nam
 		'Wired',
 		'lan1 · ap-hall\nShow the devices on lan1\nPort total: ↓ 12.3 Mbit/s · ↑ 1 kbit/s',
 		'Show the devices on lan2\nPort total: ↓ 0 bit/s · ↑ 0 bit/s',
-		'Show the clients of ap-hall\n2 clients · 2 wired\nCalls itself OpenWrt\nExample AP\n192.0.2.10\nvia lan1\nLast report 3 s ago',
+		'Show the clients of ap-hall\n2 clients · 2 wired\nCalls itself OpenWrt\nExample AP\n192.0.2.10\nvia lan1\nup 1h 0m\nLast report 3 s ago',
 		'5 GHz Hall\nphy1-ap0 · 02:00:5E:10:00:11 · channel 36 · 5180 MHz',
 		'2.4 GHz Hall-IoT\nphy0-ap0 · 02:00:5E:10:00:12 · channel 6 · 2437 MHz',
 		'Wired\nShow the wired devices of ap-hall'
