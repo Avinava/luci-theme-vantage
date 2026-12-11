@@ -1553,7 +1553,10 @@ percent smaller than the text around it so it looks the same size.
   `RxOctets`/`TxOctets` b53, `IfInOctets`/`IfOutOctets` and
   `ifInOctets`/`ifOutOctets` the Realtek drivers), and ar8xxx's "No MIB
   data" is 0. Otherwise it runs `ethtool -S <port>` for each, none
-  after its first second (`time`), reads 32 KiB of each run at most,
+  after its first second (`time`), and none for a port whose `carrier`
+  reads 0 (`no-link`: no cable or no link, so the chip's counters for it
+  have not moved; one whose carrier cannot be read, a port set down, is
+  read as before), reads 32 KiB of each run at most,
   gives each port the time its `ethtool` started (`at`, ms on the
   device's monotonic clock), and keeps a run only when it exits 0 and starts with `NIC
   statistics:`; ucode reads a program's output only through `popen`,
