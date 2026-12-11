@@ -589,6 +589,10 @@ function heldCpu(v, now) {
 function writeStore(v) {
 	try { window.sessionStorage.setItem(STORE_KEY, JSON.stringify(v)); } catch (e) {}
 }
+/* the history is read only by the next page load (readStore), and is
+   tens of KB of JSON: written at the first answered poll, then at most
+   this often, and when the page is hidden or left (saveStore) */
+var STORE_SAVE_MS = 30 * 1000;
 
 /* "What's new", once after an upgrade: this browser keeps the dashboard's
    version as it last saw it (localStorage; a version number is nothing
@@ -1605,11 +1609,24 @@ return view.extend(Object.assign({
 		Object.keys(st.bestStd).forEach(function(mac) {
 			if (!seen.firstSeen[mac]) delete st.bestStd[mac];
 		});
+		this.storeDirty = true;
+		this.saveStore(false);
+	},
+
+	/* the history as keepSeen left it, for the next page load: at the
+	   first answered poll, then every STORE_SAVE_MS, and at once (force)
+	   when the page is hidden or left; only what an answered poll changed,
+	   so a page that lost its device never writes over what was saved */
+	saveStore: function(force) {
+		var st = this.st, now = Date.now(), d = now - (this.storeAt || 0);
+		if (!this.storeDirty || (!force && this.storeAt != null && d >= 0 && d < STORE_SAVE_MS)) return;
 		var keepClients = {};
 		Object.keys(st.clientHist).slice(0, 32).forEach(function(mac) {
 			keepClients[mac] = st.clientHist[mac].slice(-60).filter(function(p) { return p.every(function(v) { return isFinite(v); }); });
 		});
 		writeStore({ sid: storeOwner(), net: st.hist.net, cpu: st.hist.cpu, mem: st.hist.mem, clients: keepClients });
+		this.storeDirty = false;
+		this.storeAt = now;
 	},
 
 	/* Wired-only: the wireless status answered and lists no radios. A
@@ -2209,7 +2226,10 @@ return view.extend(Object.assign({
 		this.focused = typeof document.hasFocus !== 'function' || document.hasFocus();
 		window.addEventListener('blur', function() { self.focused = false; self.paintLive(); });
 		window.addEventListener('focus', function() { self.focused = true; self.paintLive(); });
+		/* the history kept for the next page load, with what came since its last write */
+		window.addEventListener('pagehide', function() { self.saveStore(true); });
 		document.addEventListener('visibilitychange', function() {
+			if (document.hidden) self.saveStore(true);
 			/* the tab shown again: someone is looking */
 			if (!document.hidden) self.inputAt = Date.now();
 			if (!document.hidden && self.st.paused && poll.active()) self.refresh();
