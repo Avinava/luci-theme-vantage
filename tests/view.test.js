@@ -652,7 +652,7 @@ test('a page opened on a device that does not answer keeps the saved history and
 /* the history is read only by the next page load: it is written at the first answered poll, then at most every
    STORE_SAVE_MS, and when the page is hidden or left; never over what was saved with nothing new */
 test('the saved history: written at the first answer, then every 30 s at most, and when the page is hidden or left', async () => {
-	const saved = { L: global.L, window: global.window, now: Date.now };
+	const saved = { L: global.L, window: global.window, document: global.document, now: Date.now };
 	let t = 1.8e12, up = true, writes = 0;
 	Date.now = () => t;
 	const STA = '00:00:5e:00:53:01';
@@ -696,12 +696,28 @@ test('the saved history: written at the first answer, then every 30 s at most, a
 		self.ingest(await self.fetch());
 		self.saveStore(true);
 		assert.equal(writes, 3, 'a lost poll writes nothing');
-		/* the page saves when it is hidden and when it is left */
-		const src = fs.readFileSync(path.join(RES, 'view/vantage/overview.js'), 'utf8');
-		assert.ok(src.includes("window.addEventListener('pagehide', function() { self.saveStore(true); });"), 'left');
-		assert.ok(src.includes('if (document.hidden) self.saveStore(true);'), 'hidden');
+		/* the page saves when it is hidden and when it is left, through the events themselves */
+		const on = { window: {}, document: {} };
+		global.window.addEventListener = (type, f) => { on.window[type] = f; };
+		global.document = { hidden: false, addEventListener(type, f) { on.document[type] = f; } };
+		self.watchStore();
+		up = true; t += 5000; bytes += 125000;
+		self.ingest(await self.fetch());
+		assert.equal(writes, 3, 'within 30 s of the last write: not yet');
+		on.document.visibilitychange();
+		assert.equal(writes, 3, 'shown: nothing');
+		global.document.hidden = true;
+		on.document.visibilitychange();
+		assert.equal(writes, 4, 'hidden: written');
+		global.document.hidden = false;
+		t += 5000; bytes += 125000;
+		self.ingest(await self.fetch());
+		on.window.pagehide();
+		assert.equal(writes, 5, 'left: written');
+		assert.equal(last(), self.st.clientHist[STA][self.st.clientHist[STA].length - 1][0]);
 	} finally {
 		global.L = saved.L; global.window = saved.window; Date.now = saved.now;
+		if (saved.document === undefined) delete global.document; else global.document = saved.document;
 		for (const k of Object.keys(calls)) delete REPLIES[k];
 	}
 });

@@ -1617,6 +1617,14 @@ return view.extend(Object.assign({
 	   first answered poll, then every STORE_SAVE_MS, and at once (force)
 	   when the page is hidden or left; only what an answered poll changed,
 	   so a page that lost its device never writes over what was saved */
+	/* the history kept for the next page load, with what came since its
+	   last write: when the page is hidden or left */
+	watchStore: function() {
+		var self = this;
+		window.addEventListener('pagehide', function() { self.saveStore(true); });
+		document.addEventListener('visibilitychange', function() { if (document.hidden) self.saveStore(true); });
+	},
+
 	saveStore: function(force) {
 		var st = this.st, now = Date.now(), d = now - (this.storeAt || 0);
 		if (!this.storeDirty || (!force && this.storeAt != null && d >= 0 && d < STORE_SAVE_MS)) return;
@@ -2226,10 +2234,8 @@ return view.extend(Object.assign({
 		this.focused = typeof document.hasFocus !== 'function' || document.hasFocus();
 		window.addEventListener('blur', function() { self.focused = false; self.paintLive(); });
 		window.addEventListener('focus', function() { self.focused = true; self.paintLive(); });
-		/* the history kept for the next page load, with what came since its last write */
-		window.addEventListener('pagehide', function() { self.saveStore(true); });
+		this.watchStore();
 		document.addEventListener('visibilitychange', function() {
-			if (document.hidden) self.saveStore(true);
 			/* the tab shown again: someone is looking */
 			if (!document.hidden) self.inputAt = Date.now();
 			if (!document.hidden && self.st.paused && poll.active()) self.refresh();
