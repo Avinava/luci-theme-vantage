@@ -316,12 +316,24 @@ test('UPnP: a late answer is shown as it comes in, and a poll that was out meanw
 		await turn();
 		assert.deepEqual(painted, []);
 		assert.equal(await c.poll(5e3), null);
-		/* no poll is in yet: no page to show it on */
+		/* no poll is in yet: no page to show it on; render() still picks up the late answer before ingest() */
 		page();
-		await c.poll(5e3);
+		const first = await c.poll(5e3);
+		assert.deepEqual(first, { reply: null, at: 0 });
 		late(one);
 		await turn();
 		assert.deepEqual(painted, []);
+		const raw = { upnp: first };
+		/* render() refreshes a pending placeholder from upnpHas() before ingest() */
+		assert.match(VIEW_SRC, /if \(data\.raw && data\.raw\.upnp && !data\.raw\.upnp\.reply && !data\.raw\.upnp\.at && this\.upnpAsks === true\) data\.raw\.upnp = this\.upnpHas\(\);/);
+		if (raw.upnp && !raw.upnp.reply && !raw.upnp.at && c.self.upnpAsks === true) raw.upnp = c.self.upnpHas();
+		assert.deepEqual(raw.upnp, { reply: one, at: c.t }, 'late answer between fetch() and render() is not lost');
+		/* late GONE between fetch() and render(): cleared to null so no phantom tile opens */
+		page();
+		const goneFirst = await c.poll(5e3);
+		fail(new Error(GONE));
+		await turn();
+		assert.equal(c.self.upnpHas(), null);
 		/* in time: the poll's own */
 		page();
 		shown();

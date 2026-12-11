@@ -215,10 +215,12 @@ test('wired hosts: the path counts those downstream only; filters, search and so
 	hosts[1].vlan = 3; hosts[2].vlan = 30;
 	assert.deepEqual([ 'vlan 3', 'VLAN3', 'vlan 30', 'vlan 4', 'vlan' ].map(found), [ [ '02' ], [ '02' ], [ '03' ], [], [] ]);
 	assert.deepEqual(found('lan'), before);
-	/* networks called after their VLANs: not every host on one of them with a 3 in it (its address, "lan3"); a name that says it is found */
+	/* networks called after their VLANs: not every host on one of them with a 3 in it (its address, "lan3"); a name that says it is found, including UCI underscores and hyphens */
 	const called = hosts.map(h => h.network), named = hosts[0].name;
 	hosts[1].network = 'vlan3'; hosts[2].network = 'vlan30'; hosts[3].network = 'vlan10'; hosts[0].name = 'vlan 3 switch';
-	assert.deepEqual([ 'vlan 3', 'vlan3', 'vlan 30', 'vlan 10' ].map(found), [ [ '01', '02' ], [ '01', '02' ], [ '03' ], [ hosts[3].mac.slice(-2) ] ]);
+	assert.deepEqual([ 'vlan 3', 'vlan3', 'vlan  3', 'vlan 30', 'vlan 10' ].map(found), [ [ '01', '02' ], [ '01', '02' ], [ '01', '02' ], [ '03' ], [ hosts[3].mac.slice(-2) ] ]);
+	hosts[1].network = 'vlan_3'; hosts[2].network = 'vlan_30'; hosts[0].name = 'switch-vlan-3';
+	assert.deepEqual([ 'vlan 3', 'vlan_3', 'vlan 30' ].map(found), [ [ '01', '02' ], [ '01', '02' ], [ '03' ] ], 'UCI vlan_3 and hyphenated names match without pulling in vlan_30');
 	hosts.forEach((h, i) => { h.network = called[i]; });
 	hosts[0].name = named;
 	hosts[1].vlan = hosts[2].vlan = null;
@@ -2657,6 +2659,23 @@ test('details drawer: Tab and Shift+Tab go round its controls, come back from th
 		global.document.activeElement = opener;
 		paint([ A, B ]);
 		assert.equal(global.document.activeElement, opener, 'a focus elsewhere stays there');
+		/* a focused row that drops into a hidden overflow row must not call focus() on a hidden element */
+		const C = '00:00:5e:00:53:a3', D = '00:00:5e:00:53:a4';
+		self.tiles.talk.getBoundingClientRect = () => ({ bottom: 236 });
+		global.window.getComputedStyle = () => ({ paddingBottom: '16px', borderBottomWidth: '1px' });
+		FNode.prototype.getBoundingClientRect = function() {
+			const i = (self.moreTalkers || []).indexOf(this);
+			return { bottom: this.hidden || i < 0 ? 0 : 220 + 62 * (i + 1), height: this.hidden || i < 0 ? 0 : 60 };
+		};
+		try {
+			paint([ A, B, C, D ]);
+			const rowA = self.el.talkers.children[0];
+			rowA.focus();
+			paint([ B, C, D, A ]);
+			const hiddenA = self.moreTalkers[0];
+			assert.equal(hiddenA.hidden, true);
+			assert.notEqual(global.document.activeElement, hiddenA, 'hidden overflow row is never focused');
+		} finally { delete FNode.prototype.getBoundingClientRect; }
 	}
 
 	/* Top talkers builds its rows anew at every poll: the row that opened the drawer is
@@ -3023,13 +3042,23 @@ test('paired access points: the row\'s cards hang from a line above it where it 
 	assert.equal(s.d(AP_ID), wires.row(gw, two, 0, [ -1, 0, -1 ], 0).d);
 	assert.match(s.d(AP_ID), /^M75\.0 140\.0L/);
 	assert.equal(s.d(DEN_ID), wires.curve(two[0], two[1]).d);
-	/* but one on a port of its own ("via lan1") is wired from there; so are a router's while its line to the internet is down */
+	/* but one on a port of its own ("via lan1") is wired from there; so are a router's while its line to the internet is down;
+	   where both this device and the gateway feed cards in the row, their horizontal buses and trunks stay on separate lanes */
 	const own = m();
 	own.uplink = sib.uplink;
 	const o = draw(own, { gw, ap, row, cards: two });
 	assert.equal(own.accessPoints.filter(a => a.id === AP_ID)[0].port, 'lan1');
 	assert.equal(o.d(AP_ID), r.d(AP_ID));
-	assert.equal(o.d(LOFT_ID), wires.row(gw, two, 2, [ -1, 0, -1 ], 0).d, 'not reporting: heard nowhere');
+	assert.equal(o.d(LOFT_ID), wires.row(gw, two, 2, [ -1, 0, -1 ], 0, 1).d, 'not reporting: heard nowhere, on its own root lane');
+	assert.match(o.d(AP_ID), /L392\.0 384\.0|Q400\.0 384\.0/);
+	assert.match(o.d(LOFT_ID), /Q75\.0 376\.0 67\.0 376\.0L18\.0 376\.0Q10\.0 376\.0 10\.0 384\.0L10\.0 868\.0/, 'separate bus and trunk from this device\'s wire');
+	/* flipping isWan or a.port on a sibling device changes heroKey() and paintWireState() redraws wires whose origin changed */
+	const keyRouter = r.self.heroKey(), keyOwn = o.self.heroKey(), keySib = s.self.heroKey();
+	assert.notEqual(keyRouter, keyOwn, 'isWan flip keys a rebuild so vt-path-sib and the peers label update');
+	assert.notEqual(keyOwn, keySib, 'gaining/losing a local port on a non-WAN device keys a rebuild');
+	own.accessPoints.filter(a => a.id === AP_ID)[0].port = null;
+	o.self.paintWireState();
+	assert.equal(o.d(AP_ID), wires.row(gw, two, 0, [ -1, 0, -1 ], 0).d, 'paintWireState redraws when a wire\'s origin changes');
 	/* a phone: this device at the left edge, the cards under it and set in; wired as the branches, each from the node it hangs on */
 	const dev = box(0, 200, 220, 90), stacked = [ box(34, 700, 200, 120), box(62, 1200, 200, 120), box(34, 1500, 200, 90) ];
 	const p = draw(router, { gw: box(0, 60, 220, 60), ap: dev, row: box(0, 660, 374, 1000), cards: stacked });
@@ -3044,11 +3073,11 @@ test('paired access points: a branch each with the pairing name and the address 
 	const path = self.el.path;
 	assert.equal(path.getAttribute('class'), 'vt-path vt-path-mesh', 'a router (WAN uplink): no sibling layout');
 	const peer = path.find('vt-node-peer')[0];
-	assert.deepEqual(peer.find('vt-node-body')[0].children.map(n => n.textContent), [ 'ap-hall', '', '192.0.2.10 · 1 client · 2 wired', 'via lan1', '↓ 73.0  ↑ 12.0 kbit/s' ]);
+	assert.deepEqual(peer.find('vt-node-body')[0].children.map(n => n.textContent), [ 'ap-hall', '192.0.2.10 · 1 client · 2 wired', 'via lan1', '↓ 73.0  ↑ 12.0 kbit/s' ]);
 	/* the port by the user's name for it, written at the next poll */
 	self.portNames = load('vantage.names').portMap([ { '.type': 'port', device: 'lan1', name: 'Office switch' } ]);
 	self.updateHero();
-	assert.equal(peer.find('vt-node-body')[0].children[3].textContent, 'via Office switch · lan1');
+	assert.equal(peer.find('vt-node-body')[0].children[2].textContent, 'via Office switch · lan1');
 	self.portNames = null;
 	assert.match(peer.getAttribute('title'), /Calls itself OpenWrt\nExample AP\n192\.0\.2\.10/, 'what it calls itself only as a detail');
 	assert.ok(!path.all().some(n => n.tag === 'a' && /ap-hall|192\.0\.2\.10/.test(n.html())), 'no link to the access point');
@@ -3082,9 +3111,9 @@ test('paired access points: one not reporting is dimmed with its state, without 
 		const self = hero(apModel({ aps: [ hall(extra) ] }));
 		const peer = self.el.path.find('vt-node-peer')[0];
 		assert.match(peer.getAttribute('class'), /vt-node-off/);
-		assert.equal(peer.find('vt-node-body')[0].children[2].textContent, '192.0.2.10 · ' + text, 'its address stays');
+		assert.equal(peer.find('vt-node-body')[0].children[1].textContent, '192.0.2.10 · ' + text, 'its address stays');
 		assert.deepEqual(peer.getAttribute('title').split('\n').slice(0, more ? 2 : 1), more ? [ text, more ] : [ text ]);
-		assert.equal(peer.find('vt-node-body')[0].children[4].textContent, '', 'no rates');
+		assert.equal(peer.find('vt-node-body')[0].children[3].textContent, '', 'no rates');
 		const branch = self.el.path.find('vt-branch-peer')[0];
 		assert.equal(branch.find('vt-node-ssid').length + branch.find('vt-leaf-row').length, 0, extra.state);
 		assert.equal(self.m.clients.filter(c => c.ap).length, 0);
@@ -3169,7 +3198,7 @@ test('paired access points: a host moved from the wired list to an access point\
 	assert.deepEqual(m.clients.filter(c => self.matches(c)).map(c => c.name), [ 'phone', 'printer' ]);
 	/* its branch: 2 clients, the printer's row on its SSID by the router's name */
 	const peer = self.el.path.find('vt-node-peer')[0];
-	assert.equal(peer.find('vt-node-body')[0].children[2].textContent, '192.0.2.10 · 2 clients · 1 wired', 'as the chips: the printer is a client now');
+	assert.equal(peer.find('vt-node-body')[0].children[1].textContent, '192.0.2.10 · 2 clients · 1 wired', 'as the chips: the printer is a client now');
 	const ssid = self.el.path.find('vt-branch-peer')[0].find('vt-node-ssid')[0];
 	assert.deepEqual(ssid.find('vt-leaf-name').map(n => n.textContent), [ 'printer', 'phone' ]);
 	assert.equal(ssid.find('vt-node-sub')[0].textContent, '2 clients');
@@ -3191,8 +3220,8 @@ test('paired access points: a MAC an access point claims that stayed this device
 	const self = hero(m);
 	const branch = self.el.path.find('vt-branch-peer')[0], peer = branch.find('vt-node-peer')[0];
 	assert.deepEqual(branch.find('vt-leaf-row').map(r => r.children.map(c => c.textContent)), [ [ 'phone', '192.0.2.121', '-60', '↓64.0k', '↑8.00k' ] ]);
-	assert.equal(peer.find('vt-node-body')[0].children[2].textContent, '192.0.2.10 · 1 client');
-	assert.equal(peer.find('vt-node-body')[0].children[4].textContent, '↓ 64.0  ↑ 8 kbit/s', 'its traffic: its one station\'s');
+	assert.equal(peer.find('vt-node-body')[0].children[1].textContent, '192.0.2.10 · 1 client');
+	assert.equal(peer.find('vt-node-body')[0].children[3].textContent, '↓ 64.0  ↑ 8 kbit/s', 'its traffic: its one station\'s');
 	assert.equal(branch.find('vt-node-ssid').length, 1, 'no wired node: no host is behind it');
 	self.ui = { kind: 'wifi', chip: 'all', filter: '' };
 	assert.deepEqual(self.filterDefs().filter(d => /^ap:/.test(d[0])).map(d => d.slice(1, 3)), [ [ 'Via ap-hall', 1 ] ], 'the chip agrees');
@@ -3204,7 +3233,7 @@ test('paired access points: a MAC an access point claims that stayed this device
 	const both = hero(two);
 	const branches = both.el.path.find('vt-branch-peer');
 	assert.deepEqual(branches.map(b => b.find('vt-leaf-row').length), [ 0, 1 ]);
-	assert.deepEqual(branches.map(b => b.find('vt-node-peer')[0].find('vt-node-body')[0].children[2].textContent.split(' · ').pop()), [ '0 clients', '1 client' ]);
+	assert.deepEqual(branches.map(b => b.find('vt-node-peer')[0].find('vt-node-body')[0].children[1].textContent.split(' · ').pop()), [ '0 clients', '1 client' ]);
 	assert.deepEqual(branches.map(b => b.find('vt-node-ssid')[0].find('vt-node-sub')[0].textContent), [ '0 clients', '1 client' ]);
 	both.ui = { kind: 'wifi', chip: 'all', filter: '' };
 	assert.deepEqual(both.filterDefs().filter(d => /^ap:/.test(d[0])).map(d => d.slice(1, 3)), [ [ 'Via ap-den', 1 ] ]);
@@ -5269,8 +5298,35 @@ test('top talkers: past the third, as many rows as the tile\'s height holds whol
 		assert.deepEqual(names(), [ 'sta1', 'sta2', 'sta3', 'sta4', 'sta5' ]);
 		/* a tile that is not shown has no place for any */
 		self.tiles.talk.getBoundingClientRect = () => ({ bottom: 0 });
-		FNode.prototype.getBoundingClientRect = () => ({ bottom: 0 });
+		FNode.prototype.getBoundingClientRect = () => ({ bottom: 0, height: 0 });
 		assert.equal(shown(0), 3);
+		/* folded on a phone: tile header is visible (bottom > 0) while talkers has display:none (height 0) */
+		self.tiles.talk.getBoundingClientRect = () => ({ bottom: 500 });
+		assert.equal(shown(500), 3, 'folded tile hides all overflow rows');
+		/* detached (render() before mount): empty computed paddingBottom does not leave overflow rows visible */
+		global.window.getComputedStyle = () => ({ paddingBottom: '' });
+		assert.equal(shown(500), 3, 'detached tile hides all overflow rows');
+		/* border-bottom-width reduces the inner bottom edge */
+		global.window.getComputedStyle = () => ({ paddingBottom: '16px', borderBottomWidth: '1px' });
+		self.tiles.talk.getBoundingClientRect = () => ({ bottom });
+		FNode.prototype.getBoundingClientRect = function() {
+			const i = self.moreTalkers.indexOf(this);
+			return { bottom: this.hidden || i < 0 ? 0 : 220 + 62 * (i + 1) + (i > 0 ? 16 : 0), height: this.hidden || i < 0 ? 0 : 60 };
+		};
+		assert.deepEqual([ 298, 299 ].map(shown), [ 3, 4 ], '1px bottom border counted in end');
+		/* connected tile with rAF defers fitTalkers out of paintTalkers (no mid-paint sync reflow) */
+		let reads = 0, rafs = [];
+		self.tiles.talk.isConnected = true;
+		self.tiles.talk.getBoundingClientRect = () => { reads++; return { bottom: 377 }; };
+		global.window.requestAnimationFrame = fn => { rafs.push(fn); return rafs.length; };
+		self.paintTalkers();
+		assert.equal(reads, 0, 'paintTalkers does not force a synchronous layout');
+		assert.equal(rafs.length, 1, 'deferred to a single frame');
+		rafs.shift()();
+		assert.equal(reads, 1);
+		assert.equal(names().length, 5);
+		self.tiles.talk.isConnected = undefined;
+		delete global.window.requestAnimationFrame;
 		/* three or fewer: nothing to fit, and nothing left of those that were */
 		self.st.talkers = self.st.talkers.slice(0, 2);
 		self.paintTalkers();

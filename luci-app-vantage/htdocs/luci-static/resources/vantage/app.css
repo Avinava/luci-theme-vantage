@@ -1067,7 +1067,7 @@ html[data-darkmode="true"] .vt-app {
    own nodes are stacked too) they are stacked under this device and set
    in, as the branches are, and as without container queries. */
 .vt-app .vt-path-mesh > .vt-peers { grid-column: 1 / -1; display: flex; flex-direction: column; gap: .75rem; padding: 0 0 0 2.125rem; min-width: 0; }
-@container vthero (min-width: 43.8125rem) {
+@container vthero (width > 43.75rem) {
 	/* the path's own nodes take the height a tall neighbour gives the
 	   tile, the row what its cards need (with more lines to the
 	   internet the path has its rows, and the row comes after them) */
@@ -2019,6 +2019,7 @@ html[data-darkmode="true"] .vt-app {
 	   16 px, where every rem is smaller; a kind's chip that wide */
 	.vt-app .vt-chip, .vt-app .vt-talk-row, .vt-app .vt-ssid, .vt-app .vt-ctable tr.vt-row,
 	.vt-app .vt-path > .vt-node, .vt-app .vt-lines > .vt-node, .vt-app .vt-branches .vt-node { min-height: max(44px, 2.75rem); }
+	.vt-app .vt-path-mesh > .vt-peers .vt-node { min-height: max(44px, 2.75rem); }
 	/* but a line of the compact path, lower by design */
 	.vt-app .vt-path.vt-path-compact .vt-branches .vt-node { min-height: auto; }
 	.vt-app .vt-kind { min-width: max(44px, 2.75rem); }

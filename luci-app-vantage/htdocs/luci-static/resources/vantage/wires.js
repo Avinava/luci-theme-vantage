@@ -119,7 +119,9 @@ return baseclass.extend({
 	     first row, along it and down into the card's top edge, over its
 	     icon. Into a later row: along that line to the row's left edge,
 	     down there (TRUNK in) to the line above the card's own row, and
-	     along that.
+	     along that. Where both this device and the gateway feed cards in
+	     the row (`lane` set for the second root), its bus runs OVER
+	     higher and its trunk 4 further in so their stretches never merge.
 	   - from the access point it is plugged into (cards[p]): next to
 	     it, between their facing edges (curve). With another between
 	     them, up from its top edge to a line OVER above the row, along
@@ -130,7 +132,7 @@ return baseclass.extend({
 	     Where two come into one row that way, the second has a line of
 	     its own, LANE2 further up, so that their stretches never lie on
 	     one line (they may cross, once). */
-	row: function(root, cards, i, under, left) {
+	row: function(root, cards, i, under, left, lane) {
 		var p = under[i] >= 0 ? under[i] : -1, b = cards[i], a = p >= 0 ? cards[p] : null, tops = [], xe = b.l + DROP;
 		cards.forEach(function(c) { if (!tops.some(function(t) { return Math.abs(t - c.t) < 2; })) tops.push(c.t); });
 		tops.sort(function(x, y) { return x - y; });
@@ -140,9 +142,10 @@ return baseclass.extend({
 		}
 		var rb = rowOf(b);
 		if (!a) {
-			var x0 = (root.l + root.r) / 2, y1 = tops[0] - BUS;
+			var bus = BUS + (lane ? OVER : 0), trunk = left + TRUNK + (lane ? 4 : 0);
+			var x0 = (root.l + root.r) / 2, y1 = tops[0] - bus;
 			return poly(rb === 0 ? [ [ x0, root.b ], [ x0, y1 ], [ xe, y1 ], [ xe, b.t ] ]
-				: [ [ x0, root.b ], [ x0, y1 ], [ left + TRUNK, y1 ], [ left + TRUNK, b.t - BUS ], [ xe, b.t - BUS ], [ xe, b.t ] ]);
+				: [ [ x0, root.b ], [ x0, y1 ], [ trunk, y1 ], [ trunk, b.t - bus ], [ xe, b.t - bus ], [ xe, b.t ] ]);
 		}
 		var ra = rowOf(a);
 		if (rb <= ra) {

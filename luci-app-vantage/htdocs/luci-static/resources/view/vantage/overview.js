@@ -1574,7 +1574,7 @@ return view.extend({
 				call.then(function(v) {
 					clearTimeout(timer);
 					resolve(v);
-					/* before the first poll is in there is no page to show it on: that poll takes it along (fetch) */
+					/* before the first poll is in there is no page to show it on: render() takes upnpHas() along */
 					if (late && v && self.m && self.el && self.el.root) { self.noteUpnp(self.m, v); self.paintUpnp(); }
 				});
 			});
@@ -2720,6 +2720,8 @@ return view.extend({
 	render: function(data) {
 		var self = this;
 		this.initState(data);
+		/* a late UPnP answer that came in while load() waited on its other calls */
+		if (data.raw && data.raw.upnp && !data.raw.upnp.reply && !data.raw.upnp.at && this.upnpAsks === true) data.raw.upnp = this.upnpHas();
 		/* before the first texts are made and the first build: the rates
 		   read in the picked unit */
 		this.applyUnits();
@@ -2884,6 +2886,7 @@ return view.extend({
 		if (key === 'hero' && !this.wireRo) this.scheduleWires();
 		/* its axis was fitted while folded, when its labels had no width */
 		if (key === 'chart') { this.paintChart(); this.fitAxis(); }
+		if (key === 'talk') this.fitTalkers();
 	},
 
 	/* ----------------------------------------------------------- layout */
@@ -3017,6 +3020,7 @@ return view.extend({
 		grid.classList.remove('vt-grid-wait');
 		/* measured before fitTalkers writes */
 		this.fitAxis();
+		if (this.talkRaf) { window.cancelAnimationFrame(this.talkRaf); this.talkRaf = null; }
 		this.fitTalkers();
 		if (this.editing) this.paintEdit();
 	},
@@ -3744,9 +3748,12 @@ return view.extend({
 	   SSID, network or wired port comes or goes); a poll updates text in
 	   place */
 	heroKey: function() {
-		/* an SSID node by its interface, 's:' before it: never the wired node's 'w' */
-		var m = this.m, aps = this.aps().map(function(a) { return a.id + (a.parent ? '<' + a.parent.id : '') + '=' + a.nodes.map(function(n) { return 's:' + n.id; }).concat(a.wired ? [ 'w' ] : []).join(','); }).join(';');
-		var tail = (this.pathForm === 'compact' ? '\ncompact' : '') + '\nwired=' + this.wiredPorts().join(',') + '\nlines=' + this.extraLines().map(function(x) { return x.iface; }).join(',') + (aps ? '\naps=' + aps : '') + this.portIconKey();
+		/* an SSID node by its interface, 's:' before it: never the wired node's 'w'.
+		   On an access point (sib), a paired one on a local port is wired from here
+		   and the others from the gateway, so both mode and port presence key the path */
+		var m = this.m, sib = !(m.uplink && m.uplink.isWan);
+		var aps = this.aps().map(function(a) { return a.id + (a.parent ? '<' + a.parent.id : '') + (sib && a.port ? '!' : '') + '=' + a.nodes.map(function(n) { return 's:' + n.id; }).concat(a.wired ? [ 'w' ] : []).join(','); }).join(';');
+		var tail = (this.pathForm === 'compact' ? '\ncompact' : '') + '\nwired=' + this.wiredPorts().join(',') + '\nlines=' + this.extraLines().map(function(x) { return x.iface; }).join(',') + (aps ? '\naps=' + aps + (sib ? '\nsib' : '') : '') + this.portIconKey();
 		/* a network that leads to its own port (ownPorts) is another tree */
 		var own = m.wired ? this.ownPorts() : null;
 		if (m.wired) return 'w\n' + this.pathNets().map(function(n) { return n.name + (own[n.name] ? '>' + own[n.name] : ''); }).join('\n') + tail;
@@ -4094,12 +4101,12 @@ return view.extend({
 		   for the wired hosts behind it, each opening the Clients list on
 		   that access point; one not reporting has none of them */
 		this.aps().forEach(function(a) {
-			var ab = { id: ':ap:' + a.id, ap: true, apId: a.id, under: a.parent ? a.parent.id : null, ssids: [], title: span('vt-node-title'), addr: span('vt-node-sub vt-mono'),
+			var ab = { id: ':ap:' + a.id, ap: true, apId: a.id, under: a.parent ? a.parent.id : null, ssids: [], title: span('vt-node-title'),
 				sub: span('vt-node-sub vt-tn'), via: span('vt-node-sub'), rateEl: span('vt-node-sub vt-tn') };
 			/* its name, its data in one line, the port it is reached through, its rate: no label, the icon says what it is */
 			ab.el = E('button', { 'type': 'button', 'class': 'vt-node vt-node-peer', 'click': function() { self.showAp(a.id); } }, [
 				E('span', { 'class': 'vt-node-ico' }, [ icon('ap') ]),
-				E('span', { 'class': 'vt-node-body' }, [ ab.title, ab.addr, ab.sub, ab.via, ab.rateEl ])
+				E('span', { 'class': 'vt-node-body' }, [ ab.title, ab.sub, ab.via, ab.rateEl ])
 			]);
 			var acol = E('div', { 'class': 'vt-branch-ssids' });
 			a.nodes.forEach(function(n) {
@@ -4362,8 +4369,7 @@ return view.extend({
 			a.parent ? _('Wired to %s on %s').format(a.parent.name, a.parent.port) : null,
 			ok && a.age != null ? _('Last report %s').format(fmt.ago(a.age * 1000)) : null ].filter(Boolean).join('\n'));
 		txt(b.title, a.name);
-		/* the card's data in one line: its address, and its counts or why it is not reporting; the compact line has its own address */
-		txt(b.addr, b.dn ? a.addr || '' : '');
+		/* the card's data in one line: its address, and its counts or why it is not reporting */
 		txt(b.sub, [ b.dn ? null : a.addr, ok ? this.apCounts(a) : this.apState(a) ].filter(Boolean).join(' · '));
 		txt(b.via, this.apVia(a));
 		txt(b.rateEl, ok && r ? fmt.rates(r.tx, r.rx) : '');
@@ -4626,7 +4632,10 @@ return view.extend({
 		var h = this.hero, cards = h.peers ? h.radios.filter(function(b) { return b.ap; }).map(function(b) { return rect(b.el); }) : [];
 		var row = cards.length && cards[0].t >= rect(h.ap).b && cards[0].l < rect(h.ap).l ? { cards: cards, left: rect(h.peers).l,
 			/* wireList lists their wires in the cards' order */
-			under: list.filter(function(w) { return w.card != null; }).map(function(w) { return w.under; }) } : null;
+			under: list.filter(function(w) { return w.card != null; }).map(function(w) { return w.under; }),
+			/* mixed roots (both this device and the gateway feed cards in the row): separate their buses */
+			mixed: list.some(function(w) { return w.card != null && w.under < 0 && w.from === h.ap; }) &&
+				list.some(function(w) { return w.card != null && w.under < 0 && w.from === h.gw; }) } : null;
 		list.forEach(function(w) {
 			seen[w.key] = true;
 			var g = map[w.key];
@@ -4640,9 +4649,12 @@ return view.extend({
 			   the branch to the right of the gateway and below the device
 			   (not when the narrow layouts stack them) */
 			var elbow = !!w.elbow && rect(w.to).l > rect(w.from).r && rect(w.to).cy > rect(w.alt).b;
-			var c = row && w.card != null ? wires.row(rect(w.from), row.cards, w.card, row.under, row.left)
+			var c = row && w.card != null ? wires.row(rect(w.from), row.cards, w.card, row.under, row.left, row.mixed && w.from === h.gw ? 1 : 0)
 				: w.line != null ? wires.line(rect(w.from), rect(w.to), w.line) : elbow ? wires.elbow(rect(w.from), rect(w.to))
 				: wires.curve(rect(w.elbow ? w.alt : w.from), rect(w.to));
+			g.from = w.from;
+			g.elbow = !!w.elbow;
+			g.under = w.under;
 			if (g.d !== c.d) {
 				g.base.setAttribute('d', c.d);
 				g.flow.setAttribute('d', c.d);
@@ -4661,14 +4673,19 @@ return view.extend({
 			self.el.flows.removeChild(g.fw);
 			delete map[k];
 		});
-		this.paintWireState();
+		this.paintWireState(true);
 	},
 
 	/* which wires carry traffic and how fast: classes only, no geometry */
-	paintWireState: function() {
+	paintWireState: function(drawn) {
 		var self = this, map = this.wireMap, still = reducedMotion() || !!this.flowsHidden || lowPower();
 		if (!map) return;
-		this.wireList().forEach(function(w) {
+		var list = this.wireList();
+		if (!drawn && list.some(function(w) { var g = map[w.key]; return g && g.from !== undefined && (g.from !== w.from || g.elbow !== !!w.elbow || g.under !== w.under); })) {
+			this.drawWires();
+			return;
+		}
+		list.forEach(function(w) {
 			var g = map[w.key];
 			if (!g) return;
 			setClass(g.base, 'vt-wire' + (w.main ? ' vt-wire-main' : '') + (w.tunnel ? ' vt-wire-tunnel' : '') + (w.active ? ' vt-wire-on' : ''));
@@ -5440,8 +5457,8 @@ return view.extend({
 		if (!q) return true;
 		hay = hay.concat(c.ips || []).join(' ').toLowerCase();
 		/* "vlan 3", as a wired host's row says it: that VLAN's, and what is called that; not every row with a "vlan" and a 3 in it */
-		var vlan = /^vlan ?(\d+)$/.exec(q);
-		if (vlan) return c.vlan === +vlan[1] || (hay.match(/vlan ?\d+/g) || []).some(function(w) { return +w.slice(4) === +vlan[1]; });
+		var vlan = /^vlan(?:[\s_-]+)?(\d+)$/.exec(q);
+		if (vlan) return c.vlan === +vlan[1] || (hay.match(/vlan(?:[\s_-]+)?\d+/g) || []).some(function(w) { return +w.replace(/\D+/g, '') === +vlan[1]; });
 		return q.split(/\s+/).every(function(w) { return hay.indexOf(w) >= 0; });
 	},
 
@@ -5907,23 +5924,66 @@ return view.extend({
 			]);
 		});
 		this.moreTalkers = rows.slice(TALKERS);
+		/* keep the last fitted count until the frame re-measures, so nothing
+		   flashes past the tile's bottom between paint and layout */
+		var shown = this.talkShown || 0;
+		this.moreTalkers.forEach(function(r, i) { r.hidden = i >= shown; });
 		/* a device's row that has the focus keeps it, as in the details (paintDrawer) */
 		var at = document.activeElement, mac = at && this.el.talkers.contains(at) ? at.getAttribute('data-mac') : null;
 		dom.content(this.el.talkers, rows.slice(0, TALKERS).concat(slots, this.moreTalkers.length ? E('div', { 'class': 'vt-talk-more' }, this.moreTalkers) : []));
-		this.fitTalkers();
-		if (mac) rows.forEach(function(r) { if (r.getAttribute('data-mac') === mac) r.focus({ preventScroll: true }); });
+		this.talkFocus = mac;
+		if (mac) rows.forEach(function(r) {
+			if (!r.hidden && r.getAttribute('data-mac') === mac) { r.focus({ preventScroll: true }); self.talkFocus = null; }
+		});
+		if (this.moreTalkers.length) this.scheduleTalkers();
+		else { this.talkShown = 0; this.talkFocus = null; }
+	},
+
+	/* fit overflow talker rows once after paint's DOM writes so paint() and
+	   paintRates() force no mid-paint reflow; detached or without rAF: fit now */
+	scheduleTalkers: function() {
+		var tile = this.tiles && this.tiles.talk;
+		if (!tile || !tile.isConnected || typeof window.requestAnimationFrame !== 'function') {
+			this.fitTalkers();
+			return;
+		}
+		if (this.talkRaf || this.layoutRaf) return;
+		var self = this;
+		this.talkRaf = window.requestAnimationFrame(function() { self.talkRaf = null; self.fitTalkers(); });
 	},
 
 	/* of the rows after the first TALKERS, those that end inside the
 	   tile: it has room for them where the layout stretched it down to
 	   the tile under it (layout.pack) */
 	fitTalkers: function() {
-		var rows = this.moreTalkers || [];
-		if (!rows.length) return;
+		var rows = this.moreTalkers || [], tile = this.tiles && this.tiles.talk;
+		if (!rows.length || !tile) { this.talkFocus = null; return; }
+		var self = this;
+		function hideAll() {
+			rows.forEach(function(r) { r.hidden = true; });
+			self.talkShown = 0;
+			self.talkFocus = null;
+		}
+		/* detached, hidden or folded: no room to show overflow rows */
+		if (tile.isConnected === false || (this.el && this.el.talkers && this.el.talkers.offsetHeight === 0)) { hideAll(); return; }
 		rows.forEach(function(r) { r.hidden = false; });
-		var tile = this.tiles.talk, end = tile.getBoundingClientRect().bottom - parseFloat(window.getComputedStyle(tile).paddingBottom);
-		var over = rows.map(function(r) { return r.getBoundingClientRect().bottom > end; });
-		rows.forEach(function(r, i) { r.hidden = over[i]; });
+		var cs = window.getComputedStyle(tile);
+		var pad = parseFloat(cs.paddingBottom), bdr = parseFloat(cs.borderBottomWidth) || 0;
+		if (!(pad >= 0)) { hideAll(); return; }
+		var end = tile.getBoundingClientRect().bottom - pad - bdr;
+		var over = rows.map(function(r) {
+			var b = r.getBoundingClientRect();
+			return b.height === 0 || b.bottom > end;
+		});
+		var shown = 0;
+		rows.forEach(function(r, i) { r.hidden = over[i]; if (!over[i]) shown++; });
+		this.talkShown = shown;
+		if (this.talkFocus) {
+			var mac = this.talkFocus, cur = document.activeElement;
+			this.talkFocus = null;
+			if (!cur || cur === document.body || (this.el && this.el.talkers && this.el.talkers.contains(cur)))
+				rows.forEach(function(r) { if (!r.hidden && r.getAttribute('data-mac') === mac) r.focus({ preventScroll: true }); });
+		}
 	},
 
 	/* ------------------------------------------------------------ SSIDs */
@@ -6365,7 +6425,7 @@ return view.extend({
 		this.paintClients();
 		var back = this.lastFocus, mac = this.lastFocusMac;
 		if (!(back && back.isConnected))
-			back = (this.lastFocusIn && mac) ? Array.prototype.filter.call(this.lastFocusIn.querySelectorAll('[data-mac]'), function(n) { return n.getAttribute('data-mac') === mac; })[0] : null;
+			back = (this.lastFocusIn && mac) ? Array.prototype.filter.call(this.lastFocusIn.querySelectorAll('[data-mac]'), function(n) { return !n.hidden && n.getAttribute('data-mac') === mac; })[0] : null;
 		if (back) back.focus();
 	},
 

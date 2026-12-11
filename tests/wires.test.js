@@ -180,3 +180,19 @@ test('row: a second wire into a row from the one it is plugged into has a line o
 		for (const [ x, y ] of w.pts)
 			for (const k of two) assert.ok(!(x > k.l && x < k.r && y > k.t && y < k.b), `through a card at ${x}, ${y}`);
 });
+
+test('row: a second root lane runs higher above each row and on its own left trunk', () => {
+	const gw = box(0, 80, 150, 60), cards = [ card(0, 0), card(1, 0), card(0, 1), card(1, 1) ];
+	const fromAp0 = wires.row(root, cards, 0, under(4), 0, 0), fromGw1 = wires.row(gw, cards, 1, under(4), 0, 1);
+	const fromAp2 = wires.row(root, cards, 2, under(4), 0, 0), fromGw3 = wires.row(gw, cards, 3, under(4), 0, 1);
+	const ys = w => [ ...new Set(w.pts.filter((q, k) => k && Math.abs(q[1] - w.pts[k - 1][1]) < .01 && Math.abs(q[0] - w.pts[k - 1][0]) > 20).map(q => q[1])) ];
+	assert.deepEqual(ys(fromAp0), [ 384 ]);
+	assert.deepEqual(ys(fromGw1), [ 376 ], 'second root sits 8 higher on row 0');
+	assert.deepEqual(ys(fromAp2), [ 384, 884 ]);
+	assert.deepEqual(ys(fromGw3), [ 376, 876 ], 'and 8 higher on later rows');
+	assert.match(fromAp2.d, /Q6\.0 384\.0 6\.0 392\.0L6\.0 876\.0/);
+	assert.match(fromGw3.d, /Q10\.0 376\.0 10\.0 384\.0L10\.0 868\.0/, 'its own trunk between root (6) and parent-AP (14)');
+	for (const w of [ fromAp0, fromGw1, fromAp2, fromGw3 ])
+		for (const [ x, y ] of w.pts)
+			for (const k of cards) assert.ok(!(x > k.l && x < k.r && y > k.t && y < k.b), `through a card at ${x}, ${y}`);
+});

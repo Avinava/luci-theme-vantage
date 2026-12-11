@@ -165,8 +165,8 @@ test('paired access points: their row is columns of 22rem or more above the phon
 	const row = rules.filter(r => r.sel === '.vt-app .vt-path-mesh > .vt-peers');
 	assert.equal(row.length, 2, 'stacked, and as columns');
 	assert.match(row[0].body, /grid-column: 1 \/ -1; display: flex; flex-direction: column; gap: \.75rem; padding: 0 0 0 2\.125rem/, 'under the whole path; set in as .vt-branches on a phone');
-	const cols = /@container vthero \(min-width: 43\.8125rem\)\s*\{([\s\S]*?)\n\}/.exec(css);
-	assert.ok(cols, 'from where the phone layout (max-width: 43.75rem) ends');
+	const cols = /@container vthero \(width > 43\.75rem\)\s*\{([\s\S]*?)\n\}/.exec(css);
+	assert.ok(cols, 'from right where the phone layout (max-width: 43.75rem) ends, with no subpixel gap');
 	assert.match(css, /@container vthero \(max-width: 43\.75rem\)/);
 	assert.ok(cols[1].includes(row[1].sel + ' {' + row[1].body + '}'), 'the columns only there');
 	assert.match(row[1].body, /display: grid; grid-template-columns: repeat\(auto-fit, minmax\(min\(22rem, 100%\), 1fr\)\)/, 'as many as fit; fewer take the width, so that their devices\' addresses fit');
@@ -301,6 +301,7 @@ test('touch: what was 44 px for a finger in 1.3.2 keeps that floor in a browser 
 	assert.match(touch, /--vt-ctl:\s*var\(--v-ctl-h, max\(44px, 2\.25rem\)\)/);
 	/* what is that high by its own text and padding, and a kind's chip that wide */
 	assert.match(touch, /\.vt-app \.vt-chip, \.vt-app \.vt-talk-row, \.vt-app \.vt-ssid, \.vt-app \.vt-ctable tr\.vt-row,\s*\.vt-app \.vt-path > \.vt-node, \.vt-app \.vt-lines > \.vt-node, \.vt-app \.vt-branches \.vt-node \{ min-height: max\(44px, 2\.75rem\); \}/);
+	assert.match(touch, /\.vt-app \.vt-path-mesh > \.vt-peers \.vt-node \{ min-height: max\(44px, 2\.75rem\); \}/);
 	assert.match(touch, /\.vt-app \.vt-kind \{ min-width: max\(44px, 2\.75rem\); \}/);
 	/* never a line of the compact path, which is lower by design: it keeps the height it had */
 	assert.match(touch, /\.vt-app \.vt-path\.vt-path-compact \.vt-branches \.vt-node \{ min-height: auto; \}/);
