@@ -406,7 +406,7 @@ test('compact path: its styles apply under .vt-path-compact only; a narrower tre
 test('the full path: a Wi-Fi or wired card says what it is by a muted icon in its corner, not a label; the compact line has none', () => withPage({}, () => {
 	const self = hero(routerModel([ hall() ]), 'full', RATES);
 	/* the icon's first stroke says which: the Wi-Fi arcs or the port */
-	const kind = n => n.children.filter(c => c.getAttribute('class') === 'vt-node-kind').map(k => k.find('vt-ico')[0].children[0].getAttribute('d').startsWith('M3.3 9.4') ? 'wifi' : 'port');
+	const kind = n => n.children.filter(c => c.getAttribute('class') === 'vt-node-kind').map(k => { const d = k.find('vt-ico')[0].children[0].getAttribute('d'); return d.startsWith('M3.3 9.4') ? 'wifi' : d.startsWith('M5 5.5h14') ? 'port' : d; });
 	const name = n => n.find('vt-node-title')[0].textContent;
 	const cards = self.el.path.find('vt-node').filter(n => kind(n).length);
 	assert.deepEqual(cards.map(n => [ name(n), kind(n) ]), [
