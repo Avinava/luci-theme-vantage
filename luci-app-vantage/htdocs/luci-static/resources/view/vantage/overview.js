@@ -3015,6 +3015,7 @@ return view.extend({
 		}
 		grid.classList.remove('vt-grid-wait');
 		this.fitTalkers();
+		this.fitAxis();
 		if (this.editing) this.paintEdit();
 	},
 
@@ -4983,23 +4984,43 @@ return view.extend({
 			]);
 		}));
 
-		/* minute ticks get a label unless it would collide with the ends */
-		var x0 = E('span', { 'class': 'vt-mx vt-mx-0' }, [ spanAgo(dm.span) ]), x1 = E('span', { 'class': 'vt-mx vt-mx-1' }, [ _('now', 'vantage') ]);
-		var xs = ticks.filter(function(k) {
-			var f = 1 - k * 60000 / dm.span;
-			return f > 0.2 && f < 0.85;
-		}).map(function(k) {
-			var l = E('span', { 'class': 'vt-mx vt-mx-t' + (k % 2 ? ' vt-mx-odd' : '') }, [ _('−%d min').format(k) ]);
-			l.style.left = ((1 - k * 60000 / dm.span) * 100).toFixed(2) + '%';
-			return l;
-		});
-		dom.content(el.chartX, [ x0 ].concat(xs, [ x1 ]));
-		this.fitTicks(x0, xs, x1);
+		this.paintAxis(dm.span);
 
 		var age = dm.age;
 		txt(el.chartSub, dm.full ? _('last 5 min')
 			: samples < 2 ? _('collecting · first samples') : _('collecting · %s of data').format(spanShort(age)));
 		if (this.ui.hover) this.chartShow(this.ui.hover);
+	},
+
+	/* the time axis's labels come from the span alone (always the window),
+	   so they are built once for it; fitting them measures, which makes the
+	   browser lay the page out, so not at every paint: when they are built
+	   and when the layout changes (doLayout) */
+	paintAxis: function(span) {
+		if (this.axis && this.axis.span === span) return;
+		var ticks = [];
+		for (var k = 1; k * 60000 < span - 20000; k++) ticks.push(k);
+		/* minute ticks get a label unless it would collide with the ends */
+		var x0 = E('span', { 'class': 'vt-mx vt-mx-0' }, [ spanAgo(span) ]), x1 = E('span', { 'class': 'vt-mx vt-mx-1' }, [ _('now', 'vantage') ]);
+		var xs = ticks.filter(function(k) {
+			var f = 1 - k * 60000 / span;
+			return f > 0.2 && f < 0.85;
+		}).map(function(k) {
+			var l = E('span', { 'class': 'vt-mx vt-mx-t' + (k % 2 ? ' vt-mx-odd' : '') }, [ _('−%d min').format(k) ]);
+			l.style.left = ((1 - k * 60000 / span) * 100).toFixed(2) + '%';
+			return l;
+		});
+		this.axis = { span: span, x0: x0, xs: xs, x1: x1 };
+		dom.content(this.el.chartX, [ x0 ].concat(xs, [ x1 ]));
+		this.fitAxis();
+	},
+
+	/* from all shown: a wider chart has room for a label hidden before */
+	fitAxis: function() {
+		var a = this.axis;
+		if (!a) return;
+		a.xs.forEach(function(n) { n.style.visibility = ''; });
+		this.fitTicks(a.x0, a.xs, a.x1);
 	},
 
 	chartPointer: function(ev) {
