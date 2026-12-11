@@ -306,3 +306,13 @@ test('touch: what was 44 px for a finger in 1.3.2 keeps that floor in a browser 
 	/* never a line of the compact path, which is lower by design: it keeps the height it had */
 	assert.match(touch, /\.vt-app \.vt-path\.vt-path-compact \.vt-branches \.vt-node \{ min-height: auto; \}/);
 });
+
+test('the path: a card\'s kind icon is muted and in its corner, never in the accent colour, and its title stops short of it', () => {
+	const body = sel => rules.find(r => r.sel === sel).body;
+	const kind = body('.vt-app .vt-node-kind');
+	assert.match(kind, /position: absolute; top: \.5rem; right: \.625rem;/);
+	assert.match(kind, /color: var\(--vt-text-3\);/);
+	assert.doesNotMatch(kind, /accent/);
+	assert.match(kind, /pointer-events: none/, 'a click is the card\'s');
+	assert.match(body('.vt-app .vt-node:has(> .vt-node-kind) .vt-node-title'), /padding-inline-end: 1\.5rem/);
+});

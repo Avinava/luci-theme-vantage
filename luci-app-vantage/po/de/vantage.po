@@ -10,13 +10,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6145
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6158
 msgid "%d IPv4 port map"
 msgid_plural "%d IPv4 port maps"
 msgstr[0] "%d IPv4-Portzuweisung"
 msgstr[1] "%d IPv4-Portzuweisungen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6998
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7011
 msgid "%d MHz (%d–%d MHz)"
 msgstr "%d MHz (%d–%d MHz)"
 
@@ -44,20 +44,20 @@ msgid_plural "%d SSIDs · %d idle"
 msgstr[0] "%d SSID · %d inaktiv"
 msgstr[1] "%d SSIDs · %d inaktiv"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3462
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3773
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4408
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5159
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5442
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5816
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3467
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3778
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4417
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5172
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5455
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5829
 msgid "%d clients"
 msgstr "%d Clients"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5706
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5719
 msgid "%d connected"
 msgstr "%d verbunden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5390
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5403
 msgid "%d connection offloaded to hardware may be missing"
 msgid_plural "%d connections offloaded to hardware may be missing"
 msgstr[0] "%d an die Hardware ausgelagerte Verbindung fehlt möglicherweise"
@@ -69,13 +69,13 @@ msgid_plural "%d days ago"
 msgstr[0] "vor %d Tag"
 msgstr[1] "vor %d Tagen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4310
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4340
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4383
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4420
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5442
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5705
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6270
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4319
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4349
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4392
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4429
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5455
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5718
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6283
 msgid "%d devices"
 msgstr "%d Geräte"
 
@@ -90,13 +90,13 @@ msgid_plural "%d measured clients are above %s"
 msgstr[0] "%d gemessener Client liegt über %s"
 msgstr[1] "%d gemessene Clients liegen über %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:918
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:923
 msgctxt "vantage"
 msgid "%d min"
 msgstr "%d min"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/fmt.js:149
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:912
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:917
 msgctxt "vantage"
 msgid "%d min ago"
 msgstr "vor %d min"
@@ -107,15 +107,15 @@ msgid_plural "%d months ago"
 msgstr[0] "vor %d Monat"
 msgstr[1] "vor %d Monaten"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5704
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5717
 msgid "%d of %d"
 msgstr "%d von %d"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3323
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3328
 msgid "%d of %d columns"
 msgstr "%d von %d Spalten"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6221
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6234
 msgid "%d of %d connected"
 msgstr "%d von %d verbunden"
 
@@ -127,13 +127,13 @@ msgstr "%d ältere Geräte (Wi-Fi 4 oder älter) beanspruchen mehr Sendezeit"
 msgid "%d on this router, %d into your network"
 msgstr "%d auf diesem Router, %d in Ihr Netzwerk"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6145
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6158
 msgid "%d or more IPv4 port map"
 msgid_plural "%d or more IPv4 port maps"
 msgstr[0] "%d oder mehr IPv4-Portzuweisung"
 msgstr[1] "%d oder mehr IPv4-Portzuweisungen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6073
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6086
 msgid "%d peers"
 msgstr "%d Peers"
 
@@ -155,17 +155,17 @@ msgid_plural "%d radios up"
 msgstr[0] "In Betrieb: %d"
 msgstr[1] "In Betrieb: %d"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5151
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5164
 msgid "%d radios"
 msgstr "%d Funkmodule"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:918
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:923
 msgctxt "vantage"
 msgid "%d s"
 msgstr "%d s"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/fmt.js:148
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:912
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:917
 msgctxt "vantage"
 msgid "%d s ago"
 msgstr "vor %d s"
@@ -176,13 +176,13 @@ msgid "%d things need attention"
 msgstr "%d Punkte erfordern Aufmerksamkeit"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:133
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4290
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4408
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4495
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4299
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4417
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4508
 msgid "%d weak"
 msgstr "%d schwach"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3774
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3779
 msgid "%d wired"
 msgstr "%d per Kabel"
 
@@ -192,11 +192,11 @@ msgid_plural "%d years ago"
 msgstr[0] "vor %d Jahr"
 msgstr[1] "vor %d Jahren"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5170
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5183
 msgid "%d–%d MHz of the %d–%d MHz band"
 msgstr "%d–%d MHz im Frequenzband %d–%d MHz"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6322
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6335
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
@@ -218,7 +218,7 @@ msgstr "%s (IPv%d)"
 msgid "%s (TKIP allowed)"
 msgstr "%s (TKIP erlaubt)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6670
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6683
 msgid "%s (new this session)"
 msgstr "%s (neu in dieser Sitzung)"
 
@@ -229,11 +229,11 @@ msgstr "%s Gbit/s"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/fmt.js:212
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/wifi.js:104
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:830
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5177
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5191
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5847
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6991
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:835
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5190
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5204
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5860
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7004
 msgid "%s MHz"
 msgstr "%s MHz"
 
@@ -247,7 +247,7 @@ msgstr "%s Mbit/s"
 msgid "%s accepts every connection"
 msgstr "%s lässt jede Verbindung zu"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6065
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6078
 msgid "%s ago"
 msgstr "vor %s"
 
@@ -256,17 +256,17 @@ msgid "%s at %s; below %s roaming and throughput suffer"
 msgstr "%s bei %s; unter %s verschlechtern sich Roaming und Durchsatz"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:86
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4828
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4841
 msgctxt "vantage"
 msgid "%s available"
 msgstr "%s verfügbar"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:829
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:834
 msgid "%s dB"
 msgstr "%s dB"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5197
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6999
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5210
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7012
 msgid "%s dBm"
 msgstr "%s dBm"
 
@@ -278,13 +278,13 @@ msgstr "%s-Gerät"
 msgid "%s device on a newer radio; uses more airtime per byte"
 msgstr "%s-Gerät an einem neueren Funkmodul; benötigt mehr Sendezeit pro Byte"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7111
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7124
 msgid "%s error"
 msgid_plural "%s errors"
 msgstr[0] "%s Fehler"
 msgstr[1] "%s Fehler"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6627
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6640
 msgid "%s experience"
 msgstr "Verbindungsqualität: %s"
 
@@ -302,11 +302,11 @@ msgstr ""
 "%s hat kein Link-Signal: Kabel nicht angeschlossen oder Switch-Port außer "
 "Betrieb"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3289
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3294
 msgid "%s hidden"
 msgstr "%s ausgeblendet"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7163
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7176
 msgid "%s in · %s out"
 msgstr "%s eingehend · %s ausgehend"
 
@@ -322,7 +322,7 @@ msgstr "%s wird an %s weitergeleitet"
 msgid "%s is in no zone and accepts every connection"
 msgstr "%s gehört keiner Zone an und lässt jede Verbindung zu"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3282
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3287
 msgid "%s is narrower"
 msgstr "%s ist schmaler"
 
@@ -330,7 +330,7 @@ msgstr "%s ist schmaler"
 msgid "%s is not up"
 msgstr "%s ist außer Betrieb"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5773
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5786
 msgid ""
 "%s is shared by %d devices (a switch or another access point behind it); its "
 "%s link is not theirs"
@@ -339,11 +339,11 @@ msgstr ""
 "weiterer Zugangspunkt); die Linkrate %s gilt für den Port, nicht für die "
 "einzelnen Geräte"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5772
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5785
 msgid "%s is shared by %d devices behind the switch"
 msgstr "%s wird von %d Geräten hinter dem Switch gemeinsam genutzt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3285
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3290
 msgid "%s is wider"
 msgstr "%s ist breiter"
 
@@ -359,33 +359,33 @@ msgstr "Link: %s"
 msgid "%s may open the router's admin"
 msgstr "%s könnte die Router-Verwaltung zugänglich machen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5762
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5775
 msgid "%s more address"
 msgid_plural "%s more addresses"
 msgstr[0] "%s weitere Adresse"
 msgstr[1] "%s weitere Adressen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3404
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3409
 msgid "%s moved"
 msgstr "%s verschoben"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3279
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3284
 msgid "%s moved down"
 msgstr "%s nach unten verschoben"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3270
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3275
 msgid "%s moved left"
 msgstr "%s nach links verschoben"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3273
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3278
 msgid "%s moved right"
 msgstr "%s nach rechts verschoben"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3276
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3281
 msgid "%s moved up"
 msgstr "%s nach oben verschoben"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:824
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:829
 msgid "%s ms"
 msgstr "%s ms"
 
@@ -400,9 +400,9 @@ msgstr ""
 "möglicherweise defekt"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:87
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4829
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4858
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7191
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4842
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4871
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7204
 msgid "%s of %s"
 msgstr "%s von %s"
 
@@ -424,31 +424,31 @@ msgid "%s of frames to the device fail; interference likely"
 msgstr ""
 "%s der Frames erreichen das Gerät nicht; Funkstörungen sind wahrscheinlich"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7189
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7202
 msgid "%s over %d core"
 msgid_plural "%s over %d cores"
 msgstr[0] "%s auf %d Kern"
 msgstr[1] "%s auf %d Kernen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5815
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5828
 msgid "%s peer"
 msgid_plural "%s peers"
 msgstr[0] "%s Peer"
 msgstr[1] "%s Peers"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4923
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4936
 msgid "%s radio"
 msgstr "Funkmodul %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5820
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5833
 msgid "%s reports these as addresses of its own too: %s"
 msgstr "%s meldet auch diese als eigene Adressen: %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6675
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6688
 msgid "%s sent · %s retried · %s failed"
 msgstr "%s gesendet · %s erneut gesendet · %s fehlgeschlagen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3329
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3334
 msgid "%s shown"
 msgstr "%s angezeigt"
 
@@ -464,11 +464,11 @@ msgstr "%s in Betrieb mit %s"
 msgid "%s used"
 msgstr "%s belegt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4866
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4879
 msgid "%s used of %s"
 msgstr "%s von %s belegt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5770
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5783
 msgid "%s · %d devices"
 msgstr "%s · %d Geräte"
 
@@ -476,7 +476,7 @@ msgstr "%s · %d Geräte"
 msgid "%s · %s"
 msgstr "%s · %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6663
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6676
 msgid "%s · channel %d · %d MHz"
 msgstr "%s · Kanal %d · %d MHz"
 
@@ -488,7 +488,7 @@ msgstr "%s · Kabel prüfen"
 msgid "%s · slow link"
 msgstr "%s · langsame Verbindung"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:820
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:825
 msgid "%s/s"
 msgstr "%s/s"
 
@@ -496,47 +496,47 @@ msgstr "%s/s"
 msgid "%s: no carrier"
 msgstr "%s: kein Link-Signal"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6999
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7012
 msgid "(configured %d dBm, limited by regulatory rules)"
 msgstr "(konfiguriert: %d dBm, durch gesetzliche Vorgaben begrenzt)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4286
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4400
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6026
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4295
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4409
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6039
 msgid "(hidden)"
 msgstr "(versteckt)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:861
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4547
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4558
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4565
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6094
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6172
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7076
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7078
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7211
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:866
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4560
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4571
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4578
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6107
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6185
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7089
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7091
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7224
 msgid "+%d more"
 msgstr "+%d mehr"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3462
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3773
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4408
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5159
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5442
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5816
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3467
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3778
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4417
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5172
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5455
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5829
 msgid "1 client"
 msgstr "1 Client"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5706
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5719
 msgid "1 connected"
 msgstr "1 verbunden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4310
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4383
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4420
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5442
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5705
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6270
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4319
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4392
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4429
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5455
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5718
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6283
 msgid "1 device"
 msgstr "1 Gerät"
 
@@ -544,11 +544,11 @@ msgstr "1 Gerät"
 msgid "1 older device (Wi-Fi 4 or earlier) slows airtime"
 msgstr "1 älteres Gerät (Wi-Fi 4 oder älter) beansprucht mehr Sendezeit"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6073
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6086
 msgid "1 peer"
 msgstr "1 Peer"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5151
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5164
 msgid "1 radio"
 msgstr "1 Funkmodul"
 
@@ -557,7 +557,7 @@ msgstr "1 Funkmodul"
 msgid "1 thing needs attention"
 msgstr "1 Punkt erfordert Aufmerksamkeit"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3774
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3779
 msgid "1 wired"
 msgstr "1 per Kabel"
 
@@ -580,38 +580,38 @@ msgstr "6 GHz"
 msgid "60 GHz"
 msgstr "60 GHz"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5610
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5623
 msgid "A device leaves this list about five minutes after it was last heard"
 msgstr ""
 "Etwa fünf Minuten nachdem ein Gerät zuletzt erkannt wurde, verschwindet es "
 "aus dieser Liste"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6662
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6702
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6729
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6732
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6675
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6715
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6742
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6745
 msgid "Access point"
 msgstr "Zugangspunkt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4145
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4154
 msgid "Access points"
 msgstr "Zugangspunkte"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5514
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5527
 msgid "Active"
 msgstr "Aktiv"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6679
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6733
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6754
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6692
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6746
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6767
 msgid "Address type"
 msgstr "Adresstyp"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7150
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7163
 msgid "Addresses"
 msgstr "Adressen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5199
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5212
 msgid "Airtime"
 msgstr "Sendezeit"
 
@@ -620,24 +620,24 @@ msgctxt "vantage"
 msgid "Alias"
 msgstr "Alias"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5495
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5507
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5508
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5520
 msgid "All"
 msgstr "Alle"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6079
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6092
 msgid "Allowed IPs: %s"
 msgstr "Erlaubte IP-Adressen: %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:770
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:775
 msgid "Also reported by %s"
 msgstr "Auch von %s gemeldet"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5832
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5845
 msgid "Another node of this mesh, not a client"
 msgstr "Ein anderer Knoten dieses Mesh-Netzes, kein Client"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5391
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5404
 msgid "Another program resets the connection counters (nlbwmon?): too low"
 msgstr ""
 "Ein anderes Programm setzt die Verbindungszähler zurück (nlbwmon?): zu "
@@ -673,11 +673,11 @@ msgctxt "vantage"
 msgid "B/s"
 msgstr "B/s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6665
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6678
 msgid "BSSID"
 msgstr "BSSID"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5809
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5822
 msgid "Behind %s, its port %s"
 msgstr "Hinter %s, an dessen Port %s"
 
@@ -685,7 +685,7 @@ msgstr "Hinter %s, an dessen Port %s"
 msgid "Busiest radio: %s of Wi-Fi traffic"
 msgstr "Aktivstes Funkmodul: %s des WLAN-Datenverkehrs"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4793
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4806
 msgid "Busy share of each CPU core"
 msgstr "Auslastung pro CPU-Kern"
 
@@ -704,8 +704,8 @@ msgstr[1] ""
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:74
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:75
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4786
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7189
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4799
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7202
 msgctxt "vantage"
 msgid "CPU"
 msgstr "CPU"
@@ -714,94 +714,94 @@ msgstr "CPU"
 msgid "Cache (reclaimable)"
 msgstr "Cache (freigebbar)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4370
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4379
 msgid "Calls itself %s"
 msgstr "Nennt sich %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6148
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6161
 msgid "Can't tell right now: the port maps could not be read."
 msgstr ""
 "Im Moment nicht feststellbar: Die Portzuweisungen ließen sich nicht lesen."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6862
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6875
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6655
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6668
 msgctxt "vantage"
 msgid "Capabilities"
 msgstr "Fähigkeiten"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7142
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7155
 msgid "Carrier"
 msgstr "Link-Signal"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6998
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7011
 msgid "Centre frequency"
 msgstr "Mittenfrequenz"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5190
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5203
 msgid "Ch %d"
 msgstr "Kanal %d"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4266
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5158
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7250
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4275
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5171
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7263
 msgid "Ch %d · %d MHz"
 msgstr "Kanal %d · %d MHz"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6991
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7251
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7004
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7264
 msgid "Channel"
 msgstr "Kanal"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4266
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4275
 msgid "Channel —"
 msgstr "Kanal —"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5223
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5236
 msgctxt "vantage"
 msgid "Clear filter"
 msgstr "Filter löschen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2904
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5196
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5241
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5242
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2909
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5209
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5254
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5255
 msgid "Clients"
 msgstr "Clients"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7005
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7018
 msgid "Clients on this radio"
 msgstr "Clients an diesem Funkmodul"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3424
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6394
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3429
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6407
 msgid "Close"
 msgstr "Schließen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6248
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7058
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6261
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7071
 msgid "Collisions: %s"
 msgstr "Kollisionen: %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3170
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3175
 msgid "Compact, one line each"
 msgstr "Kompakt, je eine Zeile"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5862
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5875
 msgid "Connected"
 msgstr "Verbunden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5830
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5843
 msgid "Connected after you opened this page"
 msgstr "Nach dem Öffnen dieser Seite verbunden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6668
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6681
 msgid "Connected for"
 msgstr "Verbunden seit"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6619
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6632
 msgid ""
 "Connected to %s, a paired access point: signal, link rates and traffic as it "
 "reports them."
@@ -809,14 +809,14 @@ msgstr ""
 "Verbunden mit %s, einem gekoppelten Zugangspunkt: Signal, Linkraten und "
 "Datenverkehr, wie er sie meldet."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6658
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6701
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6706
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7084
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6671
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6714
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6719
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7097
 msgid "Connection"
 msgstr "Verbindung"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6724
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6737
 msgid ""
 "Connection accounting is off on this router: per-device traffic counts "
 "nothing"
@@ -824,15 +824,15 @@ msgstr ""
 "Die Verbindungszählung ist auf diesem Router abgeschaltet: Datenverkehr pro "
 "Gerät wird nicht erfasst"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6528
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6541
 msgid "Copied"
 msgstr "Kopiert"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6528
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6541
 msgid "Copy"
 msgstr "Kopieren"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4820
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4833
 msgid "Core %d: %s"
 msgstr "Kern %d: %s"
 
@@ -840,34 +840,34 @@ msgstr "Kern %d: %s"
 msgid "Could not read the firewall configuration"
 msgstr "Die Firewall-Konfiguration konnte nicht gelesen werden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:1390
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6834
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:1395
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6847
 msgid "Could not save the name (no permission or the device refused it)."
 msgstr ""
 "Der Name konnte nicht gespeichert werden (fehlende Berechtigung oder vom "
 "Gerät abgelehnt)."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3142
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3147
 msgid "Could not save this for every browser. Try again."
 msgstr ""
 "Die Einstellung konnte nicht für alle Browser gespeichert werden. Versuchen "
 "Sie es erneut."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6949
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6962
 msgid "Could not save this."
 msgstr "Die Einstellung konnte nicht gespeichert werden."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5784
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6714
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5797
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6727
 msgid "Counted by %s on its port %s"
 msgstr "Gezählt von %s an dessen Port %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7090
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7160
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7103
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7173
 msgid "Counters since boot"
 msgstr "Zähler seit dem Start"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7003
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7016
 msgid "Country"
 msgstr "Land"
 
@@ -878,13 +878,13 @@ msgstr ""
 "Eigene Regeldateien sind konfiguriert (%s); ihre Regeln werden hier nicht "
 "angezeigt."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3444
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3449
 msgid "Customize"
 msgstr "Anpassen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3233
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3234
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3443
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3238
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3239
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3448
 msgid "Customize the dashboard"
 msgstr "Dashboard anpassen"
 
@@ -892,16 +892,16 @@ msgstr "Dashboard anpassen"
 msgid "DHCP"
 msgstr "DHCP"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6767
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6780
 msgid "DHCP hostname"
 msgstr "DHCP-Hostname"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/names.js:50
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7158
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7171
 msgid "DNS"
 msgstr "DNS"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4182
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4191
 msgid "DNS %s"
 msgstr "DNS %s"
 
@@ -910,23 +910,23 @@ msgstr "DNS %s"
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5608
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5609
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5611
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5733
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7178
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5621
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5622
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5624
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5746
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7191
 msgid "Device"
 msgstr "Gerät"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6792
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6805
 msgid "Device name"
 msgstr "Gerätename"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6792
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6805
 msgid "Device type"
 msgstr "Gerätetyp"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5719
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5732
 msgid ""
 "Devices on the Ethernet ports appear here once they send traffic; quiet ones "
 "leave the list after about five minutes."
@@ -934,62 +934,62 @@ msgstr ""
 "Geräte an den Ethernet-Ports erscheinen hier, sobald sie Daten senden. Nach "
 "etwa fünf Minuten ohne Datenverkehr verschwinden sie aus der Liste."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7091
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7104
 msgid "Devices on this port"
 msgstr "Geräte an diesem Port"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3784
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6370
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3789
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6383
 msgid "Did not answer in time"
 msgstr "Keine rechtzeitige Antwort"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4267
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4270
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5160
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5185
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6996
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4276
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4279
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5173
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5198
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7009
 msgid "Disabled"
 msgstr "Deaktiviert"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6618
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6631
 msgid "Disconnected %s; shown from the last sample."
 msgstr "%s getrennt; angezeigt wird der letzte Messwert."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6919
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6932
 msgid "Don't warn about its signal"
 msgstr "Bei schwachem Signal dieses Geräts nicht warnen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3248
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3253
 msgctxt "vantage"
 msgid "Done"
 msgstr "Fertig"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:45
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4267
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4270
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5160
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5185
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6996
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4276
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4279
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5173
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5198
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7009
 msgctxt "vantage"
 msgid "Down"
 msgstr "Außer Betrieb"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4900
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4995
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5093
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4913
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5008
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5106
 msgid "Download"
 msgstr "Download"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:729
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:734
 msgid "Download (to clients)"
 msgstr "Download (zu Clients)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6673
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6686
 msgctxt "vantage"
 msgid "Downloaded"
 msgstr "Heruntergeladen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3310
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3315
 msgid ""
 "Drag a tile by its handle or use its buttons. Done saves it for medium "
 "screens in every browser."
@@ -997,7 +997,7 @@ msgstr ""
 "Ziehen Sie eine Kachel am Griff oder verwenden Sie ihre Schaltflächen. "
 "„Fertig“ speichert das Layout für mittelbreite Bildschirme in allen Browsern."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3311
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3316
 msgid ""
 "Drag a tile by its handle or use its buttons. Done saves it for narrow "
 "screens in every browser."
@@ -1005,7 +1005,7 @@ msgstr ""
 "Ziehen Sie eine Kachel am Griff oder verwenden Sie ihre Schaltflächen. "
 "„Fertig“ speichert das Layout für schmale Bildschirme in allen Browsern."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3309
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3314
 msgid ""
 "Drag a tile by its handle or use its buttons. Done saves it for wide screens "
 "in every browser."
@@ -1013,7 +1013,7 @@ msgstr ""
 "Ziehen Sie eine Kachel am Griff oder verwenden Sie ihre Schaltflächen. "
 "„Fertig“ speichert das Layout für breite Bildschirme in allen Browsern."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3310
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3315
 msgid ""
 "Drag a tile by its handle or use its buttons. Saved in this browser for "
 "medium screens."
@@ -1021,7 +1021,7 @@ msgstr ""
 "Ziehen Sie eine Kachel am Griff oder verwenden Sie ihre Schaltflächen. Das "
 "Layout wird in diesem Browser für mittelbreite Bildschirme gespeichert."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3311
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3316
 msgid ""
 "Drag a tile by its handle or use its buttons. Saved in this browser for "
 "narrow screens."
@@ -1029,7 +1029,7 @@ msgstr ""
 "Ziehen Sie eine Kachel am Griff oder verwenden Sie ihre Schaltflächen. Das "
 "Layout wird in diesem Browser für schmale Bildschirme gespeichert."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3309
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3314
 msgid ""
 "Drag a tile by its handle or use its buttons. Saved in this browser for wide "
 "screens."
@@ -1037,21 +1037,21 @@ msgstr ""
 "Ziehen Sie eine Kachel am Griff oder verwenden Sie ihre Schaltflächen. Das "
 "Layout wird in diesem Browser für breite Bildschirme gespeichert."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3261
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3266
 msgid "Drag to move"
 msgstr "Zum Verschieben ziehen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7163
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7176
 msgctxt "vantage"
 msgid "Dropped"
 msgstr "Verworfen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6247
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7057
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6260
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7070
 msgid "Dropped: %s in · %s out"
 msgstr "Verworfen: %s eingehend · %s ausgehend"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6005
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6018
 msgid "Edit"
 msgstr "Bearbeiten"
 
@@ -1059,14 +1059,14 @@ msgstr "Bearbeiten"
 msgid "Enhanced Open (OWE)"
 msgstr "Enhanced Open (OWE)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3613
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6366
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6380
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3618
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6379
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6393
 msgid "Error"
 msgstr "Fehler"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6246
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7056
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6259
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7069
 msgid "Errors: %s in · %s out"
 msgstr "Fehler: %s eingehend · %s ausgehend"
 
@@ -1086,16 +1086,16 @@ msgctxt "vantage"
 msgid "Excellent"
 msgstr "Ausgezeichnet"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5611
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5856
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5624
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5869
 msgid "Experience"
 msgstr "Qualität"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6167
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6180
 msgid "Expires in %s"
 msgstr "Läuft ab in %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6159
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6172
 msgid "External port %s"
 msgstr "Externer Port %s"
 
@@ -1113,25 +1113,25 @@ msgstr "Mittelmäßiges Signal"
 msgid "Fair signal %s; lower rates at range"
 msgstr "Mittelmäßiges Signal %s; bei größerer Entfernung sinkt die Datenrate"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5220
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5600
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5233
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5613
 msgid "Filter by name, address, SSID…"
 msgstr "Nach Name, Adresse oder SSID filtern…"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5600
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5613
 msgid "Filter by name, address, port…"
 msgstr "Nach Name, Adresse oder Port filtern…"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5221
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5234
 msgid "Filter clients"
 msgstr "Clients filtern"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7181
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7194
 msgctxt "vantage"
 msgid "Firmware"
 msgstr "Firmware"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7311
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7324
 msgid "Firmware built"
 msgstr "Firmware erstellt"
 
@@ -1143,7 +1143,7 @@ msgstr "Weiterleitung von %s nach %s"
 msgid "Forwarding is accepted by default"
 msgstr "Weiterleitungen sind standardmäßig erlaubt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6675
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6688
 msgid "Frames to device"
 msgstr "Frames an das Gerät"
 
@@ -1152,24 +1152,24 @@ msgctxt "vantage"
 msgid "Free"
 msgstr "Frei"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6330
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6343
 msgid "From another package: %s"
 msgstr "Von einem anderen Paket: %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6650
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6653
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6663
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6666
 msgid "From device"
 msgstr "Vom Gerät"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5845
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5858
 msgid "From device: %s"
 msgstr "Vom Gerät: %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7136
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7149
 msgid "From network"
 msgstr "Vom Netzwerk"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5389
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5402
 msgid "From part of the connection table: reading all of it took too long"
 msgstr ""
 "Nur aus einem Teil der Verbindungstabelle: sie ganz zu lesen dauerte zu lange"
@@ -1182,7 +1182,7 @@ msgstr ""
 "Angaben aus der Firewall-Konfiguration. Ports, die durch UPnP oder eigene "
 "Regeldateien geöffnet wurden, werden hier nicht angezeigt."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3169
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3174
 msgctxt "vantage"
 msgid "Full"
 msgstr "Vollständig"
@@ -1192,14 +1192,14 @@ msgctxt "vantage"
 msgid "GB/s"
 msgstr "GB/s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4183
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5756
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7155
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4192
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5769
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7168
 msgid "Gateway"
 msgstr "Gateway"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4186
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4220
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4195
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4229
 msgid "Gateway %s"
 msgstr "Gateway %s"
 
@@ -1212,7 +1212,7 @@ msgstr "Gbit/s"
 msgid "General Settings"
 msgstr "Allgemeine Einstellungen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6654
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6667
 msgctxt "vantage"
 msgid "Generation"
 msgstr "Generation"
@@ -1222,15 +1222,15 @@ msgctxt "vantage"
 msgid "GiB"
 msgstr "GiB"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6679
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6733
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6754
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6692
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6746
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6767
 msgid "Globally unique"
 msgstr "Global eindeutig"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6679
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6733
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6754
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6692
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6746
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6767
 msgid "Globally unique · %s"
 msgstr "Global eindeutig · %s"
 
@@ -1248,7 +1248,7 @@ msgstr "Gutes Signal"
 msgid "Good signal %s"
 msgstr "Gutes Signal %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3182
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3187
 msgid "Grid"
 msgstr "Raster"
 
@@ -1264,43 +1264,43 @@ msgstr "HTTPS (Port 443)"
 msgid "Half duplex"
 msgstr "Halbduplex"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6065
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6078
 msgid "Handshake %s"
 msgstr "Handshake %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2740
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2745
 msgctxt "vantage"
 msgid "Health checks"
 msgstr "Zustand"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3326
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6026
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3331
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6039
 msgctxt "vantage"
 msgid "Hidden"
 msgstr "Versteckt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3288
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3293
 msgid "Hide %s"
 msgstr "%s ausblenden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3785
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3790
 msgid "Host key changed: pair again"
 msgstr "Host-Schlüssel geändert: erneut koppeln"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6680
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6734
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6693
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6747
 msgid "IP addresses"
 msgstr "IP-Adressen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7151
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7164
 msgid "IPv4"
 msgstr "IPv4"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7152
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7165
 msgid "IPv6"
 msgstr "IPv6"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7154
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7167
 msgid "IPv6 prefix"
 msgstr "IPv6-Präfix"
 
@@ -1308,9 +1308,9 @@ msgstr "IPv6-Präfix"
 msgid "IPv6 traffic on %s"
 msgstr "IPv6-Datenverkehr auf %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6677
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6730
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6752
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6690
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6743
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6765
 msgid "Identity"
 msgstr "Identität"
 
@@ -1318,7 +1318,7 @@ msgstr "Identität"
 msgid "In no zone: the default policies apply."
 msgstr "Keiner Zone zugeordnet: Die Standardrichtlinien gelten."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7148
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7161
 msgid "In the tunnel"
 msgstr "Im Tunnel"
 
@@ -1332,24 +1332,24 @@ msgctxt "vantage"
 msgid "Input"
 msgstr "Eingehend"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4241
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6667
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4250
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6680
 msgid "Interface"
 msgstr "Schnittstelle"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7145
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7158
 msgid "Interface up for"
 msgstr "Schnittstelle aktiv seit"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6196
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6699
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7082
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7117
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7134
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6209
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6712
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7095
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7130
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7147
 msgid "Interfaces"
 msgstr "Schnittstellen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4183
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4192
 msgid "Internet"
 msgstr "Internet"
 
@@ -1381,15 +1381,15 @@ msgstr ""
 "Schnittstellenliste konnte nicht gelesen werden. Daher lässt sich hier nicht "
 "feststellen, ob das Ziel der Router selbst ist."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6912
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6925
 msgid "Its weak signal is left out of the warnings."
 msgstr "Das schwache Signal dieses Geräts löst keine Warnung aus."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7183
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7196
 msgid "Kernel"
 msgstr "Kernel"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4872
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4885
 msgid "Kernel %s"
 msgstr "Kernel %s"
 
@@ -1398,78 +1398,78 @@ msgctxt "vantage"
 msgid "KiB"
 msgstr "KiB"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5235
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5248
 msgid "Kind of client"
 msgstr "Clienttyp"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6669
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6682
 msgctxt "vantage"
 msgid "Last activity"
 msgstr "Letzte Aktivität"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5608
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5801
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6755
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5621
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5814
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6768
 msgid "Last address"
 msgstr "Letzte Adresse"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5610
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5790
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6728
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5623
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5803
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6741
 msgid "Last heard"
 msgstr "Zuletzt erkannt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4373
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4382
 msgid "Last report %s"
 msgstr "Letzter Bericht %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5608
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5803
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6756
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5621
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5816
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6769
 msgid "Last seen"
 msgstr "Zuletzt gesehen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3246
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3251
 msgid "Layout reset"
 msgstr "Layout zurückgesetzt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5829
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5842
 msgid "Left %s"
 msgstr "%s getrennt"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:189
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5831
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5844
 msgctxt "vantage"
 msgid "Legacy"
 msgstr "Legacy"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5609
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5765
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5768
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6648
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6651
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6704
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6708
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7085
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7141
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5622
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5778
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5781
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6661
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6664
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6717
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6721
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7098
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7154
 msgctxt "vantage"
 msgid "Link"
 msgstr "Link"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5611
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5844
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5624
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5857
 msgid "Link rate"
 msgstr "Linkrate"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3485
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5609
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5611
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5779
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5849
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3490
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5622
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5624
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5792
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5862
 msgid "Live"
 msgstr "Live"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7188
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7201
 msgid "Load"
 msgstr "Last"
 
@@ -1485,24 +1485,24 @@ msgid_plural "Load %s · %d cores"
 msgstr[0] "Last %s · %d Kern"
 msgstr[1] "Last %s · %d Kerne"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7190
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7203
 msgctxt "vantage"
 msgid "Load average"
 msgstr "Durchschnittslast"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4774
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4787
 msgid "Load average over 1, 5 and 15 minutes"
 msgstr "Durchschnittslast über 1, 5 und 15 Minuten"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4810
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4823
 msgid "Load avg %s"
 msgstr "Durchschnittslast %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7185
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7198
 msgid "Local time"
 msgstr "Ortszeit"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3101
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3106
 msgid "Log in again to save this for every browser."
 msgstr ""
 "Melden Sie sich erneut an, um die Einstellung für alle Browser zu speichern."
@@ -1521,9 +1521,9 @@ msgstr "Niedrige Linkrate im Verhältnis zur Signalstärke"
 msgid "MAC"
 msgstr "MAC"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6678
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6731
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6753
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6691
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6744
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6766
 msgid "MAC address"
 msgstr "MAC-Adresse"
 
@@ -1536,11 +1536,11 @@ msgstr "MB/s"
 msgid "MCS %d"
 msgstr "MCS %d"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3281
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3286
 msgid "Make %s narrower"
 msgstr "%s schmaler machen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3284
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3289
 msgid "Make %s wider"
 msgstr "%s breiter machen"
 
@@ -1557,15 +1557,15 @@ msgid "Measuring…"
 msgstr "Messung läuft…"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:86
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4797
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4810
 msgid "Memory"
 msgstr "Arbeitsspeicher"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7191
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7204
 msgid "Memory in use"
 msgstr "Belegter Arbeitsspeicher"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5832
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5845
 msgid "Mesh peer"
 msgstr "Mesh-Peer"
 
@@ -1574,64 +1574,64 @@ msgctxt "vantage"
 msgid "MiB"
 msgstr "MiB"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3156
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3161
 msgid "Mirrored"
 msgstr "Gespiegelt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3157
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3162
 msgid "Mirrored, scale per direction"
 msgstr "Gespiegelt, Skala je Richtung"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6997
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7010
 msgid "Mode"
 msgstr "Modus"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7179
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7192
 msgid "Model"
 msgstr "Modell"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3278
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3283
 msgid "Move %s down"
 msgstr "%s nach unten verschieben"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3269
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3274
 msgid "Move %s left"
 msgstr "%s nach links verschieben"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3272
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3277
 msgid "Move %s right"
 msgstr "%s nach rechts verschieben"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3275
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3280
 msgid "Move %s up"
 msgstr "%s nach oben verschieben"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3261
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3266
 msgid "Move %s: drag, or use the arrow keys"
 msgstr "%s verschieben: ziehen oder Pfeiltasten verwenden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6857
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6870
 msgid "Name"
 msgstr "Name"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/names.js:148
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6969
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6982
 msgid "Name contains invisible or control characters"
 msgstr "Der Name enthält unsichtbare Zeichen oder Steuerzeichen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6681
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6735
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6757
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6694
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6748
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6770
 msgid "Name from"
 msgstr "Namensquelle"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5738
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5751
 msgid "Name from: %s"
 msgstr "Namensquelle: %s"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/names.js:146
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/names.js:151
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6970
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6983
 msgid "Name is longer than %d characters"
 msgstr "Der Name ist länger als %d Zeichen"
 
@@ -1639,44 +1639,44 @@ msgstr "Der Name ist länger als %d Zeichen"
 msgid "Name must be text"
 msgstr "Der Name muss als Text angegeben werden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6609
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6693
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6622
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6706
 msgid "Name this device"
 msgstr "Dieses Gerät benennen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7060
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7073
 msgid "Name this port"
 msgstr "Diesen Port benennen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6233
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6246
 msgid "Named ports not reported right now:"
 msgstr "Benannte Ports, die derzeit nicht gemeldet werden:"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5609
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5611
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5778
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5841
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6659
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6727
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5622
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5624
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5791
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5854
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6672
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6740
 msgid "Network"
 msgstr "Netzwerk"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5427
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5440
 msgid "Network not known"
 msgstr "Netzwerk nicht bekannt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2904
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3175
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3738
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3739
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2909
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3180
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3743
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3744
 msgid "Network path"
 msgstr "Netzwerkpfad"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3187
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3192
 msgid "Network path background"
 msgstr "Hintergrund des Netzwerkpfads"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7209
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7222
 msgctxt "vantage"
 msgid "Networks"
 msgstr "Netzwerke"
@@ -1685,26 +1685,26 @@ msgstr "Netzwerke"
 msgid "Networks: %s"
 msgstr "Netzwerke: %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5516
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5830
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5529
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5843
 msgctxt "vantage"
 msgid "New"
 msgstr "Neu"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6234
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6247
 msgid "No Ethernet ports are reported right now."
 msgstr "Derzeit wird kein Ethernet-Port gemeldet."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6148
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6161
 msgid "No IPv4 port maps right now."
 msgstr "Zurzeit keine IPv4-Portzuweisungen."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4076
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4129
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4082
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4138
 msgid "No SSIDs"
 msgstr "Keine SSIDs"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6060
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6073
 msgid "No WireGuard tunnel is reported right now."
 msgstr "Derzeit wird kein WireGuard-Tunnel gemeldet."
 
@@ -1712,29 +1712,29 @@ msgstr "Derzeit wird kein WireGuard-Tunnel gemeldet."
 msgid "No clients"
 msgstr "Keine Clients"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5721
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7010
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5734
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7023
 msgid "No clients connected"
 msgstr "Keine Clients verbunden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5913
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5926
 msgid "No clients connected."
 msgstr "Keine Clients verbunden."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5712
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5725
 msgid "No clients in this view"
 msgstr "Keine Clients in dieser Ansicht"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5712
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5725
 msgid "No clients match “%s”"
 msgstr "Keine Clients entsprechen „%s“"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4184
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4193
 msgctxt "vantage"
 msgid "No default route"
 msgstr "Keine Standardroute"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5914
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5927
 msgid ""
 "No device has a port to itself; traffic on a shared port is not counted per "
 "device."
@@ -1742,11 +1742,11 @@ msgstr ""
 "Kein Gerät hat einen Port für sich allein; an einem gemeinsam genutzten Port "
 "wird der Datenverkehr nicht pro Gerät erfasst."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7096
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7109
 msgid "No devices heard on this port"
 msgstr "An diesem Port wurden keine Geräte erkannt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6064
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6077
 msgid "No handshake yet"
 msgstr "Noch kein Handshake"
 
@@ -1754,7 +1754,7 @@ msgstr "Noch kein Handshake"
 msgid "No interface with a route"
 msgstr "Keine Schnittstelle mit Route"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7121
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7134
 msgid "No interface with a route is up."
 msgstr "Es ist keine Schnittstelle mit Route aktiv."
 
@@ -1763,10 +1763,10 @@ msgid "No internet-facing zone found"
 msgstr "Keine dem Internet zugewandte Zone gefunden"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:47
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6255
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6265
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7085
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7142
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6268
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6278
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7098
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7155
 msgid "No link"
 msgstr "Keine Verbindung"
 
@@ -1774,11 +1774,11 @@ msgstr "Keine Verbindung"
 msgid "No network interface with a route is up"
 msgstr "Es ist keine Netzwerkschnittstelle mit Route aktiv"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4057
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4062
 msgid "No other interfaces are up"
 msgstr "Keine weiteren Schnittstellen aktiv"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6090
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6103
 msgid "No peers configured."
 msgstr "Keine Peers konfiguriert."
 
@@ -1788,7 +1788,7 @@ msgid "No problems detected"
 msgstr "Keine Probleme erkannt"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:110
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4080
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4086
 msgid "No radios reported"
 msgstr "Keine Funkmodule gemeldet"
 
@@ -1807,7 +1807,7 @@ msgstr "Kein Signal"
 msgid "No stations are associated right now"
 msgstr "Derzeit ist keine WLAN-Station verbunden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5915
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5928
 msgid "No traffic rates for the connected devices right now."
 msgstr "Für die verbundenen Geräte liegen derzeit keine Datenraten vor."
 
@@ -1815,16 +1815,16 @@ msgstr "Für die verbundenen Geräte liegen derzeit keine Datenraten vor."
 msgid "No warnings asked for"
 msgstr "Warnungen sind nicht aktiviert"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5718
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5731
 msgid "No wired devices heard"
 msgstr "Keine kabelgebundenen Geräte erkannt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6014
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6027
 msgctxt "vantage"
 msgid "No wireless networks configured."
 msgstr "Es sind keine WLAN-Netzwerke eingerichtet."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5165
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5178
 msgid "No wireless radios are reported by this device."
 msgstr "Dieses Gerät meldet keine WLAN-Funkmodule."
 
@@ -1843,38 +1843,38 @@ msgstr ""
 msgid "No zones are configured."
 msgstr "Es sind keine Zonen konfiguriert."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5912
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5925
 msgid "Nobody is moving data right now."
 msgstr "Derzeit überträgt kein Gerät Daten."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5198
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5211
 msgid "Noise"
 msgstr "Rauschen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6656
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6669
 msgid "Noise / SNR"
 msgstr "Rauschen / SNR"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7001
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7002
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7014
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7015
 msgid "Noise floor"
 msgstr "Rauschpegel"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:110
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3182
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3187
 msgid "None"
 msgstr "Keine"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/names.js:164
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6968
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6981
 msgid "Not a station MAC address"
 msgstr "Keine MAC-Adresse einer WLAN-Station"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6591
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6604
 msgid "Not connected"
 msgstr "Nicht verbunden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6749
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6762
 msgid ""
 "Not connected right now. A wired device that stays quiet is forgotten after "
 "about five minutes."
@@ -1882,18 +1882,18 @@ msgstr ""
 "Derzeit nicht verbunden. Ein kabelgebundenes Gerät, das nichts sendet, wird "
 "nach etwa fünf Minuten vergessen."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6528
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6541
 msgid "Not copied"
 msgstr "Nicht kopiert"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5780
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6723
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5793
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6736
 msgid "Not counted per device on a shared port"
 msgstr ""
 "An einem gemeinsam genutzten Port wird der Datenverkehr nicht pro Gerät "
 "erfasst"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6719
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6732
 msgid "Not counted: traffic with devices on the same network"
 msgstr "Nicht erfasst: Datenverkehr mit Geräten im selben Netzwerk"
 
@@ -1901,11 +1901,11 @@ msgstr "Nicht erfasst: Datenverkehr mit Geräten im selben Netzwerk"
 msgid "Not in effect"
 msgstr "Nicht wirksam"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3783
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3788
 msgid "Not reachable over SSH"
 msgstr "Per SSH nicht erreichbar"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4847
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4860
 msgid "Not reported"
 msgstr "Nicht gemeldet"
 
@@ -1913,7 +1913,7 @@ msgstr "Nicht gemeldet"
 msgid "Not reported by the driver"
 msgstr "Vom Treiber nicht gemeldet"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6770
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6783
 msgid "Nothing better known"
 msgstr "Keine genaueren Angaben verfügbar"
 
@@ -1930,14 +1930,14 @@ msgctxt "vantage"
 msgid "OWE"
 msgstr "OWE"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3793
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5503
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5517
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7241
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3798
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5516
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5530
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7254
 msgid "Offline"
 msgstr "Offline"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3793
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3798
 msgid "Offline · last report %s"
 msgstr "Offline · letzter Bericht %s"
 
@@ -1945,7 +1945,7 @@ msgstr "Offline · letzter Bericht %s"
 msgid "Older %s device"
 msgstr "Älteres %s-Gerät"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5831
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5844
 msgid "Older Wi-Fi generation than the radio; uses more airtime"
 msgstr "Ältere WLAN-Generation als das Funkmodul; benötigt mehr Sendezeit"
 
@@ -1953,7 +1953,7 @@ msgstr "Ältere WLAN-Generation als das Funkmodul; benötigt mehr Sendezeit"
 msgid "On this router"
 msgstr "Auf diesem Router"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5611
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5624
 msgctxt "vantage"
 msgid "Online"
 msgstr "Online"
@@ -1974,7 +1974,7 @@ msgctxt "vantage"
 msgid "Open"
 msgstr "Offen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5687
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5700
 msgid "Open details of %s"
 msgstr "Details zu %s öffnen"
 
@@ -2003,15 +2003,15 @@ msgstr ""
 "ablehnt. Dadurch werden keine neuen Regeln geladen, und es ist unklar, "
 "welche Zugriffe möglich sind."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4145
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4154
 msgid "Other access points"
 msgstr "Weitere Zugangspunkte"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3154
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3159
 msgid "Overlaid"
 msgstr "Überlagert"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3155
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3160
 msgid "Overlaid, log scale"
 msgstr "Überlagert, logarithmische Skala"
 
@@ -2019,15 +2019,15 @@ msgstr "Überlagert, logarithmische Skala"
 msgid "Overview"
 msgstr "Übersicht"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6655
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6668
 msgid "PMF"
 msgstr "PMF"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3482
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3487
 msgid "Paused"
 msgstr "Pausiert"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3482
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3487
 msgid "Paused while hidden"
 msgstr "Im Hintergrund pausiert"
 
@@ -2043,7 +2043,7 @@ msgstr ""
 "Ping und andere Kontrollmeldungen, Multicast, DHCP-Verlängerungen und an Ihr "
 "Netzwerk weitergeleitetes IPsec: was jeder Router durchlässt."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7180
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7193
 msgctxt "vantage"
 msgid "Platform"
 msgstr "Plattform"
@@ -2053,10 +2053,10 @@ msgctxt "vantage"
 msgid "Poor"
 msgstr "Schlecht"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6703
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6707
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7044
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7080
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6716
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6720
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7057
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7093
 msgid "Port"
 msgstr "Port"
 
@@ -2064,31 +2064,31 @@ msgstr "Port"
 msgid "Port %d"
 msgstr "Port %d"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5773
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5786
 msgid "Port %s"
 msgstr "Port %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5765
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6254
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7080
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5778
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6267
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7093
 msgid "Port %s of %s"
 msgstr "Port %s von %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6801
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6814
 msgid "Port name"
 msgstr "Portname"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4337
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4346
 msgid "Port total: %s"
 msgstr "Port insgesamt: %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2905
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6195
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6196
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2910
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6208
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6209
 msgid "Ports"
 msgstr "Ports"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6146
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6159
 msgid "Ports opened for IPv6 addresses are not listed here."
 msgstr "Für IPv6-Adressen geöffnete Ports werden hier nicht aufgeführt."
 
@@ -2096,12 +2096,12 @@ msgstr "Für IPv6-Adressen geöffnete Ports werden hier nicht aufgeführt."
 msgid "Private"
 msgstr "Privat"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6679
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6692
 msgid "Private Wi-Fi address (randomised by the device)"
 msgstr "Private WLAN-Adresse (vom Gerät zufällig erzeugt)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6733
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6754
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6746
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6767
 msgid "Private address (randomised by the device)"
 msgstr "Private Adresse (vom Gerät zufällig erzeugt)"
 
@@ -2109,30 +2109,30 @@ msgstr "Private Adresse (vom Gerät zufällig erzeugt)"
 msgid "Private device"
 msgstr "Privates Gerät"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7177
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7190
 msgid "Processes"
 msgstr "Prozesse"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7144
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7157
 msgid "Protocol"
 msgstr "Protokoll"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6078
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6091
 msgid "Public key %s"
 msgstr "Öffentlicher Schlüssel %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5230
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5232
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5243
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5245
 msgid "Quick filters"
 msgstr "Schnellfilter"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6663
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6995
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6676
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7008
 msgctxt "vantage"
 msgid "Radio"
 msgstr "Funkmodul"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5186
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5199
 msgid "Radio details"
 msgstr "Details zum Funkmodul"
 
@@ -2144,75 +2144,75 @@ msgstr "Das Funkmodul ist deaktiviert"
 msgid "Radio is enabled but not up"
 msgstr "Das Funkmodul ist aktiviert, aber außer Betrieb"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5210
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6989
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5223
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7002
 msgid "Radio settings"
 msgstr "Funkmoduleinstellungen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2904
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5138
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5140
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2909
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5151
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5153
 msgid "Radios"
 msgstr "Funkmodule"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4182
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4191
 msgid "Reachability not probed"
 msgstr "Erreichbarkeit nicht getestet"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5758
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5771
 msgid "Reached through the uplink port %s, not connected to this device"
 msgstr ""
 "Über den Uplink-Port %s erreichbar; nicht direkt mit diesem Gerät verbunden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6148
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6161
 msgid "Reading the port maps…"
 msgstr "Portzuweisungen werden gelesen…"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7134
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7147
 msgid "Realtime graphs"
 msgstr "Echtzeit-Diagramme"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7161
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7174
 msgctxt "vantage"
 msgid "Received"
 msgstr "Empfangen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6086
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6257
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6099
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6270
 msgid "Received %s, sent %s"
 msgstr "Empfangen %s, gesendet %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3484
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3489
 msgctxt "vantage"
 msgid "Reconnecting…"
 msgstr "Verbindung wird wiederhergestellt…"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3786
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3791
 msgid "Refused this device's key"
 msgstr "Schlüssel dieses Geräts abgelehnt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5533
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5546
 msgid "Remove filter: %s"
 msgstr "Filter entfernen: %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6863
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7048
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6876
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7061
 msgid "Remove name"
 msgstr "Namen entfernen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6609
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6693
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6745
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7060
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6622
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6706
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6758
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7073
 msgctxt "vantage"
 msgid "Rename"
 msgstr "Umbenennen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3247
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3252
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6765
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6778
 msgid "Reverse DNS of its address"
 msgstr "Name aus der DNS-Rückwärtsauflösung der Adresse"
 
@@ -2220,7 +2220,7 @@ msgstr "Name aus der DNS-Rückwärtsauflösung der Adresse"
 msgid "Root (overlay)"
 msgstr "Root (Overlay)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7157
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7170
 msgid "Route metric"
 msgstr "Routing-Metrik"
 
@@ -2232,29 +2232,29 @@ msgstr "Router-Verwaltung erreichbar: %s"
 msgid "SSH (port 22)"
 msgstr "SSH (Port 22)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6851
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6864
 msgid "Save"
 msgstr "Speichern"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6670
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6683
 msgid "Seen since"
 msgstr "Erkannt seit"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7196
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7209
 msgid "Sensor"
 msgstr "Sensor"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7162
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7175
 msgctxt "vantage"
 msgid "Sent"
 msgstr "Gesendet"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3789
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6370
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3794
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6383
 msgid "Sent a report that could not be read"
 msgstr "Unlesbaren Bericht gesendet"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3158
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3163
 msgid "Separate lanes"
 msgstr "Getrennte Spuren"
 
@@ -2262,76 +2262,76 @@ msgstr "Getrennte Spuren"
 msgid "Settings to check"
 msgstr "Zu prüfende Einstellungen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6708
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6721
 msgid "Shared by %d devices"
 msgstr "Von %d Geräten gemeinsam genutzt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5769
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5782
 msgid "Shared port"
 msgstr "Gemeinsam genutzter Port"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3328
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3333
 msgid "Show %s"
 msgstr "%s anzeigen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4545
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4559
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4558
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4572
 msgid "Show all"
 msgstr "Alle anzeigen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5713
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5726
 msgid "Show all clients"
 msgstr "Alle Clients anzeigen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4537
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4550
 msgid "Show details"
 msgstr "Details anzeigen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4545
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4547
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4558
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4559
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6094
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6172
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4560
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4571
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4572
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6107
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6185
 msgid "Show fewer"
 msgstr "Weniger anzeigen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4783
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4796
 msgid "Show or hide system details"
 msgstr "Systemdetails ein- oder ausblenden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3739
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3744
 msgid "Show or hide the network path"
 msgstr "Netzwerkpfad ein- oder ausblenden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5141
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5154
 msgid "Show or hide the radio details"
 msgstr "Details zum Funkmodul ein- oder ausblenden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4903
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4916
 msgid "Show or hide the throughput chart"
 msgstr "Durchsatzdiagramm ein- oder ausblenden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6005
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6018
 msgid "Show or hide the wireless networks"
 msgstr "WLAN-Netzwerke ein- oder ausblenden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4285
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4369
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6023
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4294
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4378
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6036
 msgid "Show the clients of %s"
 msgstr "Clients an %s anzeigen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4337
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7077
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4346
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7090
 msgid "Show the devices on %s"
 msgstr "Geräte an %s anzeigen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4285
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4294
 msgid "Show the peers of %s"
 msgstr "Peers von %s anzeigen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4384
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4393
 msgid "Show the wired devices of %s"
 msgstr "Kabelgebundene Geräte an %s anzeigen"
 
@@ -2339,9 +2339,9 @@ msgstr "Kabelgebundene Geräte an %s anzeigen"
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:133
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:141
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:143
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5611
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5837
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6636
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5624
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5850
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6649
 msgid "Signal"
 msgstr "Signal"
 
@@ -2349,7 +2349,7 @@ msgstr "Signal"
 msgid "Signal not reported"
 msgstr "Kein Signalwert gemeldet"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7143
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7156
 msgctxt "vantage"
 msgid "Speed"
 msgstr "Geschwindigkeit"
@@ -2360,29 +2360,29 @@ msgid_plural "Standard housekeeping: %d rules"
 msgstr[0] "Üblicher Netzwerkbetrieb: %d Regel"
 msgstr[1] "Üblicher Netzwerkbetrieb: %d Regeln"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3182
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3187
 msgid "Starfield"
 msgstr "Sternenfeld"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5722
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5735
 msgid "Stations appear here as soon as they associate with one of the SSIDs."
 msgstr ""
 "WLAN-Stationen erscheinen hier, sobald sie sich mit einer der SSIDs "
 "verbinden."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6044
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6120
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6996
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6057
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6133
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7009
 msgid "Status"
 msgstr "Status"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:98
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4800
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4813
 msgid "Storage"
 msgstr "Speicher"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6864
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7049
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6877
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7062
 msgid "Stored on this device in /etc/config/vantage"
 msgstr "Auf diesem Gerät unter /etc/config/vantage gespeichert"
 
@@ -2398,16 +2398,16 @@ msgstr "Starkes Signal %s, Verbindung mit %s"
 msgid "Strong signal, %s"
 msgstr "Starkes Signal, %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4857
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4870
 msgctxt "vantage"
 msgid "Swap"
 msgstr "Swap"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6711
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6724
 msgid "Switch ports"
 msgstr "Switch-Ports"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:756
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:761
 msgid "Switch ports of VLAN %d on %s: %s"
 msgstr "Switch-Ports des VLAN %d auf %s: %s"
 
@@ -2415,13 +2415,13 @@ msgstr "Switch-Ports des VLAN %d auf %s: %s"
 msgid "Switched off"
 msgstr "Ausgeschaltet"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2907
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4782
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4783
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2912
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4795
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4796
 msgid "System"
 msgstr "System"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7177
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7190
 msgid "System settings"
 msgstr "Systemeinstellungen"
 
@@ -2438,12 +2438,12 @@ msgstr "Tbit/s"
 msgid "Telnet (port 23)"
 msgstr "Telnet (Port 23)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7195
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7208
 msgid "Temperature"
 msgstr "Temperatur"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:79
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4814
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4827
 msgid "Temperature %s"
 msgstr "Temperatur %s"
 
@@ -2451,8 +2451,8 @@ msgstr "Temperatur %s"
 msgid "Temporary (RAM)"
 msgstr "Temporär (RAM)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5716
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7095
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5729
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7108
 msgid ""
 "The bridges have learned so many addresses that listing them here would "
 "strain this device."
@@ -2471,8 +2471,8 @@ msgstr ""
 "Zone wan zu oder stellen Sie in den allgemeinen Einstellungen „Eingehend“ "
 "auf „ablehnen“."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6944
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6973
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6957
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6986
 msgid "The device could not write /etc/config/vantage."
 msgstr "Das Gerät konnte /etc/config/vantage nicht schreiben."
 
@@ -2502,7 +2502,7 @@ msgstr ""
 "von außen erreichbar. Stellen Sie in den allgemeinen Einstellungen "
 "„Eingehend“ auf „ablehnen“."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6768
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6781
 msgid "The name the device announces (WPS)"
 msgstr "Der vom Gerät gemeldete Name (WPS)"
 
@@ -2514,7 +2514,7 @@ msgstr "Der einzige gemessene Client liegt über %s"
 msgid "The only measured client"
 msgstr "Der einzige gemessene Client"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5756
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5769
 msgid "The router this device sends its traffic to"
 msgstr "Der Router, an den dieses Gerät seinen Datenverkehr sendet"
 
@@ -2532,7 +2532,7 @@ msgstr "Der gespeicherte Name hat eine ungültige Abschnitts-ID"
 msgid "The uplinks could not be checked"
 msgstr "Die Uplinks konnten nicht geprüft werden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4202
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4211
 msgid "This access point"
 msgstr "Dieser Zugangspunkt"
 
@@ -2542,19 +2542,19 @@ msgstr ""
 "Diese Adressfamilie ist keiner Zone zugeordnet: Die Standardrichtlinien "
 "gelten."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4202
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5502
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5513
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4211
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5515
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5526
 msgid "This device"
 msgstr "Dieses Gerät"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6943
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6956
 msgid "This device already keeps %d of these; turn some off first."
 msgstr ""
 "Auf diesem Gerät sind bereits %d solcher Ausnahmen gespeichert. Deaktivieren "
 "Sie zuerst einige davon."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6972
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6985
 msgid "This device already stores %d names; remove some first."
 msgstr ""
 "Auf diesem Gerät sind bereits %d Namen gespeichert. Entfernen Sie zuerst "
@@ -2564,7 +2564,7 @@ msgstr ""
 msgid "This device reports no radios"
 msgstr "Dieses Gerät meldet keine Funkmodule"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7126
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7139
 msgid ""
 "This line has a private address (%s): another router, or the provider, "
 "translates addresses in front of this one (double NAT). Port forwards can be "
@@ -2575,7 +2575,7 @@ msgstr ""
 "Portweiterleitungen sind aus dem Internet nur erreichbar, soweit der andere "
 "Router oder der Anbieter sie weiterreicht."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7127
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7140
 msgid ""
 "This line has a shared address (%s): the provider translates addresses for "
 "many customers (carrier-grade NAT). Port forwards cannot be reached from the "
@@ -2585,7 +2585,7 @@ msgstr ""
 "übersetzt die Adressen für viele Kunden (Carrier-Grade-NAT). "
 "Portweiterleitungen sind aus dem Internet über IPv4 nicht erreichbar."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7118
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7131
 msgid "This line is down or has no default route now."
 msgstr ""
 "Diese Verbindung ist derzeit außer Betrieb oder hat keine Standardroute."
@@ -2609,11 +2609,11 @@ msgstr ""
 "dessen Firewall, was durchkommt. Prüfen Sie diese und die Firewall-Seiten "
 "hier."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7045
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7058
 msgid "This port is not reported right now."
 msgstr "Dieser Port wird derzeit nicht gemeldet."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6980
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6993
 msgid "This radio is not reported any more."
 msgstr "Dieses Funkmodul wird nicht mehr gemeldet."
 
@@ -2621,28 +2621,28 @@ msgstr "Dieses Funkmodul wird nicht mehr gemeldet."
 msgid "This setup is beyond what this overview checks"
 msgstr "Diese Konfiguration geht über die Prüfungen dieser Übersicht hinaus"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6591
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6604
 msgid "This station is not associated right now."
 msgstr "Diese WLAN-Station ist derzeit nicht verbunden."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5399
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5412
 msgid "Through this router, from its connection tracking (read every %d s)"
 msgstr ""
 "Durch diesen Router, aus seiner Verbindungsverfolgung (alle %d s gelesen)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2904
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4895
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4897
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6642
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2909
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4908
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4910
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6655
 msgctxt "vantage"
 msgid "Throughput"
 msgstr "Durchsatz"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3163
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3168
 msgid "Throughput chart"
 msgstr "Durchsatzdiagramm"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4888
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4901
 msgid "Throughput per link; arrow keys read the values over time"
 msgstr ""
 "Durchsatz je Verbindung; mit den Pfeiltasten lassen sich die Werte im "
@@ -2653,42 +2653,42 @@ msgctxt "vantage"
 msgid "TiB"
 msgstr "TiB"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6649
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6652
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6662
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6665
 msgid "To device"
 msgstr "Zum Gerät"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5786
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5853
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5932
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5799
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5866
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5945
 msgid "To device %s, from device %s"
 msgstr "Zum Gerät: %s, vom Gerät: %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5845
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5858
 msgid "To device: %s"
 msgstr "Zum Gerät: %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7137
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7150
 msgid "To network"
 msgstr "Zum Netzwerk"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5715
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7094
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5728
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7107
 msgid "Too many devices to list"
 msgstr "Zu viele Geräte für die Anzeige"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2907
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5870
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5871
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2912
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5883
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5884
 msgctxt "vantage"
 msgid "Top talkers"
 msgstr "Aktivste Geräte"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6672
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6705
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6712
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6992
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7087
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6685
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6718
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6725
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7005
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7100
 msgid "Traffic"
 msgstr "Datenverkehr"
 
@@ -2707,26 +2707,26 @@ msgstr ""
 "passende Weiterleitung. Stellen Sie in den allgemeinen Einstellungen "
 "„Weiterleitung“ auf „ablehnen“."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4198
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4207
 msgid "Traffic to the internet goes through %s, a tunnel over this line"
 msgstr "Der Internetverkehr läuft über %s, einen Tunnel über diese Verbindung"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7147
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7160
 msgid "Tunnel"
 msgstr "Tunnel"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5197
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6999
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5210
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7012
 msgid "Tx power"
 msgstr "Sendeleistung"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6072
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6085
 msgid "UDP port %d"
 msgstr "UDP-Port %d"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2906
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6119
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6120
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2911
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6132
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6133
 msgid "UPnP"
 msgstr "UPnP"
 
@@ -2739,16 +2739,16 @@ msgstr ""
 "selbst Ports öffnen. Diese Ports werden hier nicht angezeigt."
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/names.js:334
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6590
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6603
 msgctxt "vantage"
 msgid "Unknown device"
 msgstr "Unbekanntes Gerät"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6971
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6984
 msgid "Unknown device type"
 msgstr "Unbekannter Gerätetyp"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6980
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6993
 msgid "Unknown radio"
 msgstr "Unbekanntes Funkmodul"
 
@@ -2763,14 +2763,14 @@ msgid "Unnamed rule"
 msgstr "Unbenannte Regel"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:60
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5185
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6996
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7142
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5198
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7009
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7155
 msgctxt "vantage"
 msgid "Up"
 msgstr "In Betrieb"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4807
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4820
 msgid "Up %s"
 msgstr "Laufzeit %s"
 
@@ -2779,59 +2779,59 @@ msgstr "Laufzeit %s"
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:49
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:54
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:60
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4921
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6263
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7088
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7121
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4934
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6276
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7101
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7134
 msgctxt "vantage"
 msgid "Uplink"
 msgstr "Uplink"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4921
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4922
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4934
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4935
 msgid "Uplink %s"
 msgstr "Uplink %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6256
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7114
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7130
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6269
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7127
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7143
 msgid "Uplink · %s"
 msgstr "Uplink · %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4901
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4997
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5094
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4914
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5010
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5107
 msgid "Upload"
 msgstr "Upload"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:730
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:735
 msgid "Upload (from clients)"
 msgstr "Upload (von Clients)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6674
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6687
 msgctxt "vantage"
 msgid "Uploaded"
 msgstr "Hochgeladen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5758
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5771
 msgid "Upstream"
 msgstr "Upstream"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7184
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7197
 msgid "Uptime"
 msgstr "Laufzeit"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5441
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5763
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6727
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5454
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5776
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6740
 msgid "VLAN %d"
 msgstr "VLAN %d"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3423
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3428
 msgid "Vantage %s: what's new"
 msgstr "Vantage %s: Neuerungen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3787
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3792
 msgid "Vantage add-on not installed on it"
 msgstr "Vantage-Add-on dort nicht installiert"
 
@@ -2893,7 +2893,7 @@ msgstr ""
 "installiert ist, oder swconfig, um die Zähler des WAN-Ports eines älteren "
 "Switches zu lesen)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3798
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3803
 msgid "Vantage's access point add-on is not installed on it"
 msgstr "Das Zugangspunkt-Add-on von Vantage ist dort nicht installiert"
 
@@ -2909,8 +2909,8 @@ msgstr "Sehr schwaches Signal %s; Verbindungsabbrüche sind zu erwarten"
 msgid "Very weak signal; expect drops"
 msgstr "Sehr schwaches Signal; Verbindungsabbrüche sind zu erwarten"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5500
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5511
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5513
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5524
 msgid "Via %s"
 msgstr "Über %s"
 
@@ -3010,18 +3010,18 @@ msgstr "WPA3-Personal"
 msgid "WPS"
 msgstr "WPS"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6682
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6695
 msgid "WPS device name"
 msgstr "WPS-Gerätename"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3781
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6370
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3786
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6383
 msgid "Waiting for its first report"
 msgstr "Warten auf den ersten Bericht"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3613
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6366
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6380
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3618
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6379
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6393
 msgid "Warning"
 msgstr "Warnung"
 
@@ -3035,7 +3035,7 @@ msgid "Weak"
 msgstr "Schwach"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:172
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5515
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5528
 msgid "Weak signal"
 msgstr "Schwaches Signal"
 
@@ -3057,7 +3057,7 @@ msgstr ""
 "Welche Zugriffe möglich sind, hängt davon ab, wie firewall4 %s verarbeitet. "
 "Die Übersicht berücksichtigt das nicht. Prüfen Sie die Firewall-Seiten."
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6801
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6814
 msgid "What the port leads to"
 msgstr "Wohin der Port führt"
 
@@ -3065,43 +3065,43 @@ msgstr "Wohin der Port führt"
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:111
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:115
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:117
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5592
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5605
 msgid "Wi-Fi"
 msgstr "WLAN"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2907
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6043
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6044
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2912
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6056
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6057
 msgid "WireGuard"
 msgstr "WireGuard"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4089
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4382
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4461
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5592
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4095
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4391
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4473
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5605
 msgid "Wired"
 msgstr "Kabelgebunden"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4372
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4381
 msgid "Wired to %s on %s"
 msgstr "Per Kabel mit %s verbunden, an %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5757
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5770
 msgid "Wired to %s, port %s"
 msgstr "Per Kabel mit %s verbunden, Port %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2907
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6004
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6005
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:2912
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6017
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6018
 msgctxt "vantage"
 msgid "Wireless networks"
 msgstr "WLAN-Netzwerke"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6621
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6634
 msgid "Wireless settings"
 msgstr "WLAN-Einstellungen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6764
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6777
 msgid "Your name for this device"
 msgstr "Ihr Name für dieses Gerät"
 
@@ -3139,19 +3139,19 @@ msgstr "beliebige Zone"
 msgid "any zone (default policy)"
 msgstr "beliebige Zone (Standardrichtlinie)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5191
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5204
 msgid "auto"
 msgstr "auto"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6670
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6683
 msgid "before this page opened"
 msgstr "vor dem Öffnen dieser Seite"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5760
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5773
 msgid "behind %s"
 msgstr "hinter %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6709
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6722
 msgid "behind %s, VLAN %d"
 msgstr "hinter %s, VLAN %d"
 
@@ -3160,22 +3160,22 @@ msgctxt "vantage"
 msgid "bit/s"
 msgstr "bit/s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4410
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6664
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6665
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4419
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6677
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6678
 msgid "channel %d"
 msgstr "Kanal %d"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5021
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5034
 msgid "collecting · %s of data"
 msgstr "Datenerfassung · %s erfasst"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5021
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5034
 msgid "collecting · first samples"
 msgstr "Datenerfassung · erste Messwerte"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:559
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5009
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:564
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5022
 msgid "collecting…"
 msgstr "Datenerfassung läuft…"
 
@@ -3184,23 +3184,23 @@ msgid "custom rule file"
 msgstr "eigene Regeldatei"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/fmt.js:168
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:828
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:833
 msgid "dBm"
 msgstr "dBm"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3974
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4200
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3979
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4209
 msgid "default route"
 msgstr "Standardroute"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4200
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4209
 msgid "default route via %s"
 msgstr "Standardroute über %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:751
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5769
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6708
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7210
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:756
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5782
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6721
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7223
 msgid "down"
 msgstr "keine Verbindung"
 
@@ -3209,12 +3209,12 @@ msgctxt "vantage"
 msgid "drop"
 msgstr "verwerfen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6792
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6805
 msgctxt "vantage"
 msgid "e.g. Living room TV"
 msgstr "z. B. Fernseher im Wohnzimmer"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6801
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6814
 msgid "e.g. Upstairs access point"
 msgstr "z. B. Zugangspunkt im Obergeschoss"
 
@@ -3248,15 +3248,15 @@ msgid "gateway %s"
 msgstr "Gateway %s"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/model.js:567
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6266
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6279
 msgid "half duplex"
 msgstr "Halbduplex"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/fmt.js:92
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4225
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4478
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6031
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6269
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4234
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4491
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6044
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6282
 msgid "idle"
 msgstr "inaktiv"
 
@@ -3290,7 +3290,7 @@ msgstr "ignoriert: Die Zone %s existiert nicht oder ist deaktiviert"
 msgid "internet"
 msgstr "Internet"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6729
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6742
 msgid "its port %s"
 msgstr "dessen Port %s"
 
@@ -3309,21 +3309,21 @@ msgctxt "vantage"
 msgid "kbit/s"
 msgstr "kbit/s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4792
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5020
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4805
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5033
 msgid "last 5 min"
 msgstr "letzte 5 min"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:190
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/wifi.js:105
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5847
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5860
 msgid "legacy"
 msgstr "Legacy"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:751
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6255
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6266
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7085
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:756
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6268
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6279
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7098
 msgid "link up"
 msgstr "Verbindung aktiv"
 
@@ -3331,49 +3331,49 @@ msgstr "Verbindung aktiv"
 msgid "mDNS"
 msgstr "mDNS"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6766
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6779
 msgid "mDNS announcement"
 msgstr "mDNS-Ankündigung"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6644
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6726
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6657
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6739
 msgid "measuring"
 msgstr "Messung läuft"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5004
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5017
 msgid "measuring…"
 msgstr "Messung läuft…"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4985
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4998
 msgctxt "vantage"
 msgid "no data"
 msgstr "keine Daten"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4193
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4202
 msgid "no uplink"
 msgstr "kein Uplink"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6680
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6693
 msgid "not known to this AP"
 msgstr "diesem AP nicht bekannt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6734
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6747
 msgid "not known to this device"
 msgstr "diesem Gerät nicht bekannt"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6705
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6718
 msgid "not reported"
 msgstr "nicht gemeldet"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7002
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7015
 msgid "not reported (driver placeholder %s)"
 msgstr "nicht gemeldet (Treiber-Platzhalter %s)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6656
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6669
 msgid "not reported by the driver"
 msgstr "vom Treiber nicht gemeldet"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5034
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5047
 msgctxt "vantage"
 msgid "now"
 msgstr "jetzt"
@@ -3382,16 +3382,16 @@ msgstr "jetzt"
 msgid "now %s down, %s up"
 msgstr "jetzt %s Download, %s Upload"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6654
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6667
 msgid "older than the radio (%s)"
 msgstr "ältere WLAN-Generation als das Funkmodul (%s)"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5002
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5015
 msgctxt "vantage"
 msgid "peak"
 msgstr "Spitze"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4793
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4806
 msgid "per core"
 msgstr "pro Kern"
 
@@ -3400,11 +3400,11 @@ msgctxt "vantage"
 msgid "port forward"
 msgstr "Portweiterleitung"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6638
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6651
 msgid "range %s … %s"
 msgstr "Bereich %s … %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7136
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7149
 msgid "received on %s"
 msgstr "empfangen auf %s"
 
@@ -3417,7 +3417,7 @@ msgstr "ablehnen"
 msgid "router port %s"
 msgstr "Router-Port %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7137
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7150
 msgid "sent on %s"
 msgstr "gesendet auf %s"
 
@@ -3425,12 +3425,12 @@ msgstr "gesendet auf %s"
 msgid "short GI"
 msgstr "kurzes Schutzintervall"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5790
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6728
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5803
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6741
 msgid "static entry"
 msgstr "statischer Eintrag"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6710
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6723
 msgid "switch port %s"
 msgstr "Switch-Port %s"
 
@@ -3442,13 +3442,13 @@ msgstr "ausgeschaltet"
 msgid "the covered subnets of zone %s"
 msgstr "die abgedeckten Subnetze der Zone %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6715
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6721
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6725
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6728
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6734
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6738
 msgid "the port in total: %s"
 msgstr "der Port insgesamt: %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6709
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6722
 msgid "the port: %s"
 msgstr "der Port: %s"
 
@@ -3468,16 +3468,16 @@ msgstr "heute"
 msgid "traffic rule"
 msgstr "Traffic-Regel"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4209
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4371
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4218
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4380
 msgid "up %s"
 msgstr "Laufzeit %s"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4353
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5757
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5843
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5930
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7241
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4362
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5770
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5856
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5943
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:7254
 msgid "via %s"
 msgstr "über %s"
 
@@ -3494,7 +3494,7 @@ msgstr "Zonenweiterleitung"
 msgid "zones %s and %s if they share a device"
 msgstr "Zonen %s und %s, wenn sie sich ein Gerät teilen"
 
-#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5039
+#: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5052
 msgid "−%d min"
 msgstr "−%d min"
 
