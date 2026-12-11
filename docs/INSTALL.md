@@ -151,7 +151,8 @@ fetching from a NAS on `lan2`, an access point on `lan3` and the devices
 behind it) never shows there, and the Ports tile and the Wired branch
 read near zero for it (#156). With `ethtool` installed the dashboard
 reads the chip's own counters instead, one `ethtool -S <port>` a port at
-each poll, and a paired access point's report carries its own. Without
+each poll (not for a port without a link: its counters cannot move), and
+a paired access point's report carries its own. Without
 it nothing changes and nothing is started for it. Install it, then
 reload the dashboard:
 
@@ -1333,8 +1334,8 @@ Then reload the page. To remove Vantage entirely, see
   run commands; for that link state LuCI's own method runs `swconfig dev
   <switch> show`, read-only. One program it starts itself, for a
   switch's own port counters: `/usr/sbin/ethtool -S <port>`, where
-  `ethtool` is installed, for each of the device's own DSA ports by its
-  kernel name, or on a device with a swconfig switch `/sbin/swconfig dev
+  `ethtool` is installed, for each of the device's own DSA ports that
+  has a link, by its kernel name, or on a device with a swconfig switch `/sbin/swconfig dev
   <switch> port <number> get mib` for its WAN port, in a process of
   rpcd's own (the plugin `luci.vantage.ports`, which takes nothing from
   the caller). Its only write permission, in a
