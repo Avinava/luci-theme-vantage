@@ -840,6 +840,35 @@ test('aps render: the poll reads the report every time and the pairing status on
 	}
 });
 
+/* kept for a minute, an older status that lands after a newer one would
+   hide what an action just changed: it is dropped */
+test('aps render: a status asked before the one shown is not shown', async () => {
+	const realNow = Date.now;
+	let now = 1000000;
+	Date.now = () => now;
+	try {
+		const self = mount(statusOf(paired), reportOf(paired));
+		const held = [];
+		REPLIES['luci.vantage.pair status'] = () => new Promise(r => held.push(r));
+		REPLIES['vantage.collector report'] = () => Promise.resolve(reportOf(paired));
+		now += 60000;
+		const late = POLL.added[0].fn();
+		/* an action's refresh after the poll asked: its status comes first */
+		const fresh = self.refresh();
+		const fewer = paired.slice(1);
+		held[1](statusOf(fewer));
+		await fresh;
+		assert.deepEqual(rows(self.el.apRows).map(r => r.name), fewer.map(a => a.name));
+		held[0](statusOf(paired));
+		await late;
+		assert.deepEqual(rows(self.el.apRows).map(r => r.name), fewer.map(a => a.name), 'the older status is dropped');
+	} finally {
+		Date.now = realNow;
+		delete REPLIES['luci.vantage.pair status'];
+		delete REPLIES['vantage.collector report'];
+	}
+});
+
 test('aps render: no dbclient is said in the router tile, with access points paired or from the add form', async () => {
 	/* paired, and no code to give: why nothing reports */
 	const self = mount(statusOf(paired, { router: { code: null, aps: paired } }), null);

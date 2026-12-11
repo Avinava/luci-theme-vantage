@@ -400,9 +400,12 @@ return view.extend({
 		var self = this;
 		if (document.hidden) { this.skipped = true; return Promise.resolve(); }
 		this.skipped = false;
+		/* a status asked before one already shown is older: kept for
+		   STATUS_MS, it would hide what an action just changed */
+		var n = withStatus ? (this.statusSeq = (this.statusSeq || 0) + 1) : 0;
 		return Promise.all([ withStatus ? L.resolveDefault(callStatus(), null) : null, L.resolveDefault(callReport(), null) ]).then(function(r) {
-			var s = withStatus ? normStatus(r[0]) : null;
-			if (s) { self.status = s; self.statusAt = Date.now(); }
+			var s = withStatus && n > (self.statusShown || 0) ? normStatus(r[0]) : null;
+			if (s) { self.status = s; self.statusAt = Date.now(); self.statusShown = n; }
 			self.report = isObject(r[1]) ? r[1] : null;
 			self.paint();
 		});
@@ -554,7 +557,8 @@ return view.extend({
 			err.hidden = true;
 			run().then(function(res) {
 				var msg = dropError(res);
-				if (msg) return show(msg);
+				/* refused, or done without the collector: the rows as they are now */
+				if (msg) { show(msg); return self.refresh(); }
 				ui.hideModal();
 				return self.refresh().then(back, back);
 			}, function(e) { show(failed(e)); });
@@ -664,8 +668,8 @@ return view.extend({
 			}
 			f.err.hidden = false;
 			dom.content(f.err, [ addError(res, addr !== undefined) ]);
-			/* saved all the same: its row shows behind the form */
-			if (saved) return self.refresh();
+			/* saved all the same, or refused: the tile as it is now behind the form */
+			return self.refresh();
 		}, function(e) {
 			f.err.hidden = false;
 			dom.content(f.err, [ failed(e) ]);
@@ -813,6 +817,8 @@ return view.extend({
 			}
 			f.err.hidden = false;
 			dom.content(f.err, [ allowError(res) ]);
+			/* refused (SSH not running, say): the tile's warning as it is now */
+			return self.refresh();
 		}, function(e) {
 			f.err.hidden = false;
 			dom.content(f.err, [ failed(e) ]);
