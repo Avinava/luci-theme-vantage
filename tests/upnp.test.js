@@ -240,7 +240,7 @@ test('UPnP: with the slow poll, without arguments, then not for 30 s; between, t
 }));
 
 /* the call in a request of its own (nobatch), and no poll waits for it more than 2 s: here the wait is cut short */
-test('UPnP: a slow call holds up no poll: the last answer meanwhile, no second call while it is out, its late answer the next poll\'s', () => upnpPolls(async c => {
+test('UPnP: a slow call holds up no poll: the last answer meanwhile, no second call while it is out, its late answer kept for the next poll', () => upnpPolls(async c => {
 	const saved = global.setTimeout;
 	global.setTimeout = (f, ms) => saved(f, ms === 2000 ? 5 : ms);
 	try {
@@ -259,7 +259,7 @@ test('UPnP: a slow call holds up no poll: the last answer meanwhile, no second c
 		late(one);
 		await new Promise(r => saved(r, 0));
 		const a = await c.poll(5e3);
-		assert.deepEqual(a, { reply: one, at: 1e12 }, 'the late answer is the next poll\'s');
+		assert.deepEqual(a, { reply: one, at: 1e12 }, 'the next poll has the late answer');
 		assert.equal(c.asked, 1, 'and asks nothing then');
 		/* thirty seconds on: out again; the last answer, and no second call beside it */
 		c.answer = () => new Promise(r => { late = r; });
@@ -278,6 +278,65 @@ test('UPnP: a slow call holds up no poll: the last answer meanwhile, no second c
 		assert.equal(c.asked, 3);
 	} finally { global.setTimeout = saved; }
 	assert.match(VIEW_SRC, /^var UPNP_WAIT_MS = 2 \* 1000;$/m);
+}));
+
+/* #205: in the page a late answer waited up to five seconds more, for the next poll */
+test('UPnP: a late answer is shown as it comes in, and a poll that was out meanwhile does not set it back to reading', () => upnpPolls(async c => {
+	const saved = global.setTimeout, turn = () => new Promise(r => saved(r, 0));
+	global.setTimeout = (f, ms) => saved(f, ms === 2000 ? 5 : ms);
+	try {
+		const one = { rules: [ rule('TCP', 80, '192.0.2.5', 80) ] };
+		let late = null, fail = null, painted = [];
+		const page = () => {
+			c.fresh();
+			painted = [];
+			c.answer = () => new Promise((r, no) => { late = r; fail = no; });
+			c.self.paintUpnp = function() { painted.push([ this.m.upnp, this.st.upnpReading, this.st.upnp && this.st.upnp.maps.length ]); };
+		};
+		const shown = () => Object.assign(c.self, { m: {}, st: {}, el: { root: {} } });
+		page();
+		assert.deepEqual(await c.poll(5e3), { reply: null, at: 0 });
+		shown();
+		/* the next poll is under way, its own calls not yet answered, when the answer comes */
+		let wired = null;
+		REPLIES['luci.vantage wired'] = () => new Promise(r => { wired = r; });
+		const out = c.poll(5e3);
+		await turn();
+		late(one);
+		await turn();
+		assert.deepEqual(painted, [ [ true, false, 1 ] ], 'on the page at once');
+		wired({ hosts: [] });
+		assert.deepEqual(await out, { reply: one, at: c.t });
+		REPLIES['luci.vantage wired'] = () => Promise.resolve({ hosts: [] });
+		/* one that says the call is not there: nothing to show, the next poll takes the tile away */
+		page();
+		await c.poll(5e3);
+		shown();
+		fail(new Error(GONE));
+		await turn();
+		assert.deepEqual(painted, []);
+		assert.equal(await c.poll(5e3), null);
+		/* no poll is in yet: no page to show it on */
+		page();
+		await c.poll(5e3);
+		late(one);
+		await turn();
+		assert.deepEqual(painted, []);
+		/* in time: the poll's own */
+		page();
+		shown();
+		c.answer = () => Promise.resolve(one);
+		assert.deepEqual(await c.poll(5e3), { reply: one, at: c.t });
+		await turn();
+		assert.deepEqual(painted, []);
+	} finally { global.setTimeout = saved; }
+}));
+
+test('UPnP: a first call that fails and a second that says it is not there: no tile left behind', () => upnpPolls(async c => {
+	c.answer = () => Promise.reject(new Error('XHR request timed out'));
+	assert.deepEqual(await c.poll(5e3), { reply: null, at: c.t });
+	c.answer = () => Promise.reject(new Error(GONE));
+	for (let i = 0; i < 3; i++) assert.equal(await c.poll(5e3), null);
 }));
 
 test('UPnP: where the first answer says the call is not there, never again; any other failure is asked at the next poll', () => upnpPolls(async c => {

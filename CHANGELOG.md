@@ -29,7 +29,8 @@ packages are listed at
   seconds the dashboard opened without it, and it turned up some
   seconds or minutes later, again after every reload. It is now there
   when the page opens and says "Reading the port maps…" until the
-  answer is in.
+  answer is in, and shows a late answer as it comes in, not up to five
+  seconds later.
 
 ## 1.3.3 - 2026-12-08
 

@@ -148,7 +148,7 @@ var UPNP_MS = 30 * 1000;
 var UPNP_SLOW_MS = 1000;
 var UPNP_ROWS = 6;                    /* maps the tile lists before "+n more" */
 /* how long a poll waits for it (askUpnp), as for a switch chip's
-   counters: a slow answer holds up no poll, and is the next one's */
+   counters: a slow answer holds up no poll, and is shown as it comes in */
 var UPNP_WAIT_MS = 2 * 1000;
 /* Provider tiles (#129): tiles another package fills with data, never
    with markup or script. A provider is the ubus object vantage.tile.<id>
@@ -1543,8 +1543,8 @@ return view.extend({
 	   and after that the reply is none, which the tile says it cannot
 	   read, never "no maps". The poll waits for the call UPNP_WAIT_MS at
 	   most, with the last answer meanwhile; a call that stays out is not
-	   made again beside itself, and its answer, late, is the next
-	   poll's */
+	   made again beside itself, and its answer, late, is shown as it
+	   comes in (#205) */
 	askUpnp: function() {
 		var self = this, now = Date.now(), w = this.upnpWait;
 		if (this.upnpOff) return Promise.resolve(null);
@@ -1570,8 +1570,13 @@ return view.extend({
 			/* this page asks: until the first answer a poll has that none is in yet (upnpHas) */
 			self.upnpAsks = true;
 			return new Promise(function(resolve) {
-				var timer = setTimeout(function() { resolve(self.upnpHas()); }, UPNP_WAIT_MS);
-				call.then(function(v) { clearTimeout(timer); resolve(v); });
+				var late = false, timer = setTimeout(function() { late = true; resolve(self.upnpHas()); }, UPNP_WAIT_MS);
+				call.then(function(v) {
+					clearTimeout(timer);
+					resolve(v);
+					/* before the first poll is in there is no page to show it on: that poll takes it along (fetch) */
+					if (late && v && self.m && self.el && self.el.root) { self.noteUpnp(self.m, v); self.paintUpnp(); }
+				});
 			});
 		});
 	},
@@ -1579,9 +1584,10 @@ return view.extend({
 	/* what a poll has of it without asking: the last answer; before the
 	   first one, on a page that asks, that none has come in yet (at 0:
 	   the tile is there and says it is reading, #205); null where the
-	   page does not ask */
+	   page does not ask, or no longer does */
 	upnpHas: function() {
-		return this.upnpLast || (this.upnpAsks === true && !this.upnpOff ? { reply: null, at: 0 } : null);
+		if (this.upnpOff) return null;
+		return this.upnpLast || (this.upnpAsks === true ? { reply: null, at: 0 } : null);
 	},
 
 	/* The provider tiles' answers for a slow poll: { id: { data, at,
@@ -1899,7 +1905,7 @@ return view.extend({
 					routes: r[8] && Array.isArray(r[8].routes) ? (self.kernelRoutes = r[8].routes) : (self.kernelRoutes || null),
 					collector: null, wg: null, upnp: null, provided: null, traffic: traffic,
 					assoc: assoc, hapd: hapd, hapdStatus: hapdStatus, iwinfo: iwinfo, survey: survey, at: Date.now(), started: started };
-				return Promise.all([ collected, tunnels, provided, counted, mapped ]).then(function(x) { raw.collector = self.collectorAnswer(); raw.wg = x[1]; raw.provided = x[2]; raw.hw = x[3]; raw.upnp = x[4]; return raw; });
+				return Promise.all([ collected, tunnels, provided, counted, mapped ]).then(function(x) { raw.collector = self.collectorAnswer(); raw.wg = x[1]; raw.provided = x[2]; raw.hw = x[3]; raw.upnp = self.upnpHas(); return raw; });
 			});
 		});
 	},

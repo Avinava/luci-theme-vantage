@@ -884,7 +884,7 @@ percent smaller than the text around it so it looks the same size.
   request of its own, and a poll waits for it 2 s at most, with the
   last answer meanwhile: a slow answer holds up neither the page's
   first paint nor a poll, no second call is made beside one that is
-  out, and a late answer is the next poll's. Where the
+  out, and a late answer is shown as it comes in (#205). Where the
   first answer says the call is not there it is not asked again on
   that page; an object that goes away later is asked for once a minute.
   A call that fails otherwise is asked again with the next slow poll;
