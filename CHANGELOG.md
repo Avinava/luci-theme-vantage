@@ -44,6 +44,17 @@ packages are listed at
   [@Avinava](https://github.com/Avinava)). While the dashboard was open
   the router's service kept a used timer every two seconds, until it
   was restarted.
+- **Switch counters: skip ports without a link** (#237,
+  [@Avinava](https://github.com/Avinava)). On DSA switches,
+  `luci.vantage.ports` checks each port's `carrier` before starting
+  `ethtool -S`, skipping empty ports so the router starts fewer
+  processes and holds the kernel's rtnl lock less often.
+- **Dashboard: less work on every poll and chart paint** (#235, #236,
+  [@Avinava](https://github.com/Avinava)). The Clients list patches
+  changed rows in place instead of rebuilding every cell, and the
+  throughput chart builds and measures its time axis once per span
+  (refitting only on layout changes and unfold) instead of forcing a
+  layout at every paint.
 
 ## 1.3.3 - 2026-12-08
 

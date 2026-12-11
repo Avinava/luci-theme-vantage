@@ -1,8 +1,9 @@
 # Installing Vantage
 
-This guide covers installing the Vantage theme (`luci-theme-vantage`) and
-dashboard (`luci-app-vantage`) on a router running OpenWrt, building them
-into your own firmware, and undoing all of it again.
+This guide covers installing the Vantage theme (`luci-theme-vantage`),
+dashboard (`luci-app-vantage`), and optional add-ons (`luci-app-vantage-aps`,
+`luci-app-vantage-traffic`, `luci-app-vantage-tailscale`) on a router running
+OpenWrt, building them into your own firmware, and undoing all of it again.
 
 All examples use `192.0.2.1` for the router. That is a placeholder from the
 documentation address range; replace it with your router's LAN address.
@@ -46,9 +47,13 @@ page you see after login. Every step is explained below.
 - [Requirements](#requirements)
 - [Get the packages](#get-the-packages)
   - [From a GitHub release](#from-a-github-release)
+  - [Signed repository](#signed-repository)
   - [Build from source](#build-from-source)
 - [Install on the router](#install-on-the-router)
 - [What the install changes](#what-the-install-changes)
+  - [Other access points (optional)](#other-access-points-optional)
+  - [Per-device traffic (optional, experimental)](#per-device-traffic-optional-experimental)
+  - [Tailscale tile (optional)](#tailscale-tile-optional)
 - [Switch themes](#switch-themes)
 - [Languages](#languages)
 - [Upgrade, downgrade, uninstall](#upgrade-downgrade-uninstall)
