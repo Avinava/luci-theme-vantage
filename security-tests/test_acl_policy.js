@@ -2357,8 +2357,8 @@ const COLLECTOR_PINS = [
 		'\'-i\', KEY, \'-p\', \'\' + a.port, \'-I\', \'\' + TIMEOUT_S, \'root@\' + to, REPORT ],',
 		's.timer = uloop.timer(TIMEOUT_S * 1000, () => {',
 		'system([ KILL, \'\' + p.pid() ]);',
-		'ticker = uloop.timer(TICK_MS, tick);',
 		'uloop.init();',
+		'ticker = uloop.timer(TICK_MS, tick);',
 		'uloop.run();'
 	] ],
 	[ '\\b(?:lstat|mkdir|readfile|rmdir|unlink|writefile|forget|leases)\\b', [
