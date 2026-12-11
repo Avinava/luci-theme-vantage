@@ -27,6 +27,8 @@ var callReport = rpc.declare({ object: 'vantage.collector', method: 'report', re
 /* the plugin's limits, for the messages */
 var MAX_APS = 16;
 var MAX_ROUTERS = 8;
+/* the pairing status, read by the poll at least this often (tick) */
+var STATUS_MS = 60 * 1000;
 var NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$/;
 var IPV4_RE = /^(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])(\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])){3}$/;
 
@@ -354,8 +356,9 @@ return view.extend({
 				E('div', { 'class': 'vt-pair-grid' }, [ this.renderRouter(), this.renderAp() ])
 			])
 		]);
+		this.statusAt = Date.now();
 		this.paint();
-		poll.add(L.bind(this.refresh, this), 5);
+		poll.add(L.bind(this.tick, this), 5);
 		var self = this;
 		document.addEventListener('visibilitychange', function() {
 			/* shown again: what was skipped, at once (unless LuCI's
@@ -379,12 +382,27 @@ return view.extend({
 	   tab: every report call keeps the collector logging in to each
 	   access point, for nobody */
 	refresh: function() {
+		return this.read(true);
+	},
+
+	/* LuCI's poll: the live report every time, the status once a
+	   STATUS_MS. It changes with this page's own actions (which ask
+	   through refresh, as a return to the tab does) and seldom
+	   otherwise (dropbear stopped, the LAN
+	   renumbered), and each read has the plugin list the router's
+	   services and read its key files */
+	tick: function() {
+		var due = !(Date.now() - this.statusAt < STATUS_MS);
+		return this.read(due);
+	},
+
+	read: function(withStatus) {
 		var self = this;
 		if (document.hidden) { this.skipped = true; return Promise.resolve(); }
 		this.skipped = false;
-		return Promise.all([ L.resolveDefault(callStatus(), null), L.resolveDefault(callReport(), null) ]).then(function(r) {
-			var s = normStatus(r[0]);
-			if (s) self.status = s;
+		return Promise.all([ withStatus ? L.resolveDefault(callStatus(), null) : null, L.resolveDefault(callReport(), null) ]).then(function(r) {
+			var s = withStatus ? normStatus(r[0]) : null;
+			if (s) { self.status = s; self.statusAt = Date.now(); }
 			self.report = isObject(r[1]) ? r[1] : null;
 			self.paint();
 		});
