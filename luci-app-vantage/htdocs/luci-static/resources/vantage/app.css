@@ -767,6 +767,10 @@ html[data-darkmode="true"] .vt-app {
 	min-height: 13.125rem;
 	padding: .25rem 0 .5rem;
 }
+/* in a tile that keeps its height for a while after its content got
+   shorter (doLayout), the room that leaves is under the path: nothing in
+   it moves down and back up */
+.vt-app .vt-held > .vt-path { flex: none; }
 .vt-app .vt-wires { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; overflow: visible; }
 .vt-app .vt-wire { fill: none; stroke: var(--vt-line-2); stroke-width: 1.5; transition: stroke .4s; }
 .vt-app .vt-wire-main { stroke-width: 2.5; }
@@ -1051,7 +1055,8 @@ html[data-darkmode="true"] .vt-app {
 
 /* The paired access points in the full path: a row of their own under
    it (overview.js h.peers; the compact path keeps them as lines among
-   the branches). Side by side, as many as fit at 22rem or more each: the
+   the branches). Side by side, as many as fit at 22rem or more each, and
+   wider where there are fewer (their devices' addresses fit then): the
    few (the access points) take the width and the many (the devices on
    each) the height. An access point's networks and the wired hosts
    behind it are stacked under its card, set in, their wires down its
@@ -1067,9 +1072,11 @@ html[data-darkmode="true"] .vt-app {
 	   tile, the row what its cards need (with more lines to the
 	   internet the path has its rows, and the row comes after them) */
 	.vt-app .vt-path-mesh:not(.vt-path-lines):has(> .vt-peers) { grid-template-rows: 1fr auto; }
-	.vt-app .vt-path-mesh > .vt-peers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr)); gap: 2rem; align-items: start; margin-top: 1.5rem; padding: 0 0 0 1.25rem; }
-	/* over the wire that comes down to the row behind it (the gateway's, on an access point) */
-	.vt-app .vt-path-mesh > .vt-peers > .vt-branches-label { grid-column: 1 / -1; justify-self: start; position: relative; z-index: var(--vt-z-raised); margin: 0 0 0 -1.25rem; padding-right: .375rem; background: var(--vt-surface); }
+	.vt-app .vt-path-mesh > .vt-peers { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 2rem; align-items: start; margin-top: 1.5rem; padding: 2.95rem 0 0 1.25rem; }
+	/* over the wire that comes down to the row behind it (the gateway's, on
+	   an access point); out of the grid, where a label across the row would
+	   keep the columns no card is in */
+	.vt-app .vt-path-mesh > .vt-peers > .vt-branches-label { position: absolute; left: 0; top: 0; z-index: var(--vt-z-raised); margin: 0; padding-right: .375rem; background: var(--vt-surface); }
 	.vt-app .vt-path-mesh > .vt-peers > .vt-branch-peer { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; max-width: 42rem; margin-inline-start: 0; }
 	.vt-app .vt-path-mesh > .vt-peers > .vt-branch-peer > .vt-node.vt-node-peer:first-child { align-self: stretch; width: auto; min-width: 0; max-width: none; }
 	.vt-app .vt-path-mesh > .vt-peers .vt-branch-ssids { padding-left: 1.75rem; }

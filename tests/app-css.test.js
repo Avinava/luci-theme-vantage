@@ -169,14 +169,16 @@ test('paired access points: their row is columns of 22rem or more above the phon
 	assert.ok(cols, 'from where the phone layout (max-width: 43.75rem) ends');
 	assert.match(css, /@container vthero \(max-width: 43\.75rem\)/);
 	assert.ok(cols[1].includes(row[1].sel + ' {' + row[1].body + '}'), 'the columns only there');
-	assert.match(row[1].body, /display: grid; grid-template-columns: repeat\(auto-fill, minmax\(min\(22rem, 100%\), 1fr\)\)/, 'as many as fit, all as wide: one access point alone is no wider');
+	assert.match(row[1].body, /display: grid; grid-template-columns: repeat\(auto-fit, minmax\(min\(22rem, 100%\), 1fr\)\)/, 'as many as fit; fewer take the width, so that their devices\' addresses fit');
 	assert.match(row[1].body, /align-items: start/, 'a short column is not stretched to its neighbour');
 	/* room for the wires: the line a row hangs from is 16 above it and the one under it 8, in a gap of 32; down the left edge at 6 and 14 of 20 */
 	const src = fs.readFileSync(path.join(__dirname, '..', 'luci-app-vantage/htdocs/luci-static/resources/vantage/wires.js'), 'utf8');
 	const num = name => +new RegExp('var ' + name + ' = (\\d+);').exec(src)[1];
 	assert.deepEqual([ num('BUS'), num('OVER'), num('TRUNK') ], [ 16, 8, 6 ]);
 	assert.match(row[1].body, /gap: 2rem;/);
-	assert.match(row[1].body, /padding: 0 0 0 1\.25rem/);
+	assert.match(row[1].body, /padding: 2\.95rem 0 0 1\.25rem/);
+	assert.match(rules.find(r => r.sel === '.vt-app .vt-path-mesh > .vt-peers > .vt-branches-label').body, /position: absolute; left: 0; top: 0/, 'the label is in no column: one across them all would keep the empty ones');
+	assert.match(row[1].body, /position: relative/);
 	assert.ok(num('BUS') < 32 && num('TRUNK') + num('OVER') < 20);
 	/* an access point's column: its card across it, what it leads to under it and set in; no step in for one plugged into another */
 	const peer = rules.find(r => r.sel === '.vt-app .vt-path-mesh > .vt-peers > .vt-branch-peer').body;
@@ -185,6 +187,8 @@ test('paired access points: their row is columns of 22rem or more above the phon
 	assert.match(rules.find(r => r.sel === '.vt-app .vt-path-mesh > .vt-peers .vt-branch-ssids').body, /padding-left: 1\.75rem/);
 	/* the path's own row takes a tall tile's height, not the cards' */
 	assert.match(rules.find(r => r.sel === '.vt-app .vt-path-mesh:not(.vt-path-lines):has(> .vt-peers)').body, /grid-template-rows: 1fr auto/);
+	/* but for the height a tile keeps for a while after its content got shorter (doLayout): that is under the path, or the cards would move down and back up */
+	assert.equal(rules.find(r => r.sel === '.vt-app .vt-held > .vt-path').body.trim(), 'flex: none;');
 	/* the gateway and this device at the top only in the compact path, whose wires still pass below them */
 	assert.ok(!rules.some(r => /\.vt-path-sib\b/.test(r.sel) && !/\.vt-path\.vt-path-compact\.vt-path-sib\b/.test(r.sel)), 'no sibling layout for the full path');
 });

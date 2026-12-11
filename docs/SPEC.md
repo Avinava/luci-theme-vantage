@@ -518,6 +518,8 @@ percent smaller than the text around it so it looks the same size.
   the device for it. "vlan 3" in the filter box finds the wired hosts
   of that VLAN (#232): the one the bridge's table gives a host, which
   its row shows as a tag; a bridge without VLAN filtering keeps none.
+  Beside those it finds what has "vlan 3" in its name or its network's,
+  not every row with a "vlan" and a 3 in it.
   One more quick
   filter, Offline, lists the devices the administrator has named (the
   aliases) that are in neither list now, and shows only while there is
@@ -633,7 +635,9 @@ percent smaller than the text around it so it looks the same size.
   The tile is three rows tall, however many devices there are to rank;
   where the layout stretched it, it lists further ones, ten in all at
   most, as far as whole rows fit (#230). They add nothing to its height,
-  so they move no tile and it can shrink again.
+  so they move no tile and it can shrink again. A poll's rebuild gives
+  the focus back to the row of the device that had it, wherever it
+  ranks now.
   Every row reads the same way round: a port counts like a radio, so
   what this device sent is the device's download. A wired host's row
   opens its details. The tile exists without Wi-Fi too, which gives a
@@ -1719,10 +1723,11 @@ SSID and band and one for its wired hosts stacked under it, the hosts at
 each node, and their clients in the Clients list with a filter per
 access point. The full path puts the cards side by side in a row of
 their own under this device's own branches (as many as fit at 22rem
-or more each, the same width with one alone; more go on to a next row),
-so that the few access points take the width and their many clients
-the height; the cards hang from a line from this device (on an access
-point, from the gateway), and a later row's wires come down the row's
+or more each, where there are fewer up to 42rem; more go on to a next
+row), so that the few access points take the width and their many
+clients the height; the cards hang from a line from this device (on an
+access point, from the gateway, but for one heard on a port of this
+device's own, below), and a later row's wires come down the row's
 left edge. On a phone they are stacked under this device and set in,
 and the compact path keeps them as lines among the branches. An access
 point's card has its pairing name, then its address and counts (or why

@@ -14,7 +14,9 @@ packages are listed at
   with its networks and their clients under its card, instead of one
   under another in the right-hand column; with more than one, the path
   is shorter. One plugged into another comes right after it, wired from
-  it. On a phone and in the compact path they stay as they were.
+  it. On a phone and in the compact path they stay as they were. Where
+  the cards are narrow, as with three or more in a row, their clients'
+  addresses are left out; the clients' details have them.
 - **Network path: a shorter card for an access point** (#233, #228,
   [@Avinava](https://github.com/Avinava)). It has its name, its address
   and client counts in one line, and its rate; its uptime moved to the
@@ -25,7 +27,8 @@ packages are listed at
   [@hrw](https://github.com/hrw)). Where the layout makes the tile
   taller than its three rows, beside a tall one for instance, the rest
   of it was empty. It now lists as many devices as fit there, up to
-  ten; the tile and the page keep their size.
+  ten; the tile and the page keep their size. A row reached with the
+  keyboard keeps the focus when the tile refreshes.
 - **Clients list: filter by VLAN** (#232,
   [@ok8688](https://github.com/ok8688)). Typing "vlan 3" in the filter
   lists the wired devices tagged VLAN 3.

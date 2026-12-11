@@ -215,6 +215,12 @@ test('wired hosts: the path counts those downstream only; filters, search and so
 	hosts[1].vlan = 3; hosts[2].vlan = 30;
 	assert.deepEqual([ 'vlan 3', 'VLAN3', 'vlan 30', 'vlan 4', 'vlan' ].map(found), [ [ '02' ], [ '02' ], [ '03' ], [], [] ]);
 	assert.deepEqual(found('lan'), before);
+	/* networks called after their VLANs: not every host on one of them with a 3 in it (its address, "lan3"); a name that says it is found */
+	const called = hosts.map(h => h.network), named = hosts[0].name;
+	hosts[1].network = 'vlan3'; hosts[2].network = 'vlan30'; hosts[3].network = 'vlan10'; hosts[0].name = 'vlan 3 switch';
+	assert.deepEqual([ 'vlan 3', 'vlan3', 'vlan 30', 'vlan 10' ].map(found), [ [ '01', '02' ], [ '01', '02' ], [ '03' ], [ hosts[3].mac.slice(-2) ] ]);
+	hosts.forEach((h, i) => { h.network = called[i]; });
+	hosts[0].name = named;
 	hosts[1].vlan = hosts[2].vlan = null;
 	/* a named port (config port): its chip goes by the name, and the name finds its hosts */
 	self.portNames = load('vantage.names').portMap([ { '.type': 'port', device: 'lan1', name: 'Upstairs access point' } ]);
@@ -2631,6 +2637,28 @@ test('details drawer: Tab and Shift+Tab go round its controls, come back from th
 	assert.equal(global.document.activeElement, opener);
 	assert.deepEqual(tab(false, behind), [ false, behind ]);
 
+	/* Top talkers builds its rows anew at every poll: the device's row that had the focus has
+	   it again, wherever it ranks now; a device no longer ranked leaves it to no other */
+	{
+		const at = () => (global.document.activeElement || { getAttribute: () => null }).getAttribute('data-mac');
+		const A = '00:00:5e:00:53:a1', B = '00:00:5e:00:53:a2';
+		const talker = mac => ({ mac, name: mac, wired: false, total: 4000, share: 0.5, down: 3000, up: 1000 });
+		self.m = { clients: [], wiredHosts: [] };
+		self.el.talkers = new FNode('div');
+		self.tiles = { talk: self.el.talkers };
+		const paint = list => { self.st = { talkers: list.map(talker) }; self.paintTalkers(); };
+		paint([ A, B ]);
+		self.el.talkers.children[1].focus();
+		paint([ B, A ]);
+		assert.deepEqual([ at(), global.document.activeElement === self.el.talkers.children[0] ], [ B, true ], 'the same device, now first');
+		const had = global.document.activeElement;
+		paint([ A ]);
+		assert.equal(global.document.activeElement, had, 'gone from the list: not given to another row');
+		global.document.activeElement = opener;
+		paint([ A, B ]);
+		assert.equal(global.document.activeElement, opener, 'a focus elsewhere stays there');
+	}
+
 	/* Top talkers builds its rows anew at every poll: the row that opened the drawer is
 	   gone by the time it closes, and the one that stands for the same client now gets the focus */
 	const A = '00:00:5e:00:53:a1', B = '00:00:5e:00:53:a2';
@@ -2980,6 +3008,7 @@ test('paired access points: the row\'s cards hang from a line above it where it 
 	/* on a router: from this device. Two columns, so the third card is in a second row */
 	const router = m(), sib = m();
 	sib.uplink = Object.assign({}, sib.uplink, { isWan: false });
+	sib.accessPoints.forEach(a => { a.port = null; });
 	const gw = box(0, 80, 150, 60), ap = box(300, 60, 200, 100), row = box(0, 360, 1300, 640);
 	const two = [ box(20, 400, 398, 130), box(450, 400, 398, 130), box(20, 900, 398, 96) ];
 	const r = draw(router, { gw, ap, row, cards: two });
@@ -2994,6 +3023,13 @@ test('paired access points: the row\'s cards hang from a line above it where it 
 	assert.equal(s.d(AP_ID), wires.row(gw, two, 0, [ -1, 0, -1 ], 0).d);
 	assert.match(s.d(AP_ID), /^M75\.0 140\.0L/);
 	assert.equal(s.d(DEN_ID), wires.curve(two[0], two[1]).d);
+	/* but one on a port of its own ("via lan1") is wired from there; so are a router's while its line to the internet is down */
+	const own = m();
+	own.uplink = sib.uplink;
+	const o = draw(own, { gw, ap, row, cards: two });
+	assert.equal(own.accessPoints.filter(a => a.id === AP_ID)[0].port, 'lan1');
+	assert.equal(o.d(AP_ID), r.d(AP_ID));
+	assert.equal(o.d(LOFT_ID), wires.row(gw, two, 2, [ -1, 0, -1 ], 0).d, 'not reporting: heard nowhere');
 	/* a phone: this device at the left edge, the cards under it and set in; wired as the branches, each from the node it hangs on */
 	const dev = box(0, 200, 220, 90), stacked = [ box(34, 700, 200, 120), box(62, 1200, 200, 120), box(34, 1500, 200, 90) ];
 	const p = draw(router, { gw: box(0, 60, 220, 60), ap: dev, row: box(0, 660, 374, 1000), cards: stacked });
@@ -3058,6 +3094,7 @@ test('paired access points: one not reporting is dimmed with its state, without 
 test('paired access points: on an access point their wires come from the gateway, an elbow only where it passes below this device', () => withFakeDom(() => {
 	const m = apModel({ aps: [ hall() ] });
 	m.uplink = Object.assign({}, m.uplink, { isWan: false });
+	m.accessPoints.forEach(a => { a.port = null; });
 	const self = hero(m);
 	assert.match(self.el.path.getAttribute('class'), /vt-path-sib/);
 	const w = self.wireList().filter(x => x.elbow)[0];

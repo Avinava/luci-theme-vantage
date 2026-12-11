@@ -2980,6 +2980,7 @@ return view.extend({
 		items.forEach(function(it) {
 			var r = p.rects[it.id], t = tiles[it.id];
 			if (r.h > it.nat + 0.5) t.style.minHeight = r.h.toFixed(1) + 'px';
+			t.classList.toggle('vt-held', it.h > it.nat + 0.5);
 			t.style.setProperty('--y', r.top.toFixed(1) + 'px');
 		});
 		grid.style.height = p.height.toFixed(1) + 'px';
@@ -4563,7 +4564,8 @@ return view.extend({
 			/* one plugged into another paired one: from that one, down its
 			   left side as its own SSIDs' wires go when stacked. On an
 			   access point the other paired ones are its siblings: wired
-			   from the gateway (drawWires falls back to this device).
+			   from the gateway (drawWires falls back to this device), but
+			   for one on a port of this device, as its card says (apVia).
 			   `card` and `under`: its card's place among the access
 			   points' and that of the one it is plugged into (none: -1),
 			   for their row (drawWires, wires.row) */
@@ -4572,7 +4574,7 @@ return view.extend({
 				w.card = at[b.apId];
 				w.under = peer[b.under] ? at[b.under] : -1;
 				if (peer[b.under]) w.from = peer[b.under];
-				else if (!(self.m && self.m.uplink && self.m.uplink.isWan)) { w.from = h.gw; w.elbow = true; w.alt = h.ap; }
+				else if (!(self.m && self.m.uplink && self.m.uplink.isWan) && !self.aps().some(function(a) { return a.id === b.apId && a.port; })) { w.from = h.gw; w.elbow = true; w.alt = h.ap; }
 			}
 			out.push(w);
 			b.ssids.forEach(function(sn) { out.push({ key: 's:' + b.id + ':' + sn.id, from: b.el, to: sn.el, active: sn.active, speed: 1 }); });
@@ -5413,10 +5415,10 @@ return view.extend({
 			hay = [ c.name, c.macLabel, c.mac, c.ssid, c.bandLabel, c.gen, c.vendor, c.wps, c.nameSourceLabel ].concat(this.apWords(c));
 		}
 		if (!q) return true;
-		/* "vlan 3", as a wired host's row says it: that VLAN's, not every row with a 3 in it */
-		var vlan = /^vlan ?(\d+)$/.exec(q);
-		if (vlan && c.vlan === +vlan[1]) return true;
 		hay = hay.concat(c.ips || []).join(' ').toLowerCase();
+		/* "vlan 3", as a wired host's row says it: that VLAN's, and what is called that; not every row with a "vlan" and a 3 in it */
+		var vlan = /^vlan ?(\d+)$/.exec(q);
+		if (vlan) return c.vlan === +vlan[1] || (hay.match(/vlan ?\d+/g) || []).some(function(w) { return +w.slice(4) === +vlan[1]; });
 		return q.split(/\s+/).every(function(w) { return hay.indexOf(w) >= 0; });
 	},
 
@@ -5868,7 +5870,7 @@ return view.extend({
 			var at = c.ap || (x.wired && self.theirs(c)) || null;
 			var fill = E('span', { 'class': 'vt-talk-fill' });
 			setW(fill, x.share * 100);
-			/* built anew by every poll: data-mac says whose row it is (closeDrawer) */
+			/* built anew by every poll: data-mac says whose row it is (closeDrawer, and the focus below) */
 			return E('button', { 'type': 'button', 'class': 'vt-talk-row', 'data-mac': x.mac, 'click': function() { self.openDrawer('client', x.mac); } }, [
 				E('span', { 'class': 'vt-talk-rank vt-tn' }, [ String(i + 1) ]),
 				avatar(c, true),
@@ -5882,8 +5884,11 @@ return view.extend({
 			]);
 		});
 		this.moreTalkers = rows.slice(TALKERS);
+		/* a device's row that has the focus keeps it, as in the details (paintDrawer) */
+		var at = document.activeElement, mac = at && this.el.talkers.contains(at) ? at.getAttribute('data-mac') : null;
 		dom.content(this.el.talkers, rows.slice(0, TALKERS).concat(slots, this.moreTalkers.length ? E('div', { 'class': 'vt-talk-more' }, this.moreTalkers) : []));
 		this.fitTalkers();
+		if (mac) rows.forEach(function(r) { if (r.getAttribute('data-mac') === mac) r.focus({ preventScroll: true }); });
 	},
 
 	/* of the rows after the first TALKERS, those that end inside the

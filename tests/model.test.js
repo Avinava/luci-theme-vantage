@@ -1997,8 +1997,12 @@ test('build: an access point\'s port is the one of this device it is heard on; n
 	/* every line down: the network the uplink falls back to is no line, and the port stays */
 	const down = c => router(c, { ifaces: router(null).ifaces.map(i => i.interface === 'wan' ? { interface: 'wan', up: false } : i) });
 	assert.deepEqual(ports([ hall() ], down), [ [ 'ap-hall', 'lan1' ] ]);
-	/* an access point whose gateway has no known MAC: any host of that bridge may be upstream */
+	/* an access point whose gateway has no known MAC: any host of that bridge may be upstream, whichever of its ports it is on */
 	assert.deepEqual(ports([ hall() ], c => apDevice(c, { hints: {} })), [ [ 'ap-hall', null ] ]);
+	const two = apDevice(null), twoPorts = { devs: { ...two.devs, 'br-lan': { ...two.devs['br-lan'], 'bridge-members': [ 'lan1', 'lan2', 'phy0-ap0' ] }, lan2: { ...two.devs.lan1 } },
+		fdb: two.fdb.map(h => h.mac === HALL_MAC ? { ...h, port: 'lan2' } : h) };
+	assert.deepEqual(ports([ hall() ], c => apDevice(c, twoPorts)), [ [ 'ap-hall', 'lan2' ] ], 'its gateway is known: on the other port');
+	assert.deepEqual(ports([ hall() ], c => apDevice(c, { ...twoPorts, hints: {} })), [ [ 'ap-hall', null ] ]);
 	/* on an access point, one heard through the uplink port is upstream, not on a port of its own */
 	assert.deepEqual(ports([ hall() ], c => apDevice(c)), [ [ 'ap-hall', null ] ]);
 });
