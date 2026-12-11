@@ -4346,7 +4346,8 @@ return view.extend({
 			setTitle(sn.el, _('Show the devices on %s').format(sn.port) + (r ? '\n' + _('Port total: %s').format('↓ ' + fmt.bits(r.tx) + ' · ↑ ' + fmt.bits(r.rx)) : '') +
 				(sw ? '\n' + switchNote(sw) : ''));
 			txt(sn.name, one ? label + ' · ' + oneName : label);
-			txt(sn.count, one ? (one.speed ? fmt.phyRate(one.speed.mbps * 1000) : fmt.DASH) : _('%d devices').format(on.length));
+			/* under the user's name for it, the port itself leads its data line */
+			txt(sn.count, one ? (one.speed ? fmt.phyRate(one.speed.mbps * 1000) : fmt.DASH) : (named ? sn.port + ' · ' : '') + _('%d devices').format(on.length));
 			if (sn.rate) txt(sn.rate, r ? fmt.rates(r.tx, r.rx) : fmt.DASH);
 			sn.active = !!(r && r.rx + r.tx > 50e3);
 			if (sn.dn) this.paintLine(sn, r || null);
