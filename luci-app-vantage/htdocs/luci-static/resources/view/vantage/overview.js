@@ -2882,7 +2882,8 @@ return view.extend({
 		this.applyFold(key);
 		if (this.held) delete this.held[key];
 		if (key === 'hero' && !this.wireRo) this.scheduleWires();
-		if (key === 'chart') this.paintChart();
+		/* its axis was fitted while folded, when its labels had no width */
+		if (key === 'chart') { this.paintChart(); this.fitAxis(); }
 	},
 
 	/* ----------------------------------------------------------- layout */
@@ -3014,8 +3015,9 @@ return view.extend({
 			if (Math.abs(d) > 0.5) sc.scrollTop += d;
 		}
 		grid.classList.remove('vt-grid-wait');
-		this.fitTalkers();
+		/* measured before fitTalkers writes */
 		this.fitAxis();
+		this.fitTalkers();
 		if (this.editing) this.paintEdit();
 	},
 
