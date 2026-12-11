@@ -1031,8 +1031,8 @@ percent smaller than the text around it so it looks the same size.
   tooltip says names it already (an access point that is not reporting:
   its name, then why). Left out: the client rows and "+n more", a dot
   per client, a radio's generation, a network's protocol, an access
-  point's address and uptime (in its tooltip, with its stations and
-  wired hosts counted apart). The lines are stacked at every width, a
+  point's address, port and uptime (in its tooltip, with its stations
+  and wired hosts counted apart). The lines are stacked at every width, a
   radio, the Wired node or an access point above what it leads to, and
   share their columns (subgrid), each as wide as its widest text; a line
   without a count (a radio, a network, an access point not reporting)
@@ -1941,6 +1941,14 @@ dashboard package itself stays read-only.
   traffic in that port's counters: it is `mixed`, gets no rate from the
   port, and says so as a shared port does; the rate its access point
   counts for it stands. An
+  access point that is not under another says in its card which port of
+  this device it is heard on, by the user's name for that port where
+  there is one ("via Office switch · lan1"; on the compact path in its
+  tooltip). It says the wire, not what the access point is plugged into:
+  a switch or another device may be between. None for one not
+  reporting, one heard on no wired port (linked over Wi-Fi), one heard
+  through a port a line to the internet leaves by, or, while the
+  gateway's MAC is unknown, one on the uplink's bridge. An
   access point plugged into another paired one comes right after it,
   its wire from that one, the port in its tooltip: in the row beside it
   (between their facing edges), or first in the next row (down that
