@@ -637,8 +637,10 @@ html[data-darkmode="true"] .vt-app {
 }
 .vt-app .vt-live-paused .vt-live-beat { --vt-beat-c: var(--vt-text-3); }
 .vt-app .vt-live-err .vt-live-beat { --vt-beat-c: var(--vt-warn); }
-.vt-app .vt-live-ok .vt-live-beat::after { animation: vt-beat-soft 5s steps(100, jump-end) infinite; }
-.vt-app .vt-live-err .vt-live-beat::after { animation: vt-beat 2s steps(40, jump-end) infinite; }
+/* CSS steps() applies per keyframe segment: vt-beat moves from 0% to 70%
+   and rests through 100%, so 70 and 28 steps keep 50 ms (20 Hz) per step */
+.vt-app .vt-live-ok .vt-live-beat::after { animation: vt-beat-soft 5s steps(70, jump-end) infinite; }
+.vt-app .vt-live-err .vt-live-beat::after { animation: vt-beat 2s steps(28, jump-end) infinite; }
 .vt-app.vt-still .vt-live-beat::after { animation: none; }
 /* the client drawer's "Don't warn about its signal" (#110) */
 .vt-app .vt-quiet { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 var(--vt-sp-3); font-size: var(--vt-fs-sm); color: var(--vt-text-2); }
