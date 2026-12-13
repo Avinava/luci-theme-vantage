@@ -56,7 +56,11 @@ to build packages, podman.
    and dashboard through a self-contained synthetic LuCI harness
    (`dev/e2e/harness.js`, documentation addresses only) and runs layout,
    viewport and interaction checks in Playwright (or local Chromium) without
-   needing a recording or rootfs.
+   needing a recording or rootfs. The same harness serves a **component
+   gallery** at `/?page=kit` (`dev/e2e/gallery.js`): the shared components,
+   drawn by the real modules with documentation values, in one colour mode
+   (`&mode=light` or `dark`) and Text size (`&text=150`). Put a new component
+   there first, then on a page.
 
 The dashboard must also work under Bootstrap: run the replay without
 `--theme-dir` to check.

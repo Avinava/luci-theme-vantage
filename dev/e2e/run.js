@@ -270,6 +270,29 @@ async function runSuite(driver, baseUrl) {
 		console.log(`  ✔ [${driver.name}] ${name} (${Date.now() - t0}ms)`);
 	}
 
+	/* the component gallery (/?page=kit): every section is drawn by the real modules, in both colour modes,
+	   at a phone width and a desktop one, without errors and without a horizontal scroll */
+	await run('component gallery: every section draws in light and dark at 320 and 1280 px, no errors, no overflow', async () => {
+		for (const mode of [ 'light', 'dark' ]) for (const width of [ 320, 1280 ]) {
+			const page = await driver.newPage({ viewport: { width, height: 900 } });
+			try {
+				await page.goto(baseUrl + '/?page=kit&mode=' + mode);
+				const seen = await page.evaluate(async () => {
+					const n = await window.__galleryReady;
+					await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+					return {
+						n, dark: document.documentElement.getAttribute('data-darkmode'),
+						overflow: document.documentElement.scrollWidth - window.innerWidth,
+						empty: window.__gallery.filter(s => { const r = s.root.getBoundingClientRect(); return !(r.width > 0 && r.height > 0); }).map(s => s.id),
+						wide: Array.from(document.querySelectorAll('.gal *')).filter(e => e.getBoundingClientRect().right > window.innerWidth + 1).slice(0, 6).map(e => e.tagName.toLowerCase() + '.' + String(e.getAttribute('class') || '').split(' ')[0])
+					};
+				});
+				assert.deepEqual(seen, { n: 7, dark: mode === 'dark' ? 'true' : 'false', overflow: 0, empty: [], wide: [] }, mode + ' ' + width);
+				assert.deepEqual([ page.pageErrors, page.consoleErrors ], [ [], [] ], mode + ' ' + width);
+			} finally { await page.close(); }
+		}
+	});
+
 	await run('desktop 1440x900: zero errors, keyed Clients DOM & selection survive live polls, axis untouched, talkers focus kept', async () => {
 		const page = await driver.newPage({ viewport: { width: 1440, height: 900 } });
 		try {

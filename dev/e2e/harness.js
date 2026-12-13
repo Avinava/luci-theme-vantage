@@ -373,12 +373,17 @@ function pageHtml(query) {
 	const text = query.get('text') || '100';
 	const scenario = query.get('scenario') || 'router';
 	const upnpHold = query.get('upnp_hold') || '';
+	/* ?page=kit: the component gallery (gallery.js) in place of the dashboard; ?mode=light|dark picks the
+	   colour mode the theme's own script would (data-darkmode), none leaving the default light */
+	const kit = query.get('page') === 'kit';
+	const mode = query.get('mode');
+	const darkAttr = mode === 'dark' || mode === 'light' ? ` data-darkmode="${mode === 'dark' ? 'true' : 'false'}"` : '';
 	const themeHead = theme === 'vantage'
 		? `<link rel="stylesheet" href="/luci-static/vantage/vantage.css">\n<script src="/luci-static/vantage/text.js"></script>`
 		: `<style>body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; background: #fff; color: #222; }</style>`;
 
 	return `<!DOCTYPE html>
-<html lang="en" data-vt-theme="dark" data-vt-backdrop="none" data-vt-text="${text}">
+<html lang="en" data-vt-theme="dark" data-vt-backdrop="none" data-vt-text="${text}"${darkAttr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -552,6 +557,8 @@ ${themeHead}
 		}
 	};
 
+	if (${JSON.stringify(kit)}) return;
+
 	window.__vantageReady = window.L.require('view.vantage.overview').then(function(view) {
 		window.__vantageView = view;
 		return Promise.resolve(view.load()).then(function(data) {
@@ -567,7 +574,7 @@ ${themeHead}
 		});
 	});
 })();
-</script>
+</script>${kit ? '\n<script src="/gallery.js"></script>' : ''}
 </body>
 </html>`;
 }
@@ -587,6 +594,11 @@ function createServer() {
 		if (url.pathname === '/' || url.pathname === '/cgi-bin/luci/admin/dashboard') {
 			res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
 			res.end(pageHtml(url.searchParams));
+			return;
+		}
+		if (url.pathname === '/gallery.js') {
+			res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
+			fs.createReadStream(path.join(__dirname, 'gallery.js')).on('error', () => res.end()).pipe(res);
 			return;
 		}
 		if (url.pathname === '/upnp-release' && req.method === 'POST') {
