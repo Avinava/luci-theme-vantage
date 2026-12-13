@@ -293,6 +293,33 @@ async function runSuite(driver, baseUrl) {
 		}
 	});
 
+	/* what a person would trip on, per component as drawn: text below its contrast minimum, text spilling out
+	   of its box, a control under the size minimum. Asserted where the dashboard is clean today; 320 px at
+	   Text size 150 is not (a detail card's value spills), and joins when that is fixed. */
+	await run('component gallery audit: contrast, text spill and control size are clean in light and dark, desktop and phone', async () => {
+		for (const mode of [ 'light', 'dark' ]) for (const width of [ 1280, 390 ]) {
+			const page = await driver.newPage({ viewport: { width, height: 900 } });
+			try {
+				await page.goto(baseUrl + '/?page=kit&mode=' + mode);
+				const found = await page.evaluate(async () => { await window.__galleryReady; return window.__galleryAudit(); });
+				assert.deepEqual(found, [], mode + ' ' + width);
+				/* the audit can fail: grey on white, a box too narrow for its text, a 10 px button */
+				const probe = await page.evaluate(() => {
+					const sec = document.querySelector('.gal-sec');
+					const add = (tag, css, text) => { const el = document.createElement(tag); el.style.cssText = css; el.textContent = text; sec.appendChild(el); return el; };
+					const bg = getComputedStyle(sec).backgroundColor;
+					const low = add('p', 'margin:0;color:' + bg, 'unreadable');
+					const narrow = add('div', 'width:2rem;white-space:nowrap', 'overflowing text');
+					const tiny = add('button', 'width:10px;height:10px;padding:0', '');
+					const kinds = window.__galleryAudit().map(f => f.kind).sort();
+					low.remove(); narrow.remove(); tiny.remove();
+					return kinds;
+				});
+				assert.deepEqual(probe, [ 'contrast', 'spill', 'target' ], 'the audit sees a planted fault, ' + mode + ' ' + width);
+			} finally { await page.close(); }
+		}
+	});
+
 	await run('desktop 1440x900: zero errors, keyed Clients DOM & selection survive live polls, axis untouched, talkers focus kept', async () => {
 		const page = await driver.newPage({ viewport: { width: 1440, height: 900 } });
 		try {

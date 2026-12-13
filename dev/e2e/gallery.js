@@ -102,4 +102,71 @@
 		window.__gallery = list;
 		return list.length;
 	});
+
+	/* ------------------------------------------------------------ audit */
+	/* window.__galleryAudit() looks at every component as drawn, in the mode and width the page was
+	   loaded in, and lists what a person would trip on: text below its contrast minimum, text that
+	   spills out of its box, a control smaller than the touch minimum. [] is clean. */
+	var canvas = document.createElement('canvas'); canvas.width = canvas.height = 1;
+	var g2d = canvas.getContext('2d', { willReadFrequently: true });
+	var rgbaOf = {};
+	/* any CSS colour (color-mix, oklab, rgb) as [r, g, b, a], by painting a pixel */
+	function rgba(css) {
+		if (rgbaOf[css]) return rgbaOf[css];
+		g2d.clearRect(0, 0, 1, 1);
+		g2d.fillStyle = '#000'; g2d.fillStyle = css;
+		g2d.fillRect(0, 0, 1, 1);
+		var d = g2d.getImageData(0, 0, 1, 1).data;
+		/* getImageData is straight (not premultiplied), 8 bits per channel */
+		return (rgbaOf[css] = [ d[0], d[1], d[2], d[3] / 255 ]);
+	}
+	function over(top, bottom) {
+		var a = top[3] + bottom[3] * (1 - top[3]);
+		return a ? [ 0, 1, 2 ].map(function(i) { return (top[i] * top[3] + bottom[i] * bottom[3] * (1 - top[3])) / a; }).concat([ a ]) : [ 0, 0, 0, 0 ];
+	}
+	function backdrop(el) {
+		var layers = [];
+		for (var n = el; n && n.nodeType === 1; n = n.parentElement) layers.push(rgba(getComputedStyle(n).backgroundColor));
+		var out = [ 255, 255, 255, 1 ];
+		for (var i = layers.length - 1; i >= 0; i--) out = over(layers[i], out);
+		return out;
+	}
+	function lum(c) {
+		var v = [ 0, 1, 2 ].map(function(i) { var s = c[i] / 255; return s <= .03928 ? s / 12.92 : Math.pow((s + .055) / 1.055, 2.4); });
+		return .2126 * v[0] + .7152 * v[1] + .0722 * v[2];
+	}
+	function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+	function label(el) {
+		var cls = String(el.getAttribute('class') || '').split(' ')[0];
+		return el.tagName.toLowerCase() + (cls ? '.' + cls : '');
+	}
+
+	window.__galleryAudit = function() {
+		var found = [];
+		var scope = document.querySelector('.gal');
+		Array.prototype.forEach.call(scope.querySelectorAll('*'), function(el) {
+			if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') return;
+			var cs = getComputedStyle(el), rect = el.getBoundingClientRect();
+			if (rect.width === 0 || rect.height === 0 || cs.visibility === 'hidden') return;
+			/* text it draws itself */
+			var own = Array.prototype.filter.call(el.childNodes, function(n) { return n.nodeType === 3 && n.nodeValue.trim(); });
+			if (own.length && !el.closest('[disabled]') && !el.closest('.gal-sec > h2')) {
+				var fg = rgba(cs.color), bg = backdrop(el);
+				var size = parseFloat(cs.fontSize), bold = parseInt(cs.fontWeight, 10) >= 700;
+				var large = size >= 24 || (size >= 18.66 && bold);
+				var onBg = over(fg, [ bg[0], bg[1], bg[2], 1 ]);
+				var r = ratio(onBg, bg);
+				if (r < (large ? 3 : 4.5)) found.push({ kind: 'contrast', el: label(el), text: own[0].nodeValue.trim().slice(0, 24), ratio: +r.toFixed(2) });
+				/* text spilling out of its box (an ellipsis or a clip is the component's own choice) */
+				if (cs.overflowX === 'visible' && el.scrollWidth > el.clientWidth + 1 && cs.display !== 'inline')
+					found.push({ kind: 'spill', el: label(el), text: own[0].nodeValue.trim().slice(0, 24), over: el.scrollWidth - el.clientWidth });
+			}
+			/* a control the finger or pointer has to find */
+			if (el.matches('button, a[href], select, input:not([type=hidden]), [tabindex="0"]') && !el.disabled) {
+				var min = matchMedia('(pointer: coarse)').matches ? 44 : 24;
+				if (rect.width < min - .5 || rect.height < min - .5) found.push({ kind: 'target', el: label(el), size: Math.round(rect.width) + 'x' + Math.round(rect.height), min: min });
+			}
+		});
+		return found;
+	};
 })();

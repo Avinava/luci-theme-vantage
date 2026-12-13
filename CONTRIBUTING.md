@@ -60,7 +60,9 @@ to build packages, podman.
    gallery** at `/?page=kit` (`dev/e2e/gallery.js`): the shared components,
    drawn by the real modules with documentation values, in one colour mode
    (`&mode=light` or `dark`) and Text size (`&text=150`). Put a new component
-   there first, then on a page.
+   there first, then on a page. `window.__galleryAudit()` lists what a person
+   would trip on there: text below its contrast minimum, text spilling out of
+   its box, a control under the size minimum; `run.js` asserts it is empty.
 
 The dashboard must also work under Bootstrap: run the replay without
 `--theme-dir` to check.
