@@ -229,6 +229,15 @@ test('Ports tile: a note wraps between its label and its counts', () => {
 	assert.ok(note && /display:\s*flex/.test(note.body) && /flex-wrap:\s*wrap/.test(note.body));
 });
 
+/* forced colours drop box-shadow and keep one border colour: these fields' focus is a border and a ring, so it shows nothing */
+test('forced colours: the fields that show their focus as a border and a ring keep an outline', () => {
+	const block = /@media \(forced-colors: active\)\s*\{([\s\S]*?\n)\}/.exec(css);
+	assert.ok(block, 'a forced-colors block');
+	for (const sel of [ '.vt-app .vt-filter:focus-within', '.vt-app .vt-select:focus', '.vt-app .vt-rename .vt-rename-input:focus' ])
+		assert.ok(block[1].includes(sel), sel);
+	assert.match(block[1], /outline:\s*\.125rem solid CanvasText/);
+});
+
 test('clients: a network\'s heading (#178) is no sticky column header, and spans the cards of the narrow layout', () => {
 	const head = rules.find(r => r.sel === '.vt-app .vt-ctable tr.vt-group th');
 	assert.match(head.body, /position:\s*static/, 'the column headers\' sticky top is theirs');
