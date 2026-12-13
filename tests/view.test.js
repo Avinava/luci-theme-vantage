@@ -1243,6 +1243,80 @@ test('live pill: under the Vantage theme only when not live; under another theme
 	}
 });
 
+/* a dot animating out of sight is still ticked on the page's thread (the browser stops drawing it, not
+   calculating it): the dots stand still while the network path is scrolled out of view */
+test('flow dots: they stand still while the path is out of view, and the motion switch still rules', () => {
+	const saved = { IntersectionObserver: global.IntersectionObserver };
+	const anim = () => ({ state: 'running', play() { this.state = 'running'; }, pause() { this.state = 'paused'; } });
+	const watchers = [];
+	global.IntersectionObserver = class { constructor(cb) { this.cb = cb; watchers.push(this); } observe(el) { this.el = el; } disconnect() {} };
+	try {
+		const self = Object.create(view);
+		const state = () => self.wireMap.a.anims.map(a => a.state);
+		self.motionOn = true;
+		self.el = { path: { id: 'path' }, root: { classList: { toggle() {} } } };
+		self.wireMap = { a: { anims: [ anim(), anim() ], steps: [], speed: 1 } };
+		self.clock = { raf: 0, timer: 0, last: 0 };
+		self.watchPath();
+		assert.equal(watchers.length, 1);
+		assert.equal(watchers[0].el, self.el.path, 'it watches the path');
+		watchers[0].cb([ { isIntersecting: false } ]);
+		assert.deepEqual(state(), [ 'paused', 'paused' ], 'scrolled away');
+		watchers[0].cb([ { isIntersecting: true } ]);
+		assert.deepEqual(state(), [ 'running', 'running' ], 'seen again: from where they stood');
+		/* the motion switch (paused page, another window's focus, Low-power router) still rules, in view or not */
+		watchers[0].cb([ { isIntersecting: false } ]);
+		self.setMotion(false);
+		self.setMotion(true);
+		assert.deepEqual(state(), [ 'paused', 'paused' ], 'motion on, still out of view: they stay put');
+		watchers[0].cb([ { isIntersecting: true } ]);
+		self.setMotion(false);
+		assert.deepEqual(state(), [ 'paused', 'paused' ], 'in view, motion off');
+		watchers[0].cb([ { isIntersecting: true } ]);
+		assert.deepEqual(state(), [ 'paused', 'paused' ], 'coming into view does not start what the motion switch stopped');
+		/* the last of several entries for the path is its state */
+		self.setMotion(true);
+		watchers[0].cb([ { isIntersecting: true }, { isIntersecting: false } ]);
+		assert.deepEqual(state(), [ 'paused', 'paused' ]);
+		/* a browser without the observer: the dots as they were */
+		global.IntersectionObserver = undefined;
+		const old = Object.create(view);
+		old.el = { path: {} };
+		old.watchPath();
+		assert.equal(old.pathIo, undefined);
+	} finally {
+		if (saved.IntersectionObserver === undefined) delete global.IntersectionObserver; else global.IntersectionObserver = saved.IntersectionObserver;
+	}
+});
+
+test('flow dots: dots built while the path is out of view start paused', () => {
+	const saved = { E: global.E };
+	const made = [];
+	const anim = () => { const a = { state: 'running', playbackRate: 1, currentTime: 0, cancel() {}, pause() { this.state = 'paused'; }, play() { this.state = 'running'; } }; made.push(a); return a; };
+	global.E = (tag, attrs) => ({ tag, attrs, animate: anim });
+	try {
+		const self = Object.create(view);
+		self.motionOn = true;
+		self.kickMotion = () => {};
+		const wire = () => ({ d: 'M0', len: 160, samples: [ [ 0, 0, 0 ], [ 80, 0, 0 ], [ 160, 0, 0 ] ], dots: [], anims: [], steps: [],
+			fw: { appendChild() {}, animate() {} } });
+		self.pathSeen = false;
+		self.buildDots(wire(), 1);
+		assert.ok(made.length > 1, 'dots made');
+		assert.ok(made.every(a => a.state === 'paused'), 'out of view: paused');
+		made.length = 0;
+		self.pathSeen = true;
+		self.buildDots(wire(), 1);
+		assert.ok(made.length > 1 && made.every(a => a.state === 'running'), 'in view: running');
+		made.length = 0;
+		self.pathSeen = undefined;
+		self.buildDots(wire(), 1);
+		assert.ok(made.every(a => a.state === 'running'), 'before the observer has said: in view');
+	} finally {
+		if (saved.E === undefined) delete global.E; else global.E = saved.E;
+	}
+});
+
 /* a dot is a native animation like the pulses, stepped in the browser: about every 50 ms of wall time at its
    wire's speed, so it neither draws sixty frames a second nor wants a script to move it */
 test('flow dots: native animations, a step every 50 ms of wall time at any speed, also after the wire changes speed', () => {
@@ -7173,3 +7247,65 @@ test('radios: spectrum bar renders when placed and omits the empty track when un
 	assert.match(cards[0].find('vt-spectrum')[0].attrs.title, /5170–5330 MHz/);
 	assert.equal(cards[1].find('vt-spectrum').length, 0, 'unknown spectrum renders no empty bar track');
 }));
+
+test('presence: empty ubus tables serialized as [] normalize to {} on wired-only devices, host hints and idle SSIDs (#265)', async () => {
+	const saved = { L: global.L, document: global.document, now: Date.now };
+	let now = 1.8e12, hintsCalls = 0, hapdCalls = 0;
+	Date.now = () => now;
+	global.document = { hidden: false, documentElement: { getAttribute: () => null } };
+	global.L = { resolveDefault: (p, d) => Promise.resolve(p).then(v => v == null ? d : v, () => d) };
+	const model = load('vantage.model');
+	let wifiAns = () => Promise.resolve([]);
+	const answers = {
+		'system info': () => Promise.resolve({ uptime: 120 }),
+		'network.interface dump': () => Promise.resolve([
+			{ interface: 'lan', up: true, l3_device: 'br-lan', device: 'br-lan', 'ipv4-address': [ { address: '192.0.2.1', mask: 24 } ], route: [] }
+		]),
+		'network.device status': () => Promise.resolve({ 'br-lan': { devtype: 'bridge', 'bridge-members': [ 'eth0' ] }, eth0: { devtype: 'ethernet', carrier: true } }),
+		'luci.vantage wireless': () => wifiAns(),
+		'luci.vantage thermal': () => Promise.resolve([]),
+		'luci.vantage wired': () => Promise.resolve({ hosts: [ { mac: '00:00:5e:00:53:33', port: 'eth0', bridge: 'br-lan', seen: 2 } ] }),
+		'luci-rpc getHostHints': () => { hintsCalls++; return Promise.resolve([]); },
+		'iwinfo assoclist': () => Promise.resolve([]),
+		'hostapd.phy0-ap0 get_clients': () => { hapdCalls++; return Promise.resolve({ freq: 5180, clients: [] }); },
+		'hostapd.phy0-ap0 get_status': () => Promise.resolve({ bssid: '00:00:5e:00:53:aa' })
+	};
+	Object.assign(REPLIES, answers);
+	try {
+		const self = Object.create(view);
+		self.st = {};
+		const raw = await self.fetch();
+		const m = model.build(raw);
+		self.markWired(m, raw);
+		assert.deepEqual([ raw.wifiMissing, raw.clientsPartial, m.wired, m.radios.length ], [ false, false, true, 0 ],
+			'wired-only [] reply stays complete and switches to wired-only layout');
+		assert.deepEqual(self.slowCache.wifi, {}, 'slowCache stores normalized empty object');
+		assert.deepEqual(self.hintsCache, {});
+		assert.equal(hintsCalls, 1);
+
+		/* next poll within hints window does not re-ask empty [] hints */
+		now += 5000;
+		await self.fetch();
+		assert.equal(hintsCalls, 1, 'empty [] hints reply was cached');
+
+		/* idle SSID returning { clients: [] } caches cleanly for 30 s */
+		wifiAns = () => Promise.resolve({ radio0: { up: true, config: { band: '5g' }, interfaces: [ { ifname: 'phy0-ap0', config: { mode: 'ap', ssid: 'Idle' } } ] } });
+		now += 5000;
+		const rIdle1 = await self.fetch();
+		assert.deepEqual(rIdle1.hapd['phy0-ap0'], { freq: 5180, clients: {} });
+		assert.equal(hapdCalls, 1);
+		now += 5000;
+		await self.fetch();
+		assert.equal(hapdCalls, 1, 'empty [] hostapd clients cached without repolling');
+
+		/* non-empty array reply is still rejected as a failed wireless read */
+		wifiAns = () => Promise.resolve([ 7 ]);
+		now += 5000;
+		const rBad = await self.fetch();
+		assert.deepEqual([ rBad.wifi, rBad.wifiMissing, rBad.clientsPartial ], [ null, true, true ]);
+	} finally {
+		global.L = saved.L; Date.now = saved.now;
+		if (saved.document === undefined) delete global.document; else global.document = saved.document;
+		for (const k of Object.keys(answers)) delete REPLIES[k];
+	}
+});
