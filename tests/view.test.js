@@ -1391,6 +1391,11 @@ test('flow dots: every dot of every wire steps on the same 50 ms grid, also afte
 		self.motionOn = true;
 		self.syncDots();
 		for (const a of g1.anims.concat(g2.anims)) assert.ok(onGrid(a), 'playing again: ' + a.startTime);
+		/* a wire without a finite length does not write NaN to playbackRate or easing */
+		const badAnim = { playbackRate: 1, playState: 'running', play() {}, pause() {}, effect: { updateTiming() { throw new Error('must not update NaN steps'); } } };
+		self.wireMap = { bad: { anims: [ badAnim ], steps: [], speed: 1 } };
+		self.syncDots();
+		assert.equal(badAnim.playbackRate, 1);
 	} finally {
 		if (savedE === undefined) delete global.E; else global.E = savedE;
 		if (savedDoc === undefined) delete global.document; else global.document = savedDoc;

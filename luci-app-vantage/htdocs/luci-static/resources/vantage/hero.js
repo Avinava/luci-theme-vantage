@@ -33,6 +33,7 @@ function dotEasing(dur, rate) {
    would land on one another; not so with today's spacing) keeps its
    phases, and a dot that is paused stays so (it is aligned when it plays). */
 function alignDots(anims, dur, rate) {
+	if (!(dur > 0) || !(rate > 0)) return;
 	var steps = Math.max(2, Math.round(dur / rate / DOT_STEP_MS)), stepMs = dur / steps;
 	var fit = steps >= anims.length, tl = typeof document !== 'undefined' ? document.timeline : null;
 	/* the grid instant just gone, not the nearest: a start in the future
@@ -1042,7 +1043,7 @@ var METHODS = {
 			var g = map[k];
 			g.anims.forEach(function(a) { if (go) a.play(); else a.pause(); });
 			/* playing starts from now: back onto the shared steps */
-			if (go && g.anims.length) alignDots(g.anims, wires.trip(g.len), wires.rate(g.speed));
+			if (go && g.anims.length && g.len > 0) alignDots(g.anims, wires.trip(g.len), wires.rate(g.speed));
 		});
 	},
 
