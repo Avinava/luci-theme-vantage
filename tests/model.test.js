@@ -1177,7 +1177,7 @@ test('build: the VLAN device may have a name of its own, and subnets may overlap
 	assert.deepEqual(run(nested, {}, [ host('02', [ '192.0.2.130' ]), host('03', [ '192.0.2.20' ]) ]),
 		[ [ 'h02', 'iot', [ '192.0.2.130' ] ], [ 'h03', 'lan', [ '192.0.2.20' ] ] ]);
 	/* a mask under /8 holds nothing (hintAddrs' own floor): not a network to place a host in */
-	assert.deepEqual(run([ net('lan', 'br-lan', '192.0.2.1', 24), net('wide', 'br-lan.10', '10.0.0.1', 7) ], {}, [ host('02', [ '10.1.2.3' ]) ]),
+	assert.deepEqual(run([ net('lan', 'br-lan', '192.0.2.1', 24), net('wide', 'br-lan.10', '198.51.100.1', 7) ], {}, [ host('02', [ '198.51.100.20' ]) ]),
 		[ [ 'h02', 'lan', [] ] ]);
 });
 
