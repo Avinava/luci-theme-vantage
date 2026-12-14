@@ -343,6 +343,9 @@ function handleUbus(calls, state, opts) {
 			res = fx.wifi;
 		}
 		else if (obj === 'luci.vantage' && method === 'thermal') res = { zones: [ { name: 'cpu-thermal', temp: 48500 } ] };
+		/* a crash 20 minutes before this boot: the System tile's hint and the drawer's rows (a day up: no health card) */
+		else if (obj === 'luci.vantage' && method === 'crash') res = { pstore: true, now: fx.info.localtime, crashes: [ { name: 'dmesg-ramoops-0',
+			at: fx.info.localtime - fx.info.uptime - 1200, kind: 'oops', reason: 'Oops: Fatal exception in interrupt', fn: 'mt7915_mac_tx_free', module: 'mt7915e' } ] };
 		else if (obj === 'luci.vantage' && method === 'wired') res = { hosts: fx.fdbHosts, crowded: false, switches: {}, neighbours: [] };
 		else if (obj === 'luci.vantage' && method === 'routes') res = { routes: { ipv4: { dev: opts.scenario === 'sibling' ? 'br-lan' : 'eth1' } } };
 		else if (obj === 'luci.vantage' && method === 'survey') res = { results: [ { frequency: 2437, noise: -92 }, { frequency: 5180, noise: -94 }, { frequency: 6135, noise: -95 } ] };
