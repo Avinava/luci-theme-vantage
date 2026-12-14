@@ -274,6 +274,22 @@ async function runSuite(driver, baseUrl) {
 		console.log(`  ✔ [${driver.name}] ${name} (${Date.now() - t0}ms)`);
 	}
 
+	await run('clients: a row focused from the keyboard draws a ring of its own', async () => {
+		const page = await driver.newPage({ viewport: { width: 1440, height: 900 } });
+		try {
+			await page.goto(baseUrl + '/?scenario=router');
+			await waitReady(page);
+			const ring = await page.evaluate(() => {
+				const tr = document.querySelector('#vt-clients tbody tr.vt-row');
+				tr.focus();
+				const cs = getComputedStyle(tr);
+				return { focused: document.activeElement === tr, visible: tr.matches(':focus-visible'), style: cs.outlineStyle, width: parseFloat(cs.outlineWidth) };
+			});
+			assert.deepEqual(ring, { focused: true, visible: true, style: 'solid', width: 2 });
+			assert.deepEqual(page.pageErrors, []);
+		} finally { await page.close(); }
+	});
+
 	/* forced colours drop box-shadow and keep one border colour: a field whose focus is a border and a ring
 	   needs an outline (Chromium emulates it; the other engines' emulation is not relied on) */
 	if (/^chromium/.test(driver.name)) await run('forced colours: a focused filter, form field and LuCI dropdown keep an outline', async () => {
@@ -300,6 +316,31 @@ async function runSuite(driver, baseUrl) {
 			assert.deepEqual(outline, { matches: true, filter: ring, field: ring, dropdown: ring });
 			assert.deepEqual(page.pageErrors, []);
 		} finally { await page.close(); }
+	});
+
+	/* the SSID cards of the path at a laptop's 1280 px are 30em wide: with the address column they left a client
+	   name about 11 characters ("doc-speaker" came out "doc-s..."). Roomier cards keep the address. */
+	await run('network path: at 1280 px a client name is not cut by the address column, at 1600 px the address stays', async () => {
+		const count = async width => {
+			const page = await driver.newPage({ viewport: { width, height: 900 } });
+			try {
+				await page.goto(baseUrl + '/?scenario=router');
+				await waitReady(page);
+				const r = await page.evaluate(async () => {
+					await window.__vantageTriggerPoll();
+					await window.__vantageTriggerPoll();
+					await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+					const names = Array.from(document.querySelectorAll('.vt-path-mesh .vt-branch-ssids .vt-leaf-name'));
+					const ip = document.querySelector('.vt-path-mesh .vt-branch-ssids .vt-leaf-ip');
+					return { names: names.length, cut: names.filter(e => e.scrollWidth > e.clientWidth + 1).length, ip: !!ip && getComputedStyle(ip).display !== 'none' };
+				});
+				assert.deepEqual(page.pageErrors, []);
+				return r;
+			} finally { await page.close(); }
+		};
+		const laptop = await count(1280), wide = await count(1600);
+		assert.ok(laptop.names >= 8, 'client rows are drawn');
+		assert.deepEqual([ laptop.cut, wide.cut, wide.ip ], [ 0, 0, true ], JSON.stringify({ laptop, wide }));
 	});
 
 	await run('desktop 1440x900: zero errors, keyed Clients DOM & selection survive live polls, axis untouched, talkers focus kept', async () => {
@@ -414,6 +455,28 @@ async function runSuite(driver, baseUrl) {
 			});
 			assert.ok(result.before > 2);
 			assert.deepEqual({ ...result, before: 0 }, { before: 0, hidden: true, skipped: true, exact: 2, shown: true, stored: true, restored: true, redrawn: true });
+			assert.deepEqual(page.pageErrors, []);
+		} finally { await page.close(); }
+	});
+
+	/* a detail card's value is as wide as a rate reads ("866 Mbit/s", bold, in half of a phone's drawer): at a
+	   large Text size it used to spill out of its card (white-space: nowrap), now it breaks */
+	await run('client drawer on a 320 px phone at Text size 150: a long value stays inside its card', async () => {
+		const page = await driver.newPage({ viewport: { width: 320, height: 800 } });
+		try {
+			await page.goto(baseUrl + '/?scenario=router&text=150');
+			await waitReady(page);
+			const cards = await page.evaluate(async () => {
+				const v = window.__vantageView, c = v.m.clients.filter(x => !x.ap && x.signal != null)[0];
+				v.openDrawer('client', c.mac);
+				await new Promise(r => setTimeout(r, 500));
+				const values = Array.from(document.querySelectorAll('.vt-drawer .vt-dcard-value'));
+				values.forEach(el => { el.textContent = '866 Mbit/s'; });
+				return values.map(el => ({ spill: el.scrollWidth - el.clientWidth, inside: el.getBoundingClientRect().right <= el.closest('.vt-dcard').getBoundingClientRect().right + 1 }));
+			});
+			assert.ok(cards.length >= 2);
+			assert.deepEqual(cards.map(c => c.inside), cards.map(() => true), 'inside the card');
+			assert.ok(cards.every(c => c.spill <= 1), 'no spill: ' + JSON.stringify(cards));
 			assert.deepEqual(page.pageErrors, []);
 		} finally { await page.close(); }
 	});

@@ -162,7 +162,7 @@ test('paired access points: their rows, branches and wider nodes only under .vt-
 	assert.deepEqual(bare.map(r => r.body.trim()), [ 'max-width: 16.25rem;', 'max-width: none; align-self: stretch;' ]);
 	assert.ok(!rules.some(r => /340px/.test(r.body) && !/\.vt-path-mesh/.test(r.sel)), 'no 21.25rem node outside');
 	/* a narrow node (a phone): the address column goes, the name keeps its room */
-	assert.match(css, /@container vtleaf \(width <= 27em\)\s*\{[^@}]*\}\s*\.vt-app \.vt-path-mesh \.vt-leaf-ip \{ display: none; \}/);
+	assert.match(css, /@container vtleaf \(width <= 32em\)\s*\{[^@}]*\}\s*\.vt-app \.vt-path-mesh \.vt-leaf-ip \{ display: none; \}/);
 });
 
 /* The access points' row under the full path: columns where the path's
@@ -227,6 +227,22 @@ test('a provider tile: a note without a break wraps, and nothing of its body rea
 test('Ports tile: a note wraps between its label and its counts', () => {
 	const note = rules.find(r => r.sel === '.vt-app .vt-port-note');
 	assert.ok(note && /display:\s*flex/.test(note.body) && /flex-wrap:\s*wrap/.test(note.body));
+});
+
+/* the row's tint is faint and the selected row has it too: the keyboard focus needs a line of its own */
+test('clients: a focused row has a ring in the focus colour, not only a tint', () => {
+	const row = rules.find(r => r.sel === '.vt-app .vt-row:focus-visible');
+	assert.ok(row, 'the rule');
+	assert.match(row.body, /outline:\s*\.125rem solid var\(--vt-focus\)/);
+	assert.doesNotMatch(row.body, /outline:\s*(none|0)\b/);
+});
+
+/* two cards share a phone's drawer: a rate in bold at a large Text size is wider than half of it */
+test('a detail card\'s value breaks when it is too wide, instead of spilling out of the card', () => {
+	const v = rules.find(r => r.sel === '.vt-app .vt-dcard-value');
+	assert.ok(v, 'the rule');
+	assert.match(v.body, /overflow-wrap:\s*anywhere/);
+	assert.doesNotMatch(v.body, /white-space:\s*nowrap/);
 });
 
 /* forced colours drop box-shadow and keep one border colour: these fields' focus is a border and a ring, so it shows nothing */
