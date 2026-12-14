@@ -775,7 +775,7 @@ var METHODS = {
 		return [
 			kv(_('Last crash'), insight.crashWhen(last), true),
 			kv(_('Cause'), insight.crashKind(last.kind) + (last.reason ? ' · ' + last.reason : '')),
-			kv(_('In'), last.fn ? last.fn + (last.module ? ' [' + last.module + ']' : '') : fmt.DASH, true)
+			kv(_('In', 'vantage'), last.fn ? last.fn + (last.module ? ' [' + last.module + ']' : '') : fmt.DASH, true)
 		];
 	},
 

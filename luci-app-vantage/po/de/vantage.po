@@ -1206,6 +1206,7 @@ msgid "Identity"
 msgstr "Identität"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/drawer.js
+msgctxt "vantage"
 msgid "In"
 msgstr ""
 
