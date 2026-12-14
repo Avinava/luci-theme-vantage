@@ -270,6 +270,22 @@ async function runSuite(driver, baseUrl) {
 		console.log(`  ✔ [${driver.name}] ${name} (${Date.now() - t0}ms)`);
 	}
 
+	await run('clients: a row focused from the keyboard draws a ring of its own', async () => {
+		const page = await driver.newPage({ viewport: { width: 1440, height: 900 } });
+		try {
+			await page.goto(baseUrl + '/?scenario=router');
+			await waitReady(page);
+			const ring = await page.evaluate(() => {
+				const tr = document.querySelector('#vt-clients tbody tr.vt-row');
+				tr.focus();
+				const cs = getComputedStyle(tr);
+				return { focused: document.activeElement === tr, visible: tr.matches(':focus-visible'), style: cs.outlineStyle, width: parseFloat(cs.outlineWidth) };
+			});
+			assert.deepEqual(ring, { focused: true, visible: true, style: 'solid', width: 2 });
+			assert.deepEqual(page.pageErrors, []);
+		} finally { await page.close(); }
+	});
+
 	/* the SSID cards of the path at a laptop's 1280 px are 30em wide: with the address column they left a client
 	   name about 11 characters ("doc-speaker" came out "doc-s..."). Roomier cards keep the address. */
 	await run('network path: at 1280 px a client name is not cut by the address column, at 1600 px the address stays', async () => {
