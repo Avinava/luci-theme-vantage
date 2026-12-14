@@ -7,6 +7,16 @@ packages are listed at
 <https://github.com/anothaDev/luci-theme-vantage/releases> and in the
 [signed repositories](https://anothadev.github.io/luci-theme-vantage/).
 
+## Unreleased
+
+- **Hide details for screenshots.** A button beside Customize covers
+  client names, the hostname, MAC and IP addresses, SSIDs, access point
+  names and addresses, WireGuard peers and UPnP hosts with solid blocks
+  as wide as the text, so a screenshot of the dashboard can be shared
+  without them; their tooltips are held back while it is on. The
+  setting is kept in this browser, and the firewall overview honours it.
+  The theme's header and the command palette are not covered.
+
 ## 1.3.8 - 2026-12-13
 
 - **Wired-only devices with payload-free empty ubus replies** (#271,
