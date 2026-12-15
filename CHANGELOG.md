@@ -9,6 +9,10 @@ packages are listed at
 
 ## Unreleased
 
+- **All clients in one list** (#287). On a device with Wi-Fi and wired
+  clients, the Clients tile has an All tab beside Wi-Fi and Wired: both
+  kinds in one list under Device, Link, Network, Live and Seen, one
+  search over both. Wi-Fi stays the tab it opens on.
 - **Hide details for screenshots.** A button beside Customize covers
   client names, the hostname, MAC and IP addresses, SSIDs, access point
   names and addresses, WireGuard peers and UPnP hosts with solid blocks
