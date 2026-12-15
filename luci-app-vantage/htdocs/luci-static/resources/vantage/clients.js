@@ -503,7 +503,7 @@ var METHODS = {
 				/* a station among wired hosts: the cells of the columns they share */
 				var cells = mixed && !rowWired ? [ h.tds[0], h.tds[3], h.tds[2], h.tds[4], h.tds[6] ] : h.tds;
 				/* the cards (app.css) show these two, which the Wi-Fi list's cards do not */
-				if (mixed && !rowWired) { h.rateTd.classList.add('vt-td-all'); h.timeTd.classList.add('vt-td-all'); }
+				if (mixed && !rowWired) { h.rateTd.classList.add('vt-td-all', 'vt-td-link'); h.timeTd.classList.add('vt-td-all'); }
 				dom.content(tr, []);
 				cells.forEach(function(td) { tr.appendChild(td); });
 				self.rowHandle.set(key, h);

@@ -1606,6 +1606,8 @@ html[data-darkmode="true"] .vt-app {
 .vt-app .vt-td-time, .vt-app .vt-td-seen { white-space: nowrap; color: var(--vt-text-2); }
 .vt-app .vt-td-link { white-space: nowrap; }
 .vt-app .vt-td-link .vt-phy-up { padding-left: 0; }
+/* a station in the list of both: no arrow before its rate, so it lines up with a wired host's link above and below it */
+.vt-app .vt-td-all .vt-phy .vt-ico { display: none; }
 /* the Graphite shell tags numeric-looking cells with .vt-num (monospace);
    the dashboard sets its own type */
 .vt-app td.vt-num { font-family: inherit; font-size: inherit; letter-spacing: inherit; }
