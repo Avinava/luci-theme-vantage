@@ -1016,6 +1016,44 @@ test('switch ports: LuCI is asked on the side for a switch with hosts behind it,
 	}
 });
 
+test('switch ports: the first poll asks for a secondary PPPoE uplink without hosts on its switch', async () => {
+	const calls = [];
+	const route = metric => ({ target: '0.0.0.0', mask: 0, metric });
+	const ifaces = [
+		{ interface: 'wan', up: true, proto: 'dhcp', device: 'eth0', l3_device: 'eth0', route: [ route(10) ] },
+		{ interface: 'backup', up: true, proto: 'pppoe', device: 'eth1.3', l3_device: 'pppoe-backup', route: [ route(20) ] },
+		{ interface: 'lan', up: true, proto: 'static', device: 'eth1.1', l3_device: 'eth1.1', route: [] }
+	];
+	const state = [ { port: 0, link: true, speed: 1000, duplex: true } ];
+	let reply;
+	const pending = new Promise(resolve => { reply = resolve; });
+	const reads = {
+		'network.interface dump': () => Promise.resolve(ifaces),
+		'network.device status': () => Promise.resolve({ 'eth1.3': { devtype: 'vlan', speed: '10000F' } }),
+		'luci.vantage wired': () => Promise.resolve({ hosts: [], switches: {
+			'eth1.1': { name: 'switch0', vlan: 1, ports: [ { num: 1 } ] },
+			'eth1.3': { name: 'switch1', vlan: 3, ports: [ { num: 0 } ] }
+		} }),
+		'luci getSwconfigPortState': name => { calls.push(name); return pending; }
+	};
+	const self = Object.create(view), savedL = global.L;
+	global.L = { resolveDefault: (p, d) => Promise.resolve(p).catch(() => d) };
+	Object.assign(REPLIES, reads);
+	try {
+		const first = await self.fetch();
+		assert.deepEqual(calls, [ 'switch1' ], 'the uplink switch is queued before there is a model');
+		assert.equal(first.switchState.switch1, null, 'the first poll does not wait for the switch');
+		reply({ result: state });
+		await new Promise(resolve => setImmediate(resolve));
+		const next = await self.fetch();
+		assert.deepEqual(next.switchState.switch1, state, 'the reply is available on the second poll');
+		assert.deepEqual(calls, [ 'switch1' ], 'the previous read is kept within the polling interval');
+	} finally {
+		global.L = savedL;
+		for (const k of Object.keys(reads)) delete REPLIES[k];
+	}
+});
+
 /* #83: with the Vantage theme installed but another one selected, the
    dashboard makes way for LuCI's own landing page. The dashboard alone
    (no theme package) works under any theme. */
@@ -1607,12 +1645,13 @@ test('other lines: a deep link opens a line the device has, the main one by its 
 /* a node of the path as updateHero writes to it */
 const pathEl = () => ({ textContent: '', attrs: {}, getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } });
 const pathHero = lines => new Proxy({ lines: lines || [], radios: [] }, { get: (t, k) => k in t ? t[k] : (t[k] = pathEl()) });
+const pathLine = id => ({ id, el: pathEl(), kicker: pathEl(), title: pathEl(),
+	dnVal: pathEl(), dnUnit: pathEl(), upVal: pathEl(), upUnit: pathEl(), linkMeta: pathEl() });
 const LAN = { name: 'lan', proto: 'static', dev: 'br-lan', up: true, ipv4: '192.0.2.1/24' };
 
 test('other lines: each node shows its name, its own address and live rates, wired into the device; the main one is marked', () => {
 	const self = Object.create(view);
-	const el = pathEl;
-	const ln = id => ({ id, el: el(), kicker: el(), title: el(), dn: el(), up: el() });
+	const ln = pathLine;
 	const wan = LINE('wan', 'eth1', 10), wanb = LINE('wanb', 'eth2', 20), lte = Object.assign(LINE('lte', 'wwan0', 30), { ipv4: [], gateway: null, carrier: false, speed: null });
 	const h = pathHero([ ln('wanb'), ln('lte'), ln('gone') ]);
 	self.hero = h;
@@ -1622,10 +1661,14 @@ test('other lines: each node shows its name, its own address and live rates, wir
 	assert.equal(h.gwKicker.textContent, 'wan', 'beside other lines the main one goes by its name');
 	assert.deepEqual([ h.gwTitle.textContent, h.gw.attrs.title ], [ '203.0.113.12', 'Gateway 203.0.113.11' ], 'the main line: its own address, the gateway in the tooltip');
 	const [ b, l ] = h.lines;
-	assert.deepEqual([ b.kicker.textContent, b.title.textContent, b.dn.textContent, b.up.textContent ], [ 'wanb', '203.0.113.22', '↓ 12.3 Mbit/s', '↑ 3 kbit/s' ]);
+	assert.deepEqual([ b.kicker.textContent, b.title.textContent ], [ 'wanb', '203.0.113.22' ]);
+	assert.deepEqual([ b.dnVal.textContent, b.dnUnit.textContent, b.upVal.textContent, b.upUnit.textContent ],
+		[ '12.3', 'Mbit/s', '3', 'kbit/s' ], 'the label uses that line’s own download and upload');
 	assert.equal(b.el.attrs.title, 'wanb · eth2 · 1 Gbit/s · full duplex · Gateway 203.0.113.21');
 	assert.equal(b.el.attrs['class'], 'vt-node vt-node-gw vt-node-line');
-	assert.deepEqual([ l.title.textContent, l.el.attrs.title, l.dn.textContent, l.up.textContent ], [ 'wwan0', 'lte · wwan0', 'idle', '' ], 'no address and no gateway: the device; nothing moving: idle');
+	assert.deepEqual([ l.title.textContent, l.el.attrs.title ], [ 'wwan0', 'lte · wwan0' ], 'no address and no gateway: the device');
+	assert.deepEqual([ l.dnVal.textContent, l.dnUnit.textContent, l.upVal.textContent, l.upUnit.textContent ],
+		[ '0', 'bit/s', '0', 'bit/s' ], 'an idle line shows zero in both directions');
 	assert.equal(l.el.attrs['class'], 'vt-node vt-node-gw vt-node-line vt-node-off', 'no carrier');
 	assert.deepEqual([ b.active, l.active ], [ true, false ]);
 	/* one wire per line into the device, numbered for nesting */
@@ -1652,7 +1695,7 @@ test('the path: a line shows its own address and this device its LAN address; an
 		return h;
 	};
 	const node = h => [ h.gwKicker.textContent, h.gwTitle.textContent, h.gwSub.textContent, h.gw.getAttribute('title'), h.apAddr.textContent ];
-	const ln = id => ({ id, el: pathEl(), kicker: pathEl(), title: pathEl(), dn: pathEl(), up: pathEl() });
+	const ln = pathLine;
 
 	/* one line: its own address where the gateway was, the gateway in the tooltip, this device at its LAN address */
 	const wan = Object.assign(LINE('wan', 'eth1', 10), { dns: [ '198.51.100.53' ] });
@@ -1899,6 +1942,38 @@ test('device drawer: every temperature sensor has a row, the hottest first; no s
 	const src = dashboardSources(), css = fs.readFileSync(path.join(RES, 'vantage/app.css'), 'utf8');
 	assert.match(src, /section\(_\('Temperature'\), [^\n]*\n[^\n]*\n[^\n]*\], 'vt-dsec-temps'\)/);
 	assert.match(css, /\.vt-app \.vt-dsec-temps dt \{ overflow-wrap: anywhere; \}/);
+});
+
+/* luci.vantage crash as model.crash makes it */
+const CRASH_LAST = { name: 'dmesg-ramoops-0', at: 1798000000, kind: 'oops', reason: 'Oops: Fatal exception', fn: 'mt7915_mac_tx_free', module: 'mt7915e', when: 1798003600, utc: false };
+const crashOf = (last, sinceBoot) => ({ pstore: true, kept: last ? 1 : 0, last, sinceBoot });
+
+test('device drawer: the last crash kept, its cause and where; a device without pstore says so; nothing without an answer', t => {
+	const all = deviceDrawer(t, { crash: crashOf(CRASH_LAST, true) });
+	assert.deepEqual(all.slice(all.indexOf('Last crash'), all.indexOf('Last crash') + 6),
+		[ 'Last crash', '2026-12-23 05:26', 'Cause', 'Kernel oops · Oops: Fatal exception', 'In', 'mt7915_mac_tx_free [mt7915e]' ]);
+	/* a clock not set: the drawer still has the row; UTC when the offset is not known */
+	const old = deviceDrawer(t, { crash: crashOf(Object.assign({}, CRASH_LAST, { at: 120, when: 120, utc: true, reason: '', fn: '', module: '' }), null) });
+	assert.deepEqual(old.slice(old.indexOf('Last crash'), old.indexOf('Last crash') + 6), [ 'Last crash', '1970-01-01 00:02 UTC', 'Cause', 'Kernel oops', 'In', '—' ]);
+	const none = deviceDrawer(t, { crash: crashOf(null, null) });
+	assert.deepEqual(none.slice(none.indexOf('Last crash'), none.indexOf('Last crash') + 2), [ 'Last crash', 'None' ]);
+	const off = deviceDrawer(t, { crash: { pstore: false, kept: 0, last: null, sinceBoot: null } });
+	assert.deepEqual(off.slice(off.indexOf('Last crash'), off.indexOf('Last crash') + 2), [ 'Last crash', 'Not kept on this device' ]);
+	for (const st of [ { crash: null }, {} ]) assert.ok(!deviceDrawer(t, st).includes('Last crash'));
+});
+
+test('System tile: a hint with the last crash kept; nothing without one', () => {
+	const self = Object.create(view);
+	self.st = { crash: crashOf(CRASH_LAST, false) };
+	assert.deepEqual(self.crashHint(), { text: 'Last crash: 2026-12-23 05:26 · Kernel oops in mt7915_mac_tx_free [mt7915e]', title: 'Oops: Fatal exception' });
+	self.st.crash = crashOf(Object.assign({}, CRASH_LAST, { reason: '', fn: '', module: '', when: 120, utc: true }), null);
+	assert.deepEqual(self.crashHint(), { text: 'Last crash: 1970-01-01 00:02 UTC · Kernel oops', title: '' });
+	for (const c of [ crashOf(null, null), { pstore: false, kept: 0, last: null, sinceBoot: null }, null, undefined ]) {
+		self.st.crash = c;
+		assert.equal(self.crashHint(), null);
+	}
+	const src = dashboardSources();
+	assert.match(src, /var hint = this\.crashHint\(\);/, 'paintSystem shows it');
 });
 
 test('CPU: the last reading stands in for ten minutes while the first is measured', () => {
@@ -7700,4 +7775,39 @@ test('hide details: the toggle in the head switches the root, is kept for this b
 		assert.equal(titled(), before, 'off: every tooltip is back');
 		assert.equal(root.all().filter(n => n.attrs['data-vt-title'] != null).length, 0);
 	});
+});
+
+/* last in the file: load() sets the view's menu, which the tests above leave as it is */
+test('crash: asked once, at load, never by the poll; a failed call is no answer', async () => {
+	const saved = { L: global.L, menu: UI.menu, window: global.window, fetch: global.fetch };
+	global.L = { env: { media: '/luci-static/vantage', resource_version: '25.12-1' }, resource: p => '/luci-static/resources/' + p,
+		url: (...a) => '/cgi-bin/luci/' + a.join('/'), resolveDefault: (p, d) => Promise.resolve(p).then(v => v == null ? d : v, () => d) };
+	global.fetch = () => Promise.resolve({ ok: false, text: () => Promise.resolve('') });
+	const store = { getItem: () => null, setItem() {}, removeItem() {} };
+	global.window = { sessionStorage: store, localStorage: store };
+	UI.menu = { load: () => Promise.resolve(null) };
+	const reply = { pstore: true, now: 1798000000, crashes: [ { name: 'dmesg-ramoops-0', at: 1797996400, kind: 'panic', reason: 'Fatal exception', fn: 'mt7915_mac_tx_free', module: 'mt7915e' } ] };
+	let asked = 0;
+	try {
+		REPLIES['system info'] = () => Promise.resolve({ localtime: 1798000000, uptime: 3000 });
+		for (const [ answer, want ] of [ [ () => Promise.resolve(reply), reply ], [ () => Promise.reject(new Error('Access denied')), null ] ]) {
+			REPLIES['luci.vantage crash'] = () => { asked++; return answer(); };
+			const data = await Object.create(view).load();
+			assert.deepEqual(data.crash, want);
+			const self = Object.create(view);
+			self.initState(Object.assign({ board: {}, canWrite: false, canRdns: false, mdns: null }, data));
+			assert.deepEqual(self.st.crash, want && { pstore: true, kept: 1, sinceBoot: true,
+				last: Object.assign({}, reply.crashes[0], { when: 1797996400, utc: false }) });
+		}
+		assert.equal(asked, 2, 'once a page');
+	} finally {
+		global.L = saved.L; UI.menu = saved.menu; global.fetch = saved.fetch;
+		if (saved.window === undefined) delete global.window; else global.window = saved.window;
+		for (const k of Object.keys(REPLIES)) delete REPLIES[k];
+	}
+	const src = fs.readFileSync(path.join(RES, 'view/vantage/overview.js'), 'utf8');
+	assert.equal(src.split('callCrash(').length - 1, 1, 'one call, in load()');
+	assert.ok(/load: function\(\) \{[\s\S]*?L\.resolveDefault\(callCrash\(\), null\)[\s\S]*?\n\t\},/.test(src));
+	/* the health checks see it on every repaint */
+	assert.equal(src.split('insight.health(').length - 1, src.split('crash: st.crash').length - 1);
 });

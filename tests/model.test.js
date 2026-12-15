@@ -1591,6 +1591,29 @@ test('switchOf: the switch ports behind a VLAN port, with their links once the s
 		assert.equal(model.switchOf(m, state, p), null, JSON.stringify(p));
 });
 
+test('build: a one-port WAN VLAN uses the negotiated port speed, with a board label only if supplied', () => {
+	const iface = (name, dev, metric, gateway) => ({
+		interface: name, device: dev, l3_device: dev, proto: 'dhcp', up: true,
+		route: [ { target: '0.0.0.0', mask: 0, metric, nexthop: gateway } ]
+	});
+	const ifaces = [ iface('wan', 'eth0', 10, '203.0.113.1'), iface('wanb', 'eth1.3', 20, '198.51.100.1') ];
+	const devs = { eth0: { speed: '2500F' }, 'eth1.3': { devtype: 'vlan', speed: '10000F' } };
+	const state = { switch0: [ { port: 0, link: true, speed: 1000, duplex: true } ] };
+	const external = { num: 0, role: 'lan', index: 2, vlans: 1 };
+	const line = (ports, switchState) => model.build({
+		ifaces, devs, switchState,
+		switches: { 'eth1.3': { name: 'switch0', vlan: 3, ports } }
+	}).uplinks[1];
+
+	assert.deepEqual(line([ external ], state).portLink, { dev: 'LAN 2', speed: { mbps: 1000, duplex: 'full' } });
+	assert.deepEqual(line([ { ...external, index: null } ], state).portLink,
+		{ dev: 'eth1.3', speed: { mbps: 1000, duplex: 'full' } }, 'an internal index is not a faceplate label');
+	assert.deepEqual(line([ external ], {}).portLink, { dev: 'LAN 2', speed: null }, 'no switch reply yet');
+	assert.deepEqual(line([ external, { num: 1, vlans: 1 } ], state).portLink,
+		{ dev: 'eth1.3', speed: null }, 'more than one external port: no speed is attributed to the line');
+	assert.equal(model.build({ ifaces, devs }).uplinks[0].speed.mbps, 2500, 'a direct WAN has its usual device speed');
+});
+
 test('build: a host behind a switch VLAN has a switch port\'s link, not the CPU port\'s', () => {
 	const lan = n => ({ num: n, role: 'lan', index: n + 1 });
 	const switches = { 'eth1.1': { name: 'switch0', vlan: 1, ports: [ lan(0), lan(1), lan(2), lan(3) ] } };
@@ -2906,7 +2929,7 @@ test('ports: a swconfig switch: its ports as the plugin maps them, each once; th
 	/* one with a link: the hosts are behind it, and a click lists the VLAN device's */
 	const one = model.ports(devs, switches, { switch0: [ st(1, false, 0), st(2, true, 1000), st(3, false, 0), st(4, false, 0), st(5, true, 1000) ] }, [], hosts, []);
 	assert.deepEqual(one.map(x => [ x.name, x.dev, x.hosts ]).slice(1, 3), [ [ 'LAN 1', null, null ], [ 'LAN 2', 'eth0.1', 2 ] ]);
-	/* a switch that has not answered (it is asked only with hosts behind it): the ports, their links unknown */
+	/* a switch that has not answered: the ports, their links unknown */
 	const quiet = model.ports(devs, switches, {}, [], hosts, []);
 	assert.deepEqual(quiet.slice(1).map(x => [ x.name, x.link, x.speed ]), [ 'LAN 1', 'LAN 2', 'LAN 3', 'LAN 4', 'Port 5' ].map(n => [ n, null, null ]));
 	assert.deepEqual(quiet.map(x => x.hosts), [ 1, null, null, null, null, 0 ]);
@@ -3162,4 +3185,38 @@ test('build: the groups\' guess from an address takes the longest prefix of a ne
 	assert.deepEqual([ guess(twice), guess(twice, 'reversed') ], [ [ null, null, 'iot' ], [ null, null, 'iot' ] ]);
 	/* a network that is down holds nothing */
 	assert.deepEqual(guess([ net('lan', '192.0.2.1', 24), net('cams', '192.0.2.129', 25, false), net('iot', '198.51.100.1', 24) ]), [ 'lan', 'lan', 'iot' ]);
+});
+
+/* luci.vantage crash: the newest record kept, and whether it fell in
+   the hour before this boot. system info's localtime is the device's
+   local time; the reply's now and each record's at are its UTC clock */
+test('crash: the newest record kept, and whether it came in the hour before this boot', () => {
+	const N = 1798000000, U = 3000, info = { localtime: N + 3600, uptime: U };   /* UTC+1, up 50 minutes */
+	const at = s => ({ name: 'dmesg-ramoops-0', at: s, kind: 'oops', reason: 'Oops: Fatal exception', fn: 'mt7915_mac_tx_free', module: 'mt7915e' });
+	const reply = (...crashes) => ({ pstore: true, now: N, crashes });
+	const c = model.crash(reply(at(N - U - 600), Object.assign(at(N - 90000), { name: 'dmesg-ramoops-1' })), info);
+	assert.deepEqual([ c.pstore, c.kept, c.sinceBoot ], [ true, 2, true ]);
+	assert.deepEqual(c.last, { name: 'dmesg-ramoops-0', at: N - U - 600, kind: 'oops', reason: 'Oops: Fatal exception', fn: 'mt7915_mac_tx_free', module: 'mt7915e', when: N - U - 600 + 3600, utc: false });
+	/* the newest is the last, whatever order the reply has */
+	assert.equal(model.crash(reply(at(N - 90000), at(N - U - 600)), info).sinceBoot, true);
+	/* two hours before the boot: a crash, but not what restarted it */
+	assert.equal(model.crash(reply(at(N - U - 7200)), info).sinceBoot, false);
+	/* a clock not set yet (1970, the build date before 2021): unknown */
+	const old = model.crash(reply(at(120)), info);
+	assert.deepEqual([ old.kept, old.sinceBoot, old.last.when ], [ 1, null, 120 + 3600 ]);
+	assert.equal(model.crash(reply(at(1600000000)), { localtime: 1600000000 + 3000, uptime: 2000 }).sinceBoot, null);
+	/* no clock to compare with: the record in UTC, its moment unknown */
+	const noNow = model.crash({ pstore: true, crashes: [ at(N - U - 600) ] }, info);
+	assert.deepEqual([ noNow.sinceBoot, noNow.last.when, noNow.last.utc ], [ null, N - U - 600, true ]);
+	assert.equal(model.crash(reply(at(N - U - 600)), null).sinceBoot, null);
+	/* a recording's localtime, far from the reply's clock: no offset that big */
+	assert.equal(model.crash(reply(at(N - U - 600)), { localtime: N - 30 * 86400, uptime: U }).last.utc, true);
+	/* none kept, no pstore, a failed call */
+	assert.deepEqual(model.crash({ pstore: true, now: N, crashes: [] }, info), { pstore: true, kept: 0, last: null, sinceBoot: null });
+	assert.deepEqual(model.crash({ pstore: false, now: N, crashes: [] }, info), { pstore: false, kept: 0, last: null, sinceBoot: null });
+	for (const bad of [ null, undefined, 6, 'x', [] ]) assert.equal(model.crash(bad, info), null);
+	/* what the plugin would never send is dropped or blanked, never shown */
+	const odd = model.crash(reply(Object.assign(at(N - U - 600), { kind: 'reboot' }), Object.assign(at(N - U - 700), { fn: '<b>x</b>', module: 'a b', reason: 'x\ny', name: 7, at: 'soon' })), info);
+	assert.equal(odd.kept, 1);
+	assert.deepEqual([ odd.last.kind, odd.last.fn, odd.last.module, odd.last.reason, odd.last.name, odd.last.at, odd.sinceBoot ], [ 'oops', '', '', '', '', null, null ]);
 });
