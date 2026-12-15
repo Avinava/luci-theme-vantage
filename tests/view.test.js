@@ -5924,6 +5924,9 @@ test('offline: a quick filter beside the others, only while a named device is in
 	assert.deepEqual(self.el.thead.find('vt-sort').map(n => n.children[0].textContent), [ 'Device', 'Link', 'Network', 'Live', 'Seen' ]);
 	assert.equal(self.el.tbody.children.length, 2, 'both');
 	assert.ok(self.el.tbody.children.every(tr => tr.children.length === 5));
+	/* the cards' two extra lines for a station (app.css), on its rate and time cells only */
+	assert.deepEqual(self.el.tbody.children.map(tr => tr.children.filter(td => td.classList.contains('vt-td-all')).map(td => td.classList.contains('vt-td-rate') ? 'rate' : 'time')),
+		self.el.tbody.children.map(tr => tr.find('vt-td-rate').length ? [ 'rate', 'time' ] : []));
 	assert.equal(self.el.count.textContent, '2 devices');
 	self.ui.filter = '53:33';
 	assert.equal(rowsOf(self.paint1()).length, 1, 'one search over both');
