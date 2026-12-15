@@ -5927,6 +5927,17 @@ test('offline: a quick filter beside the others, only while a named device is in
 	assert.equal(self.el.count.textContent, '2 devices');
 	self.ui.filter = '53:33';
 	assert.equal(rowsOf(self.paint1()).length, 1, 'one search over both');
+	/* an address without its colons, with dashes or in dotted groups; the kind as a word; a network a station is on */
+	const hits = q => { self.ui.filter = q; return self.paint1().el.tbody.children.map(tr => tr.getAttribute('data-mac').slice(-2)); };
+	assert.deepEqual([ '00005e005333', '00-00-5E-00-53-33', '0000.5e00.5333', '5e00 5333' ].map(hits), [ [ '33' ], [ '33' ], [ '33' ], [ '33' ] ]);
+	assert.deepEqual([ '5333z', '00005e', '5e5' ].map(hits), [ [], [ '02', '33' ], [] ], 'digits of an address, four at least: three across a colon stay unfound, as before');
+	assert.deepEqual([ 'wired', 'wifi', 'Wi-Fi', 'wired wifi' ].map(hits), [ [ '33' ], [ '02' ], [ '02' ], [] ]);
+	const iot = Object.assign({}, m.clients[0], { network: 'iot' });
+	self.ui.filter = 'iot';
+	assert.equal(self.matches(iot), true, 'a station is found by its network too');
+	self.ui.kind = 'wifi';
+	assert.equal(hits('wired').length, 0, 'the kind words are the list of both');
+	self.ui.kind = 'all';
 	self.ui.filter = '';
 	self.el.kinds.children[2].on.click();
 	assert.equal(self.paint1().el.tbody.children.length, 1);

@@ -248,14 +248,22 @@ var METHODS = {
 			if (/^band:/.test(chip) && c.band !== chip.slice(5)) return false;
 			if (chip === 'here' && c.ap) return false;
 			if (/^ap:/.test(chip) && !(c.ap && c.ap.id === chip.slice(3))) return false;
-			hay = [ c.name, c.macLabel, c.mac, c.ssid, c.bandLabel, c.gen, c.vendor, c.wps, c.nameSourceLabel ].concat(this.apWords(c));
+			hay = [ c.name, c.macLabel, c.mac, c.ssid, c.bandLabel, c.gen, c.vendor, c.wps, c.nameSourceLabel, c.network ].concat(this.apWords(c));
 		}
 		if (!q) return true;
+		/* the list of both can be told which kind to show: "wifi", "wired" */
+		if (this.ui.kind === 'all' && chip !== 'offline') hay.push(typeof c.port === 'string' ? 'wired' : 'wifi wi-fi');
 		hay = hay.concat(c.ips || []).join(' ').toLowerCase();
+		/* an address typed without its colons, or as 00-00-5e or 0000.5e53: found by the digits alone */
+		var digits = String(c.mac || '').toLowerCase().replace(/[^0-9a-f]/g, '');
 		/* "vlan 3", as a wired host's row says it: that VLAN's, and what is called that; not every row with a "vlan" and a 3 in it */
 		var vlan = /^vlan(?:[\s_-]+)?(\d+)$/.exec(q);
 		if (vlan) return c.vlan === +vlan[1] || (hay.match(/vlan(?:[\s_-]+)?\d+/g) || []).some(function(w) { return +w.replace(/\D+/g, '') === +vlan[1]; });
-		return q.split(/\s+/).every(function(w) { return hay.indexOf(w) >= 0; });
+		return q.split(/\s+/).every(function(w) {
+			if (hay.indexOf(w) >= 0) return true;
+			var d = w.replace(/[:.-]/g, '');
+			return d.length >= 4 && /^[0-9a-f]+$/.test(d) && digits.indexOf(d) >= 0;
+		});
 	},
 
 	/* a wired host a paired access point reports: added from its report,
