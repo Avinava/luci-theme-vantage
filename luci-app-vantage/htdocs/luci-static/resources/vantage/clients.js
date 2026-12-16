@@ -161,9 +161,9 @@ var METHODS = {
 		/* the list of both: a station's cells are read as a wired host's */
 		if (this.ui.kind === 'all') {
 			if (typeof c.port !== 'string') {
-				if (key === 'link') return Math.max(c.tx && c.tx.rate || 0, c.rx && c.rx.rate || 0);
+				if (key === 'link') return c.tx && c.tx.rate || -1;
 				if (key === 'net') return (c.ssid + ' ' + c.band).toLowerCase();
-				if (key === 'seen') return 0;
+				if (key === 'seen') return c.connected == null ? Infinity : c.connected;
 			}
 			else if (key === 'link') return c.shared || !c.speed ? -1 : c.speed.mbps * 1000;
 		}

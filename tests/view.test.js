@@ -5907,6 +5907,40 @@ const menuOf = self => self.el.filterMenu.children.map(i => i.find('vt-fmenu-lab
 const rowsOf = self => self.el.tbody.children.map(tr => tr.children.map(td => td.textContent));
 const pickFilter = (self, label) => self.el.filterMenu.children.filter(i => i.find('vt-fmenu-label')[0].textContent === label)[0].on.click();
 
+test('All clients: Seen orders station durations and wired ages together in both directions', () => withClientsDom(() => {
+	const m = offModel();
+	for (const c of m.clients) c.connected = c.mac.endsWith('01') ? 120 : 10;
+	const self = clientsPage(m, { kind: 'all' }).paint1();
+	const order = () => self.el.tbody.children.map(tr => tr.getAttribute('data-mac').slice(-2));
+	const seen = () => self.el.thead.find('vt-sort')[4].on.click();
+	seen();
+	assert.deepEqual(order(), [ '33', '02', '32', '01' ], '3, 10, 20 and 120 seconds');
+	seen();
+	assert.deepEqual(order(), [ '01', '32', '02', '33' ]);
+	self.ui.filter = 'wifi';
+	assert.deepEqual(rowsOf(self.paint1()).map(row => row.length), [ 5, 5 ]);
+	assert.deepEqual(order(), [ '01', '02' ]);
+	seen();
+	assert.deepEqual(order(), [ '02', '01' ]);
+	assert.deepEqual(self.ui.sorts.wifi, { key: 'name', dir: 1 });
+	assert.deepEqual(self.ui.sorts.wired, { key: 'name', dir: 1 });
+}));
+
+test('All clients: Link orders the displayed downlink alongside wired port speeds', () => withClientsDom(() => {
+	const m = offModel();
+	for (const c of m.clients) {
+		c.tx = { rate: c.mac.endsWith('01') ? 25000 : 2400000 };
+		c.rx = { rate: 1500000 };
+	}
+	const self = clientsPage(m, { kind: 'all' }).paint1();
+	const link = () => self.el.thead.find('vt-sort')[1].on.click();
+	const order = () => self.el.tbody.children.map(tr => tr.getAttribute('data-mac').slice(-2));
+	link();
+	assert.deepEqual(order(), [ '02', '32', '33', '01' ], '2.4 Gbit/s, two 1 Gbit/s ports, 25 Mbit/s');
+	link();
+	assert.deepEqual(order(), [ '01', '32', '33', '02' ]);
+}));
+
 test('offline: a quick filter beside the others, only while a named device is in neither list; its rows by name with the alias\'s name, icon and MAC', () => withClientsDom(() => {
 	const m = offModel(OFF_LEFT);
 	const self = clientsPage(m);
